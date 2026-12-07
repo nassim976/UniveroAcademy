@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101D35">
+  <meta name="description" content="UNIVERO Academy - Learn professional skills, develop your career and build your future.">
+
+  <title>UNIVERO Academy | Learn. Grow. Become.</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <header class="header">
+    <div class="container navbar">
+
+      <a href="#" class="logo">
+        <span class="logo-icon">U</span>
+        <span>UNIVERO<span class="logo-academy">ACADEMY</span></span>
+      </a>
+
+      <!-- ORIGINAL NAVIGATION PRESERVED -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" data-i18n="nav_home">Home</a>
+        <a href="#courses" data-i18n="nav_courses">Courses</a>
+        <a href="#categories" data-i18n="nav_categories">Categories</a>
+        <a href="#instructors" data-i18n="nav_instructors">Instructors</a>
+        <a href="#about" data-i18n="nav_about">About Us</a>
+      </nav>
+
+      <div class="nav-actions">
+
+        <select id="languageSelect" aria-label="Select language">
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="ar">AR</option>
+        </select>
+
+        <a href="#" class="login-btn" data-i18n="login">Log In</a>
+
+        <a href="#" class="signup-btn" data-i18n="signup">
+          Get Started
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+
+          <span class="hero-tag">
+            <i class="fa-solid fa-bolt"></i>
+            <span data-i18n="hero_tag">YOUR FUTURE STARTS HERE</span>
+          </span>
+
+          <h1 data-i18n="hero_title">
+            Learn New Skills.
+            <span>Build Your Future.</span>
+          </h1>
+
+          <p data-i18n="hero_description">
+            Discover professional courses, learn from experienced instructors and develop the skills that open doors to new opportunities.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#courses" class="primary-btn">
+              <span data-i18n="explore_courses">Explore Courses</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#instructors" class="secondary-btn">
+              <i class="fa-solid fa-chalkboard-user"></i>
+              <span data-i18n="become_instructor">Become an Instructor</span>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-avatars">
+              <span>U</span>
+              <span>A</span>
+              <span>+</span>
+            </div>
+
+            <div>
+              <strong data-i18n="hero_trust">Learn without limits</strong>
+              <small data-i18n="hero_trust_sub">Skills for your next opportunity</small>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+          <div class="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000"
+              alt="Students learning together"
+            >
+          </div>
+
+          <div class="floating-card floating-card-top">
+            <div class="floating-icon blue">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <strong data-i18n="card_learning">Smart Learning</strong>
+              <small data-i18n="card_learning_sub">Learn at your own pace</small>
+            </div>
+          </div>
+
+          <div class="floating-card floating-card-bottom">
+            <div class="floating-icon green">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <div>
+              <strong data-i18n="card_skills">Build Your Skills</strong>
+              <small data-i18n="card_skills_sub">Grow professionally</small>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================= CATEGORIES ================= -->
+
+    <section class="categories section" id="categories">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label" data-i18n="category_label">EXPLORE LEARNING</span>
+          <h2 data-i18n="category_title">Explore Our Categories</h2>
+          <p data-i18n="category_description">
+            Discover the knowledge and skills you need to move forward.
+          </p>
+        </div>
+
+        <div class="category-grid">
+
+          <a href="#courses" class="category-card">
+            <div class="category-icon ai">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3>AI & Technology</h3>
+            <p data-i18n="cat_ai">Artificial Intelligence, Python and Data Science</p>
+            <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="#courses" class="category-card">
+            <div class="category-icon cyber">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>Cybersecurity</h3>
+            <p data-i18n="cat_cyber">Network Security and Ethical Hacking</p>
+            <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="#languages" class="category-card">
+            <div class="category-icon languages">
+              <i class="fa-solid fa-language"></i>
+            </div>
+            <h3>Languages</h3>
+            <p data-i18n="cat_languages">English, German, French and Italian</p>
+            <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="#courses" class="category-card">
+            <div class="category-icon design">
+              <i class="fa-solid fa-pen-ruler"></i>
+            </div>
+            <h3>Creative Skills</h3>
+            <p data-i18n="cat_design">Graphic Design, UI/UX and Video Editing</p>
+            <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <!-- ADDED CATEGORY -->
+          <a href="#courses" class="category-card">
+            <div class="category-icon business">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3>Business & Entrepreneurship</h3>
+            <p>Business management, marketing and startup skills.</p>
+            <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <!-- ADDED CATEGORY -->
+          <a href="#courses" class="category-card">
+            <div class="category-icon personal">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <h3>Personal Development</h3>
+            <p>Communication, productivity and leadership skills.</p>
+            <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= COURSES ================= -->
+
+    <section class="courses section" id="courses">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label" data-i18n="courses_label">START LEARNING</span>
+          <h2 data-i18n="courses_title">Featured Courses</h2>
+          <p data-i18n="courses_description">
+            Discover courses designed to help you develop real-world skills.
+          </p>
+        </div>
+
+        <div class="course-grid">
+
+          <article class="course-card">
+            <div class="course-image">
+              <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800" alt="Artificial Intelligence">
+              <span class="course-badge">AI & Technology</span>
+            </div>
+            <div class="course-info">
+              <div class="course-meta">
+                <span><i class="fa-solid fa-clock"></i> 20 Hours</span>
+                <span><i class="fa-solid fa-signal"></i> Beginner</span>
+              </div>
+              <h3>Introduction to Artificial Intelligence</h3>
+              <p>Discover AI fundamentals and practical applications.</p>
+              <div class="course-footer">
+                <strong>Coming Soon</strong>
+                <a href="#" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-image">
+              <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800" alt="Cybersecurity">
+              <span class="course-badge">Cybersecurity</span>
+            </div>
+            <div class="course-info">
+              <div class="course-meta">
+                <span><i class="fa-solid fa-clock"></i> 25 Hours</span>
+                <span><i class="fa-solid fa-signal"></i> Beginner</span>
+              </div>
+              <h3>Cybersecurity Fundamentals</h3>
+              <p>Understand networks, threats and digital security.</p>
+              <div class="course-footer">
+                <strong>Coming Soon</strong>
+                <a href="#" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-image">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800" alt="Language learning">
+              <span class="course-badge">Languages</span>
+            </div>
+            <div class="course-info">
+              <div class="course-meta">
+                <span><i class="fa-solid fa-clock"></i> 30 Hours</span>
+                <span><i class="fa-solid fa-signal"></i> Beginner</span>
+              </div>
+              <h3>English Language Development</h3>
+              <p>Improve your communication and professional English.</p>
+              <div class="course-footer">
+                <strong>Coming Soon</strong>
+                <a href="#" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ADDED COURSE -->
+          <article class="course-card">
+            <div class="course-image">
+              <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800" alt="Python programming" loading="lazy">
+              <span class="course-badge">Programming</span>
+            </div>
+            <div class="course-info">
+              <div class="course-meta">
+                <span><i class="fa-solid fa-clock"></i> Self-paced</span>
+                <span><i class="fa-solid fa-signal"></i> Beginner</span>
+              </div>
+              <h3>Python Programming for Beginners</h3>
+              <p>Learn programming fundamentals using Python.</p>
+              <div class="course-footer">
+                <strong>Coming Soon</strong>
+                <a href="courses/python.html" aria-label="View Python course"><i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ADDED COURSE -->
+          <article class="course-card">
+            <div class="course-image">
+              <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=800" alt="UI UX design" loading="lazy">
+              <span class="course-badge">Creative Skills</span>
+            </div>
+            <div class="course-info">
+              <div class="course-meta">
+                <span><i class="fa-solid fa-clock"></i> Self-paced</span>
+                <span><i class="fa-solid fa-signal"></i> Beginner</span>
+              </div>
+              <h3>UI/UX Design Fundamentals</h3>
+              <p>Discover user experience and interface design principles.</p>
+              <div class="course-footer">
+                <strong>Coming Soon</strong>
+                <a href="courses/ui-ux.html" aria-label="View UI UX course"><i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ADDED COURSE -->
+          <article class="course-card">
+            <div class="course-image">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800" alt="Business and teamwork" loading="lazy">
+              <span class="course-badge">Business</span>
+            </div>
+            <div class="course-info">
+              <div class="course-meta">
+                <span><i class="fa-solid fa-clock"></i> Self-paced</span>
+                <span><i class="fa-solid fa-signal"></i> Beginner</span>
+              </div>
+              <h3>Introduction to Entrepreneurship</h3>
+              <p>Learn how to develop ideas and understand business basics.</p>
+              <div class="course-footer">
+                <strong>Coming Soon</strong>
+                <a href="courses/entrepreneurship.html" aria-label="View entrepreneurship course"><i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="courses-action">
+          <a href="#learning-paths" class="outline-btn" data-i18n="all_courses">
+            Explore All Courses
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================= NEW: LEARNING PATHS ================= -->
+
+    <section class="section" id="learning-paths">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">YOUR LEARNING JOURNEY</span>
+          <h2>Structured Learning Paths</h2>
+          <p>Follow organized learning journeys, from beginner foundations to advanced skills.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card">
+            <i class="fa-solid fa-code"></i>
+            <h3>Full-Stack Developer</h3>
+            <p>HTML, CSS, JavaScript, frontend, backend and databases.</p>
+            <a href="paths/full-stack.html">Explore Path <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-robot"></i>
+            <h3>AI & Data Science</h3>
+            <p>Python, data analysis, machine learning and AI foundations.</p>
+            <a href="paths/ai-data-science.html">Explore Path <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-user-shield"></i>
+            <h3>Cybersecurity Specialist</h3>
+            <p>Networking, Linux, security fundamentals and ethical hacking.</p>
+            <a href="paths/cybersecurity.html">Explore Path <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= NEW: LANGUAGE CENTER ================= -->
+
+    <section class="section" id="languages">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">UNIVERO LANGUAGE CENTER</span>
+          <h2>Learn Languages. Connect with the World.</h2>
+          <p>Explore language learning resources organized around the CEFR levels, from A1 to C2.</p>
+        </div>
+
+        <div class="category-grid">
+
+          <article class="category-card">
+            <div class="category-icon languages">
+              <i class="fa-solid fa-language"></i>
+            </div>
+            <h3>🇬🇧 English</h3>
+            <p>Grammar, vocabulary, speaking, listening and academic English.</p>
+            <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
+            <a href="languages/english.html">Explore English <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="category-card">
+            <div class="category-icon languages">
+              <i class="fa-solid fa-comments"></i>
+            </div>
+            <h3>🇫🇷 French</h3>
+            <p>Build French communication skills for education and everyday life.</p>
+            <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
+            <a href="languages/french.html">Explore French <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="category-card">
+            <div class="category-icon languages">
+              <i class="fa-solid fa-earth-europe"></i>
+            </div>
+            <h3>🇮🇹 Italian</h3>
+            <p>Learn Italian for travel, university, work and daily communication.</p>
+            <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
+            <a href="languages/italian.html">Explore Italian <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="category-card">
+            <div class="category-icon languages">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <h3>🇩🇪 German</h3>
+            <p>Develop German language skills for international opportunities.</p>
+            <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
+            <a href="languages/german.html">Explore German <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="category-card">
+            <div class="category-icon languages">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <h3>🇪🇸 Spanish</h3>
+            <p>Start learning Spanish through grammar, vocabulary and conversation.</p>
+            <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
+            <a href="languages/spanish.html">Explore Spanish <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+        </div>
+
+        <div class="section-heading" style="margin-top:45px;">
+          <h3>External Language Learning Resources</h3>
+          <p>Useful websites and learning platforms selected by UNIVERO Academy.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card">
+            <i class="fa-solid fa-headphones"></i>
+            <h3>BBC Learning English</h3>
+            <p>English lessons, listening activities and vocabulary.</p>
+            <a href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-book"></i>
+            <h3>DW Learn German</h3>
+            <p>German language courses and learning materials.</p>
+            <a href="https://learngerman.dw.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>France Éducation international</h3>
+            <p>French language learning and educational information.</p>
+            <a href="https://www.france-education-international.fr/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-flag"></i>
+            <h3>Italian Language Portal</h3>
+            <p>Resources for discovering and learning Italian.</p>
+            <a href="https://www.linguaitaliana.esteri.it/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-language"></i>
+            <h3>Instituto Cervantes</h3>
+            <p>Spanish language and cultural learning resources.</p>
+            <a href="https://www.cervantes.es/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= NEW: EXTERNAL LEARNING RESOURCES ================= -->
+
+    <section class="section" id="resources">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">LEARN FROM TRUSTED SOURCES</span>
+          <h2>Educational Resources & Platforms</h2>
+          <p>Explore external learning websites, official documentation and free educational material.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card">
+            <i class="fa-solid fa-laptop-code"></i>
+            <h3>freeCodeCamp</h3>
+            <p>Free coding lessons, projects and programming certifications.</p>
+            <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-brands fa-js"></i>
+            <h3>MDN Web Docs</h3>
+            <p>Technical documentation for HTML, CSS, JavaScript and web development.</p>
+            <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">Visit Documentation ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-database"></i>
+            <h3>Kaggle Learn</h3>
+            <p>Practical tutorials in Python, data science and machine learning.</p>
+            <a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-brain"></i>
+            <h3>DeepLearning.AI</h3>
+            <p>Artificial intelligence and machine learning educational programs.</p>
+            <a href="https://www.deeplearning.ai/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>PortSwigger Academy</h3>
+            <p>Free interactive web security lessons and practical labs.</p>
+            <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">Visit Academy ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-network-wired"></i>
+            <h3>Cisco Networking Academy</h3>
+            <p>Networking, cybersecurity and IT learning resources.</p>
+            <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Visit Academy ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-code-branch"></i>
+            <h3>The Odin Project</h3>
+            <p>A structured open curriculum for learning web development.</p>
+            <a href="https://www.theodinproject.com/" target="_blank" rel="noopener noreferrer">Visit Curriculum ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>OpenLearn</h3>
+            <p>Free courses and educational content across many subjects.</p>
+            <a href="https://www.open.edu/openlearn/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-robot"></i>
+            <h3>Hugging Face Learn</h3>
+            <p>Explore machine learning, AI models and practical tutorials.</p>
+            <a href="https://huggingface.co/learn" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= NEW: BLOG & ARTICLES ================= -->
+
+    <section class="section" id="blog">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">KNOWLEDGE & INSIGHTS</span>
+          <h2>Articles & Learning Guides</h2>
+          <p>Explore educational articles, practical advice and insights to support your development.</p>
+        </div>
+
+        <div class="course-grid">
+
+          <article class="course-card">
+            <div class="course-image">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" alt="Online learning" loading="lazy">
+            </div>
+            <div class="course-info">
+              <span class="course-meta">LEARNING STRATEGIES</span>
+              <h3>How to Build an Effective Self-Learning Routine</h3>
+              <p>Discover practical ways to organize your study time and stay motivated.</p>
+              <div class="course-footer">
+                <strong>Learning Guide</strong>
+                <a href="articles/self-learning-routine.html" aria-label="Read article"><i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-image">
+              <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800" alt="Artificial intelligence" loading="lazy">
+            </div>
+            <div class="course-info">
+              <span class="course-meta">ARTIFICIAL INTELLIGENCE</span>
+              <h3>Where Should Beginners Start with AI?</h3>
+              <p>Understand the foundations and skills needed to explore artificial intelligence.</p>
+              <div class="course-footer">
+                <strong>Technology Guide</strong>
+                <a href="articles/starting-with-ai.html" aria-label="Read article"><i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-image">
+              <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800" alt="Books and learning" loading="lazy">
+            </div>
+            <div class="course-info">
+              <span class="course-meta">LANGUAGES</span>
+              <h3>Why Learning a New Language Matters</h3>
+              <p>Discover how language skills can support academic and professional opportunities.</p>
+              <div class="course-footer">
+                <strong>Language Guide</strong>
+                <a href="articles/learning-languages.html" aria-label="Read article"><i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= NEW: TUTORIALS ================= -->
+
+    <section class="section" id="tutorials">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">PRACTICAL LEARNING</span>
+          <h2>Tutorials & Step-by-Step Guides</h2>
+          <p>Learn by doing with practical tutorials and guided exercises.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card">
+            <i class="fa-solid fa-code"></i>
+            <h3>Build Your First Website</h3>
+            <p>Start with HTML, CSS and JavaScript fundamentals.</p>
+            <a href="tutorials/first-website.html">Start Tutorial ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-brands fa-python"></i>
+            <h3>Python for Beginners</h3>
+            <p>Learn variables, conditions, loops and functions.</p>
+            <a href="tutorials/python-basics.html">Start Tutorial ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-pen-ruler"></i>
+            <h3>Digital Design Basics</h3>
+            <p>Explore typography, colors, layouts and visual communication.</p>
+            <a href="tutorials/digital-design.html">Start Tutorial ↗</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= NEW: CAREER DEVELOPMENT ================= -->
+
+    <section class="section" id="career">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">YOUR PROFESSIONAL FUTURE</span>
+          <h2>Career Development Center</h2>
+          <p>Develop practical skills and prepare for professional opportunities.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card">
+            <i class="fa-solid fa-file-lines"></i>
+            <h3>CV & Cover Letter</h3>
+            <p>Learn how to prepare a clear and professional CV and cover letter.</p>
+            <a href="career/cv-portfolio.html">Explore Guide ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-briefcase"></i>
+            <h3>Freelancing</h3>
+            <p>Understand how to build a portfolio, find clients and manage projects.</p>
+            <a href="career/freelancing.html">Explore Guide ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-comments"></i>
+            <h3>Interview Preparation</h3>
+            <p>Improve your communication and prepare for job interviews.</p>
+            <a href="career/interview-preparation.html">Explore Guide ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-lightbulb"></i>
+            <h3>Entrepreneurship</h3>
+            <p>Learn how to develop ideas, validate projects and understand business models.</p>
+            <a href="career/entrepreneurship.html">Explore Guide ↗</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= NEW: DIGITAL TOOLS ================= -->
+
+    <section class="section" id="tools">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">TOOLS FOR YOUR JOURNEY</span>
+          <h2>Useful Digital Tools</h2>
+          <p>Discover platforms that can help you study, design, code and organize your work.</p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card">
+            <i class="fa-solid fa-palette"></i>
+            <h3>Canva</h3>
+            <p>Create presentations, graphics and visual content.</p>
+            <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-brands fa-figma"></i>
+            <h3>Figma</h3>
+            <p>Design interfaces, prototypes and digital experiences.</p>
+            <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-brands fa-github"></i>
+            <h3>GitHub</h3>
+            <p>Host code, manage projects and collaborate with developers.</p>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
+          </article>
+
+          <article class="feature-card">
+            <i class="fa-solid fa-note-sticky"></i>
+            <h3>Notion</h3>
+            <p>Organize notes, study plans, projects and tasks.</p>
+            <a href="https://www.notion.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= INSTRUCTORS ================= -->
+
+    <section class="instructor-section section" id="instructors">
+      <div class="container instructor-grid">
+
+        <div class="instructor-content">
+
+          <span class="section-label" data-i18n="instructor_label">TEACH WITH US</span>
+
+          <h2 data-i18n="instructor_title">
+            Share Your Knowledge.
+            <span>Inspire The Future.</span>
+          </h2>
+
+          <p data-i18n="instructor_description">
+            Join UNIVERO Academy as an instructor. Share your expertise, create professional courses and reach learners around the world.
+          </p>
+
+          <ul class="instructor-benefits">
+            <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_1">Create and manage your courses</span></li>
+            <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_2">Build your professional profile</span></li>
+            <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_3">Submit qualifications for verification</span></li>
+            <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_4">Earn from your expertise</span></li>
+          </ul>
+
+          <a href="#" class="primary-btn">
+            <span data-i18n="join_instructor">Become an Instructor</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </div>
+
+        <div class="instructor-visual">
+          <img
+            src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1000"
+            alt="Professional instructor teaching"
+          >
+
+          <div class="instructor-note">
+            <i class="fa-solid fa-award"></i>
+            <span data-i18n="verified_teachers">Verified Instructors</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================= WHY US ================= -->
+
+    <section class="why-us section" id="about">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label" data-i18n="why_label">WHY UNIVERO</span>
+          <h2 data-i18n="why_title">Learning That Moves You Forward</h2>
+          <p data-i18n="why_description">
+            More than courses. A place to develop your potential.
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <div class="feature-card">
+            <i class="fa-solid fa-user-check"></i>
+            <h3 data-i18n="feature_1_title">Verified Instructors</h3>
+            <p data-i18n="feature_1_desc">Learn from instructors whose qualifications and experience are reviewed.</p>
+          </div>
+
+          <div class="feature-card">
+            <i class="fa-solid fa-laptop"></i>
+            <h3 data-i18n="feature_2_title">Flexible Learning</h3>
+            <p data-i18n="feature_2_desc">Learn online and develop skills at your own pace.</p>
+          </div>
+
+          <div class="feature-card">
+            <i class="fa-solid fa-briefcase"></i>
+            <h3 data-i18n="feature_3_title">Career Development</h3>
+            <p data-i18n="feature_3_desc">Build practical skills that support your professional future.</p>
+          </div>
+
+          <div class="feature-card">
+            <i class="fa-solid fa-earth-europe"></i>
+            <h3 data-i18n="feature_4_title">Global Community</h3>
+            <p data-i18n="feature_4_desc">Connect with instructors and learners from different countries.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= CTA ================= -->
+
+    <section class="cta-section">
+      <div class="container cta-content">
+        <span data-i18n="cta_label">YOUR JOURNEY STARTS TODAY</span>
+        <h2 data-i18n="cta_title">Invest in Yourself. Build Your Future.</h2>
+        <p data-i18n="cta_description">Take the next step towards your professional goals.</p>
+        <a href="#" class="cta-btn" data-i18n="cta_button">Join UNIVERO Academy</a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer class="footer">
+
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <a href="#" class="logo footer-logo">
+          <span class="logo-icon">U</span>
+          <span>UNIVERO<span class="logo-academy">ACADEMY</span></span>
+        </a>
+
+        <p data-i18n="footer_description">
+          Empowering people through education, professional skills and lifelong learning.
+        </p>
+
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4 data-i18n="footer_platform">Platform</h4>
+        <a href="#courses" data-i18n="nav_courses">Courses</a>
+        <a href="#categories" data-i18n="nav_categories">Categories</a>
+        <a href="#instructors" data-i18n="nav_instructors">Instructors</a>
+      </div>
+
+      <div class="footer-column">
+        <h4 data-i18n="footer_support">Support</h4>
+        <a href="#" data-i18n="footer_help">Help Center</a>
+        <a href="#" data-i18n="footer_contact">Contact Us</a>
+        <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
+      </div>
+
+      <div class="footer-column">
+        <h4 data-i18n="footer_company">UNIVERO</h4>
+        <a href="#about" data-i18n="nav_about">About Us</a>
+        <a href="#" data-i18n="footer_terms">Terms of Service</a>
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="currentYear"></span> UNIVERO Academy. All rights reserved.</p>
+      <span data-i18n="footer_tagline">Learn. Grow. Become.</span>
+    </div>
+
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
