@@ -1,6 +1,5 @@
-
 /* =========================================================
-   UNIVERO ACADEMY — COMPLETE JAVASCRIPT
+   UNIVERO ACADEMY — COMPLETE JAVASCRIPT V3
    Public Website + Instructor Space + Supabase
    Languages: EN / FR / AR
 ========================================================= */
@@ -44,7 +43,6 @@ const state = {
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
-
 const byId = (id) => document.getElementById(id);
 
 
@@ -57,6 +55,7 @@ const translations = {
     nav_home: "Home",
     nav_courses: "Courses",
     nav_categories: "Categories",
+    nav_languages: "Languages",
     nav_instructors: "Instructors",
     nav_about: "About Us",
     login: "Log In",
@@ -75,15 +74,45 @@ const translations = {
     category_label: "EXPLORE LEARNING",
     category_title: "Explore Our Categories",
     category_description: "Discover the knowledge and skills you need to move forward.",
+    cat_ai_title: "AI & Technology",
     cat_ai: "Artificial Intelligence, Python and Data Science",
+    cat_cyber_title: "Cybersecurity",
     cat_cyber: "Network Security and Ethical Hacking",
+    cat_languages_title: "Languages",
     cat_languages: "English, German, French and Italian",
+    cat_design_title: "Creative Skills",
     cat_design: "Graphic Design, UI/UX and Video Editing",
+    cat_business_title: "Business & Entrepreneurship",
+    cat_business: "Business management, marketing and startup skills.",
+    cat_personal_title: "Personal Development",
+    cat_personal: "Communication, productivity and leadership skills.",
     view_courses: "Explore",
     courses_label: "START LEARNING",
     courses_title: "Featured Courses",
     courses_description: "Discover courses designed to help you develop real-world skills.",
+    coming_soon: "Coming Soon",
     all_courses: "Explore All Courses",
+    paths_label: "YOUR LEARNING JOURNEY",
+    paths_title: "Structured Learning Paths",
+    paths_description: "Follow organized learning journeys, from beginner foundations to advanced skills.",
+    lang_center_label: "UNIVERO LANGUAGE CENTER",
+    lang_center_title: "Learn Languages. Connect with the World.",
+    lang_center_description: "Explore language learning resources organized around CEFR levels, from A1 to C2.",
+    resources_label: "LEARN FROM TRUSTED SOURCES",
+    resources_title: "Educational Resources & Platforms",
+    resources_description: "Explore external learning websites, official documentation and free educational material.",
+    blog_label: "KNOWLEDGE & INSIGHTS",
+    blog_title: "Articles & Learning Guides",
+    blog_description: "Explore educational articles, practical advice and insights to support your development.",
+    tutorials_label: "PRACTICAL LEARNING",
+    tutorials_title: "Tutorials & Step-by-Step Guides",
+    tutorials_description: "Learn by doing with practical tutorials and guided exercises.",
+    career_label: "YOUR PROFESSIONAL FUTURE",
+    career_title: "Career Development Center",
+    career_description: "Develop practical skills and prepare for professional opportunities.",
+    tools_label: "TOOLS FOR YOUR JOURNEY",
+    tools_title: "Useful Digital Tools",
+    tools_description: "Discover platforms that can help you study, design, code and organize your work.",
     instructor_label: "TEACH WITH US",
     instructor_title: "Share Your Knowledge. Inspire The Future.",
     instructor_description: "Join UNIVERO Academy as an instructor. Share your expertise, create professional courses and reach learners around the world.",
@@ -92,6 +121,7 @@ const translations = {
     benefit_3: "Submit qualifications for verification",
     benefit_4: "Earn from your expertise",
     join_instructor: "Become an Instructor",
+    instructor_login: "Instructor Login",
     verified_teachers: "Verified Instructors",
     why_label: "WHY UNIVERO",
     why_title: "Learning That Moves You Forward",
@@ -118,6 +148,7 @@ const translations = {
     nav_home: "Accueil",
     nav_courses: "Cours",
     nav_categories: "Catégories",
+    nav_languages: "Langues",
     nav_instructors: "Formateurs",
     nav_about: "À propos",
     login: "Connexion",
@@ -136,15 +167,45 @@ const translations = {
     category_label: "EXPLOREZ L'APPRENTISSAGE",
     category_title: "Explorez nos catégories",
     category_description: "Découvrez les connaissances et compétences nécessaires pour avancer.",
+    cat_ai_title: "IA & Technologie",
     cat_ai: "Intelligence artificielle, Python et science des données",
+    cat_cyber_title: "Cybersécurité",
     cat_cyber: "Sécurité réseau et hacking éthique",
+    cat_languages_title: "Langues",
     cat_languages: "Anglais, allemand, français et italien",
+    cat_design_title: "Compétences créatives",
     cat_design: "Design graphique, UI/UX et montage vidéo",
+    cat_business_title: "Business & Entrepreneuriat",
+    cat_business: "Gestion d'entreprise, marketing et création de projets.",
+    cat_personal_title: "Développement personnel",
+    cat_personal: "Communication, productivité et leadership.",
     view_courses: "Explorer",
     courses_label: "COMMENCEZ À APPRENDRE",
     courses_title: "Cours recommandés",
     courses_description: "Des cours pour développer des compétences pratiques.",
+    coming_soon: "Bientôt disponible",
     all_courses: "Explorer tous les cours",
+    paths_label: "VOTRE PARCOURS",
+    paths_title: "Parcours d'apprentissage structurés",
+    paths_description: "Suivez des parcours organisés, des bases jusqu'aux compétences avancées.",
+    lang_center_label: "CENTRE DE LANGUES UNIVERO",
+    lang_center_title: "Apprenez des langues. Connectez-vous au monde.",
+    lang_center_description: "Ressources linguistiques organisées selon les niveaux CECR, de A1 à C2.",
+    resources_label: "APPRENEZ DE SOURCES FIABLES",
+    resources_title: "Ressources et plateformes éducatives",
+    resources_description: "Découvrez des sites externes, documentations officielles et ressources gratuites.",
+    blog_label: "SAVOIR & PERSPECTIVES",
+    blog_title: "Articles et guides d'apprentissage",
+    blog_description: "Articles pratiques et conseils pour soutenir votre progression.",
+    tutorials_label: "APPRENTISSAGE PRATIQUE",
+    tutorials_title: "Tutoriels et guides étape par étape",
+    tutorials_description: "Apprenez par la pratique avec des tutoriels guidés.",
+    career_label: "VOTRE AVENIR PROFESSIONNEL",
+    career_title: "Centre de développement de carrière",
+    career_description: "Développez des compétences pratiques et préparez vos opportunités.",
+    tools_label: "OUTILS POUR VOTRE PARCOURS",
+    tools_title: "Outils numériques utiles",
+    tools_description: "Plateformes pour étudier, concevoir, coder et organiser votre travail.",
     instructor_label: "ENSEIGNEZ AVEC NOUS",
     instructor_title: "Partagez vos connaissances. Inspirez l'avenir.",
     instructor_description: "Rejoignez UNIVERO Academy comme formateur et partagez votre expertise.",
@@ -153,6 +214,7 @@ const translations = {
     benefit_3: "Soumettre vos qualifications",
     benefit_4: "Gagner grâce à votre expertise",
     join_instructor: "Devenir formateur",
+    instructor_login: "Connexion formateur",
     verified_teachers: "Formateurs vérifiés",
     why_label: "POURQUOI UNIVERO",
     why_title: "Un apprentissage qui vous fait avancer",
@@ -179,6 +241,7 @@ const translations = {
     nav_home: "الرئيسية",
     nav_courses: "الدورات",
     nav_categories: "التصنيفات",
+    nav_languages: "اللغات",
     nav_instructors: "المدربون",
     nav_about: "من نحن",
     login: "تسجيل الدخول",
@@ -197,15 +260,45 @@ const translations = {
     category_label: "اكتشف التعلم",
     category_title: "استكشف تصنيفاتنا",
     category_description: "اكتشف المعارف والمهارات التي تحتاجها للتقدم.",
+    cat_ai_title: "الذكاء الاصطناعي والتقنية",
     cat_ai: "الذكاء الاصطناعي وبايثون وعلوم البيانات",
+    cat_cyber_title: "الأمن السيبراني",
     cat_cyber: "أمن الشبكات والاختراق الأخلاقي",
+    cat_languages_title: "اللغات",
     cat_languages: "الإنجليزية والألمانية والفرنسية والإيطالية",
+    cat_design_title: "المهارات الإبداعية",
     cat_design: "التصميم الجرافيكي وتصميم الواجهات والمونتاج",
+    cat_business_title: "الأعمال وريادة الأعمال",
+    cat_business: "إدارة الأعمال والتسويق ومهارات المشاريع الناشئة.",
+    cat_personal_title: "التطوير الشخصي",
+    cat_personal: "مهارات التواصل والإنتاجية والقيادة.",
     view_courses: "استكشف",
     courses_label: "ابدأ التعلم",
     courses_title: "دورات مميزة",
     courses_description: "دورات تساعدك على اكتساب مهارات عملية.",
+    coming_soon: "قريبًا",
     all_courses: "استكشف جميع الدورات",
+    paths_label: "رحلتك التعليمية",
+    paths_title: "مسارات تعلم منظمة",
+    paths_description: "اتبع رحلات تعلم منظمة من الأساسيات حتى المهارات المتقدمة.",
+    lang_center_label: "مركز اللغات في UNIVERO",
+    lang_center_title: "تعلم اللغات. تواصل مع العالم.",
+    lang_center_description: "مصادر تعلم اللغات المنظمة حسب مستويات CEFR من A1 إلى C2.",
+    resources_label: "تعلم من مصادر موثوقة",
+    resources_title: "مصادر ومنصات تعليمية",
+    resources_description: "استكشف مواقع تعلم خارجية وتوثيقات رسمية ومواد مجانية.",
+    blog_label: "المعرفة والرؤى",
+    blog_title: "مقالات وأدلة تعلم",
+    blog_description: "مقالات تعليمية ونصائح عملية لدعم تطورك.",
+    tutorials_label: "تعلم عملي",
+    tutorials_title: "دروس تطبيقية وأدلة خطوة بخطوة",
+    tutorials_description: "تعلم بالممارسة عبر شروحات وتمارين موجهة.",
+    career_label: "مستقبلك المهني",
+    career_title: "مركز التطوير المهني",
+    career_description: "طوّر مهارات عملية واستعد للفرص المهنية.",
+    tools_label: "أدوات لرحلتك",
+    tools_title: "أدوات رقمية مفيدة",
+    tools_description: "منصات تساعدك على الدراسة والتصميم والبرمجة وتنظيم أعمالك.",
     instructor_label: "درّس معنا",
     instructor_title: "شارك معرفتك. ألهم المستقبل.",
     instructor_description: "انضم إلى UNIVERO Academy كمدرب وشارك خبرتك وأنشئ دورات احترافية.",
@@ -214,6 +307,7 @@ const translations = {
     benefit_3: "تقديم مؤهلاتك للتحقق",
     benefit_4: "تحقيق دخل من خبرتك",
     join_instructor: "انضم كمدرب",
+    instructor_login: "دخول المدربين",
     verified_teachers: "مدربون معتمدون",
     why_label: "لماذا UNIVERO",
     why_title: "تعلم يدفعك إلى الأمام",
@@ -250,6 +344,7 @@ function applyLanguage(language) {
   const html = document.documentElement;
   html.lang = language;
   html.dir = language === "ar" ? "rtl" : "ltr";
+  document.body.dir = language === "ar" ? "rtl" : "ltr";
 
   const select = byId("languageSelect");
   if (select) select.value = language;
@@ -258,14 +353,20 @@ function applyLanguage(language) {
     const key = element.dataset.i18n;
     const translated = translations[language][key];
 
-    if (translated) element.textContent = translated;
+    if (translated) {
+      const icon = element.querySelector("i");
+      if (icon) {
+        element.textContent = translated + " ";
+        element.appendChild(icon);
+      } else {
+        element.textContent = translated;
+      }
+    }
   });
 
   try {
     localStorage.setItem("univero_language", language);
-  } catch (error) {
-    console.warn("Language preference could not be saved.");
-  }
+  } catch (_) {}
 }
 
 function initializeLanguage() {
@@ -297,9 +398,7 @@ function initializePublicNavigation() {
 
     const icon = toggle.querySelector("i");
     if (icon) {
-      icon.className = isOpen
-        ? "fa-solid fa-xmark"
-        : "fa-solid fa-bars";
+      icon.className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
     }
   });
 
@@ -313,13 +412,15 @@ function initializePublicNavigation() {
     });
   });
 
-  // Close mobile menu when clicking outside.
   document.addEventListener("click", event => {
     if (!menu || !toggle) return;
 
     if (!menu.contains(event.target) && !toggle.contains(event.target)) {
       menu.classList.remove("active");
       toggle.setAttribute("aria-expanded", "false");
+
+      const icon = toggle.querySelector("i");
+      if (icon) icon.className = "fa-solid fa-bars";
     }
   });
 }
@@ -354,7 +455,6 @@ function initializePublicEffects() {
       .forEach(element => observer.observe(element));
   }
 
-  // Prevent empty placeholder links from jumping to the top.
   $$('a[href="#"]').forEach(link => {
     link.addEventListener("click", event => event.preventDefault());
   });
@@ -379,6 +479,16 @@ function closeInstructorApplication() {
 
   if (section) section.hidden = true;
   form?.reset();
+}
+
+function isValidHttpUrl(value) {
+  if (!value) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch (_) {
+    return false;
+  }
 }
 
 async function submitInstructorApplication(event) {
@@ -407,10 +517,15 @@ async function submitInstructorApplication(event) {
     return;
   }
 
+  if (!isValidHttpUrl(payload.portfolio)) {
+    showMessage(message, "Please enter a valid http:// or https:// portfolio URL.", "error");
+    return;
+  }
+
   if (!db) {
     showMessage(
       message,
-      "Supabase is not configured. Your application has not been submitted.",
+      "Supabase is not configured yet. Connect Supabase to submit applications.",
       "error"
     );
     return;
@@ -432,7 +547,6 @@ async function submitInstructorApplication(event) {
       "Your application has been submitted successfully. It is awaiting review.",
       "success"
     );
-
   } catch (error) {
     console.error(error);
     showMessage(message, friendlyError(error), "error");
@@ -474,6 +588,7 @@ function initializeLoginModal() {
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       closeInstructorLogin();
+      $(".dashboard-layout")?.classList.remove("sidebar-open");
     }
   });
 }
@@ -510,7 +625,7 @@ async function loginInstructor(event) {
 
     closeInstructorLogin();
     byId("instructorLoginForm").reset();
-
+    showMessage(message, "", "info");
   } catch (error) {
     console.error(error);
     showMessage(message, friendlyError(error), "error");
@@ -545,10 +660,10 @@ async function loadInstructorWorkspace(user) {
     loadLessons(),
     loadAssignments(),
     loadWithdrawals(),
-    loadPayments(),
-    loadStudents()
+    loadPayments()
   ]);
 
+  await loadStudents();
   renderAll();
 }
 
@@ -568,10 +683,10 @@ function openDashboard(profile) {
   setText("welcomeInstructorName", name);
   setText("instructorAvatar", name.trim().charAt(0).toUpperCase() || "I");
 
-  setText("profileName", name);
-  setText("profileTitle", profile.professional_title || "");
-  setText("profileEmail", state.user?.email || "");
-  setText("profileCountry", profile.country || "");
+  setValue("profileName", name);
+  setValue("profileTitle", profile.professional_title || "");
+  setValue("profileEmail", state.user?.email || "");
+  setValue("profileCountry", profile.country || "");
   setValue("profileBio", profile.bio || "");
   setValue("profileExpertise", profile.expertise || "");
   setValue("profilePortfolio", profile.portfolio || "");
@@ -612,7 +727,7 @@ async function logoutInstructor() {
 
 async function initializeAuth() {
   if (!db) {
-    console.warn("Supabase is not configured.");
+    console.warn("UNIVERO: Supabase is not configured.");
     return;
   }
 
@@ -656,10 +771,7 @@ function showDashboardPanel(panelName) {
   if (panel) panel.classList.add("active");
 
   $$(".dashboard-nav-item").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.panel === panelName
-    );
+    button.classList.toggle("active", button.dataset.panel === panelName);
   });
 
   $(".dashboard-layout")?.classList.remove("sidebar-open");
@@ -749,6 +861,8 @@ async function createCourse(event) {
   const message = byId("courseMessage");
   const button = form.querySelector('[type="submit"]');
 
+  const imageUrl = byId("courseImage").value.trim();
+
   const payload = {
     title: byId("courseTitle").value.trim(),
     category: byId("courseCategory").value,
@@ -756,7 +870,7 @@ async function createCourse(event) {
     language: byId("courseLanguage").value,
     price: Number(byId("coursePrice").value || 0),
     description: byId("courseDescription").value.trim(),
-    image_url: byId("courseImage").value.trim() || null,
+    image_url: imageUrl || null,
     requirements: byId("courseRequirements").value.trim(),
     objectives: byId("courseObjectives").value.trim(),
     status: "draft"
@@ -765,6 +879,11 @@ async function createCourse(event) {
   if (!payload.title || !payload.category ||
       !payload.level || !payload.description) {
     showMessage(message, "Please complete all required fields.", "error");
+    return;
+  }
+
+  if (!isValidHttpUrl(imageUrl)) {
+    showMessage(message, "Please enter a valid http:// or https:// image URL.", "error");
     return;
   }
 
@@ -777,7 +896,6 @@ async function createCourse(event) {
 
     form.reset();
     showMessage(message, "Course saved successfully.", "success");
-
   } catch (error) {
     console.error(error);
     showMessage(message, friendlyError(error), "error");
@@ -791,6 +909,8 @@ async function deleteCourse(id) {
 
   try {
     await deleteOwned("courses", id);
+    state.lessons = state.lessons.filter(item => String(item.course_id) !== String(id));
+    state.assignments = state.assignments.filter(item => String(item.course_id) !== String(id));
     await Promise.all([loadCourses(), loadLessons(), loadAssignments()]);
     renderAll();
   } catch (error) {
@@ -816,7 +936,7 @@ function renderCourses() {
     recent.innerHTML = `
       <i class="fa-solid fa-book-open"></i>
       <p>You haven't created any courses yet.</p>
-      <button class="outline-btn" data-action="create-first-course">
+      <button type="button" class="outline-btn" data-action="create-first-course">
         Create Your First Course
       </button>
     `;
@@ -832,7 +952,7 @@ function renderCourses() {
       <td>${escapeHTML(course.level)}</td>
       <td><span class="status-badge ${escapeHTML(course.status)}">${escapeHTML(course.status)}</span></td>
       <td>
-        <button class="text-btn" data-delete-course="${escapeHTML(course.id)}">
+        <button type="button" class="text-btn" data-delete-course="${escapeHTML(course.id)}">
           Delete
         </button>
       </td>
@@ -908,7 +1028,6 @@ async function createLesson(event) {
 
     form.reset();
     showMessage(message, "Lesson added successfully.", "success");
-
   } catch (error) {
     console.error(error);
     showMessage(message, friendlyError(error), "error");
@@ -980,7 +1099,6 @@ async function createAssignment(event) {
 
     form.reset();
     showMessage(message, "Activity created successfully.", "success");
-
   } catch (error) {
     console.error(error);
     showMessage(message, friendlyError(error), "error");
@@ -1017,6 +1135,12 @@ function renderAssignments() {
 async function loadStudents() {
   requireInstructor();
 
+  const courseIds = state.courses.map(course => course.id);
+  if (!courseIds.length) {
+    state.students = [];
+    return;
+  }
+
   const { data, error } = await db
     .from("enrollments")
     .select(`
@@ -1029,15 +1153,9 @@ async function loadStudents() {
         email
       )
     `)
-    .in(
-      "course_id",
-      state.courses.map(course => course.id).length
-        ? state.courses.map(course => course.id)
-        : ["00000000-0000-0000-0000-000000000000"]
-    );
+    .in("course_id", courseIds);
 
   if (error) {
-    // Enrollment data may not be configured yet.
     console.warn("Student records are unavailable:", error.message);
     state.students = [];
     return;
@@ -1093,8 +1211,7 @@ function renderPayments() {
   if (!table) return;
 
   const confirmed = state.payments.filter(
-    payment => payment.status === "confirmed" ||
-               payment.status === "paid"
+    payment => payment.status === "confirmed" || payment.status === "paid"
   );
 
   const pending = state.payments.filter(
@@ -1199,7 +1316,6 @@ async function createWithdrawal(event) {
       "Your withdrawal request has been submitted for administrative review.",
       "success"
     );
-
   } catch (error) {
     console.error(error);
     showMessage(message, friendlyError(error), "error");
@@ -1243,6 +1359,12 @@ async function saveInstructorProfile(event) {
   const message = byId("profileMessage");
   const button = form.querySelector('[type="submit"]');
 
+  const portfolio = byId("profilePortfolio").value.trim();
+  if (!isValidHttpUrl(portfolio)) {
+    showMessage(message, "Please enter a valid http:// or https:// portfolio URL.", "error");
+    return;
+  }
+
   try {
     requireInstructor();
     setButtonLoading(button, true, "Saving...");
@@ -1253,7 +1375,7 @@ async function saveInstructorProfile(event) {
       country: byId("profileCountry").value.trim(),
       bio: byId("profileBio").value.trim(),
       expertise: byId("profileExpertise").value.trim(),
-      portfolio: byId("profilePortfolio").value.trim()
+      portfolio
     };
 
     const { error } = await db
@@ -1265,15 +1387,14 @@ async function saveInstructorProfile(event) {
 
     state.profile = { ...state.profile, ...payload };
 
-    setText("instructorDisplayName", payload.full_name);
-    setText("welcomeInstructorName", payload.full_name);
+    setText("instructorDisplayName", payload.full_name || "Instructor");
+    setText("welcomeInstructorName", payload.full_name || "Instructor");
     setText(
       "instructorAvatar",
-      payload.full_name.charAt(0).toUpperCase() || "I"
+      (payload.full_name || "I").charAt(0).toUpperCase() || "I"
     );
 
     showMessage(message, "Profile updated successfully.", "success");
-
   } catch (error) {
     console.error(error);
     showMessage(message, friendlyError(error), "error");
@@ -1355,7 +1476,6 @@ async function savePaymentSettings(event) {
     state.profile = { ...state.profile, ...payload };
 
     showMessage(message, "Payment settings saved successfully.", "success");
-
   } catch (error) {
     console.error(error);
     showMessage(message, friendlyError(error), "error");
@@ -1408,7 +1528,6 @@ function initializeForms() {
   byId("paymentSettingsForm")
     ?.addEventListener("submit", savePaymentSettings);
 
-  // Certificate upload is handled separately from profile text fields.
   byId("profileCertificates")
     ?.addEventListener("change", async () => {
       const message = byId("profileMessage");
@@ -1422,7 +1541,6 @@ function initializeForms() {
       }
     });
 
-  // Event delegation for course actions.
   byId("instructorCoursesTable")?.addEventListener("click", event => {
     const button = event.target.closest("[data-delete-course]");
     if (button) deleteCourse(button.dataset.deleteCourse);
@@ -1454,7 +1572,7 @@ function showMessage(element, message, type = "info") {
   if (!element) return;
 
   element.textContent = message;
-  element.className = `form-message ${type}`;
+  element.className = message ? `form-message ${type}` : "";
   element.setAttribute("role", "status");
 }
 
@@ -1554,7 +1672,6 @@ async function initializeUnivero() {
 
 /* =========================================================
    25. GLOBAL FUNCTIONS
-   Required by inline onclick attributes in the HTML.
 ========================================================= */
 
 window.openInstructorApplication = openInstructorApplication;
