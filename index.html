@@ -9,952 +9,2386 @@
 
   <title>UNIVERO Academy | Learn. Grow. Become.</title>
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-  <!-- Main CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- ================= NAVBAR ================= -->
+<!-- ================= NAVBAR ================= -->
 
-  <header class="header">
-    <div class="container navbar">
+<header class="header">
+  <div class="container navbar">
 
-      <a href="#" class="logo">
+    <a href="#home" class="logo">
+      <span class="logo-icon">U</span>
+      <span>UNIVERO<span class="logo-academy">ACADEMY</span></span>
+    </a>
+
+    <nav class="nav-menu" id="navMenu">
+      <a href="#home" data-i18n="nav_home">Home</a>
+      <a href="#courses" data-i18n="nav_courses">Courses</a>
+      <a href="#categories" data-i18n="nav_categories">Categories</a>
+      <a href="#instructors" data-i18n="nav_instructors">Instructors</a>
+      <a href="#about" data-i18n="nav_about">About Us</a>
+    </nav>
+
+    <div class="nav-actions">
+
+      <select id="languageSelect" aria-label="Select language">
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+        <option value="ar">AR</option>
+      </select>
+
+      <a href="#login" class="login-btn" data-i18n="login"
+         onclick="openInstructorLogin(event)">Log In</a>
+
+      <a href="#instructors" class="signup-btn" data-i18n="signup">
+        Get Started
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+    </div>
+  </div>
+</header>
+
+
+<main id="publicWebsite">
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div class="hero-content">
+
+      <span class="hero-tag">
+        <i class="fa-solid fa-bolt"></i>
+        <span data-i18n="hero_tag">YOUR FUTURE STARTS HERE</span>
+      </span>
+
+      <h1 data-i18n="hero_title">
+        Learn New Skills.
+        <span>Build Your Future.</span>
+      </h1>
+
+      <p data-i18n="hero_description">
+        Discover professional courses, learn from experienced instructors
+        and develop the skills that open doors to new opportunities.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#courses" class="primary-btn">
+          <span data-i18n="explore_courses">Explore Courses</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <a href="#instructors" class="secondary-btn">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span data-i18n="become_instructor">Become an Instructor</span>
+        </a>
+      </div>
+
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <span>U</span>
+          <span>A</span>
+          <span>+</span>
+        </div>
+        <div>
+          <strong data-i18n="hero_trust">Learn without limits</strong>
+          <small data-i18n="hero_trust_sub">Skills for your next opportunity</small>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000"
+             alt="Students learning together">
+      </div>
+
+      <div class="floating-card floating-card-top">
+        <div class="floating-icon blue">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <strong data-i18n="card_learning">Smart Learning</strong>
+          <small data-i18n="card_learning_sub">Learn at your own pace</small>
+        </div>
+      </div>
+
+      <div class="floating-card floating-card-bottom">
+        <div class="floating-icon green">
+          <i class="fa-solid fa-certificate"></i>
+        </div>
+        <div>
+          <strong data-i18n="card_skills">Build Your Skills</strong>
+          <small data-i18n="card_skills_sub">Grow professionally</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= CATEGORIES ================= -->
+
+<section class="categories section" id="categories">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label" data-i18n="category_label">EXPLORE LEARNING</span>
+      <h2 data-i18n="category_title">Explore Our Categories</h2>
+      <p data-i18n="category_description">
+        Discover the knowledge and skills you need to move forward.
+      </p>
+    </div>
+
+    <div class="category-grid">
+
+      <a href="#courses" class="category-card">
+        <div class="category-icon ai"><i class="fa-solid fa-brain"></i></div>
+        <h3>AI & Technology</h3>
+        <p data-i18n="cat_ai">Artificial Intelligence, Python and Data Science</p>
+        <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="#courses" class="category-card">
+        <div class="category-icon cyber"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Cybersecurity</h3>
+        <p data-i18n="cat_cyber">Network Security and Ethical Hacking</p>
+        <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="#languages" class="category-card">
+        <div class="category-icon languages"><i class="fa-solid fa-language"></i></div>
+        <h3>Languages</h3>
+        <p data-i18n="cat_languages">English, German, French and Italian</p>
+        <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="#courses" class="category-card">
+        <div class="category-icon design"><i class="fa-solid fa-pen-ruler"></i></div>
+        <h3>Creative Skills</h3>
+        <p data-i18n="cat_design">Graphic Design, UI/UX and Video Editing</p>
+        <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="#courses" class="category-card">
+        <div class="category-icon business"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Business & Entrepreneurship</h3>
+        <p>Business management, marketing and startup skills.</p>
+        <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="#courses" class="category-card">
+        <div class="category-icon personal"><i class="fa-solid fa-user-tie"></i></div>
+        <h3>Personal Development</h3>
+        <p>Communication, productivity and leadership skills.</p>
+        <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= COURSES ================= -->
+
+<section class="courses section" id="courses">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label" data-i18n="courses_label">START LEARNING</span>
+      <h2 data-i18n="courses_title">Featured Courses</h2>
+      <p data-i18n="courses_description">
+        Discover courses designed to help you develop real-world skills.
+      </p>
+    </div>
+
+    <div class="course-grid">
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800" alt="Artificial Intelligence">
+          <span class="course-badge">AI & Technology</span>
+        </div>
+        <div class="course-info">
+          <div class="course-meta">
+            <span><i class="fa-solid fa-clock"></i> 20 Hours</span>
+            <span><i class="fa-solid fa-signal"></i> Beginner</span>
+          </div>
+          <h3>Introduction to Artificial Intelligence</h3>
+          <p>Discover AI fundamentals and practical applications.</p>
+          <div class="course-footer">
+            <strong>Coming Soon</strong>
+            <a href="#courses" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800" alt="Cybersecurity">
+          <span class="course-badge">Cybersecurity</span>
+        </div>
+        <div class="course-info">
+          <div class="course-meta">
+            <span><i class="fa-solid fa-clock"></i> 25 Hours</span>
+            <span><i class="fa-solid fa-signal"></i> Beginner</span>
+          </div>
+          <h3>Cybersecurity Fundamentals</h3>
+          <p>Understand networks, threats and digital security.</p>
+          <div class="course-footer">
+            <strong>Coming Soon</strong>
+            <a href="#courses" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800" alt="Language learning">
+          <span class="course-badge">Languages</span>
+        </div>
+        <div class="course-info">
+          <div class="course-meta">
+            <span><i class="fa-solid fa-clock"></i> 30 Hours</span>
+            <span><i class="fa-solid fa-signal"></i> Beginner</span>
+          </div>
+          <h3>English Language Development</h3>
+          <p>Improve your communication and professional English.</p>
+          <div class="course-footer">
+            <strong>Coming Soon</strong>
+            <a href="#courses" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800" alt="Python programming" loading="lazy">
+          <span class="course-badge">Programming</span>
+        </div>
+        <div class="course-info">
+          <div class="course-meta">
+            <span><i class="fa-solid fa-clock"></i> Self-paced</span>
+            <span><i class="fa-solid fa-signal"></i> Beginner</span>
+          </div>
+          <h3>Python Programming for Beginners</h3>
+          <p>Learn programming fundamentals using Python.</p>
+          <div class="course-footer">
+            <strong>Coming Soon</strong>
+            <a href="courses/python.html"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=800" alt="UI UX design" loading="lazy">
+          <span class="course-badge">Creative Skills</span>
+        </div>
+        <div class="course-info">
+          <div class="course-meta">
+            <span><i class="fa-solid fa-clock"></i> Self-paced</span>
+            <span><i class="fa-solid fa-signal"></i> Beginner</span>
+          </div>
+          <h3>UI/UX Design Fundamentals</h3>
+          <p>Discover user experience and interface design principles.</p>
+          <div class="course-footer">
+            <strong>Coming Soon</strong>
+            <a href="courses/ui-ux.html"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800" alt="Business and teamwork" loading="lazy">
+          <span class="course-badge">Business</span>
+        </div>
+        <div class="course-info">
+          <div class="course-meta">
+            <span><i class="fa-solid fa-clock"></i> Self-paced</span>
+            <span><i class="fa-solid fa-signal"></i> Beginner</span>
+          </div>
+          <h3>Introduction to Entrepreneurship</h3>
+          <p>Learn how to develop ideas and understand business basics.</p>
+          <div class="course-footer">
+            <strong>Coming Soon</strong>
+            <a href="courses/entrepreneurship.html"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="courses-action">
+      <a href="#learning-paths" class="outline-btn" data-i18n="all_courses">Explore All Courses</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= LEARNING PATHS ================= -->
+
+<section class="section" id="learning-paths">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">YOUR LEARNING JOURNEY</span>
+      <h2>Structured Learning Paths</h2>
+      <p>Follow organized learning journeys, from beginner foundations to advanced skills.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <article class="feature-card">
+        <i class="fa-solid fa-code"></i>
+        <h3>Full-Stack Developer</h3>
+        <p>HTML, CSS, JavaScript, frontend, backend and databases.</p>
+        <a href="paths/full-stack.html">Explore Path <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-robot"></i>
+        <h3>AI & Data Science</h3>
+        <p>Python, data analysis, machine learning and AI foundations.</p>
+        <a href="paths/ai-data-science.html">Explore Path <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-user-shield"></i>
+        <h3>Cybersecurity Specialist</h3>
+        <p>Networking, Linux, security fundamentals and ethical hacking.</p>
+        <a href="paths/cybersecurity.html">Explore Path <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= LANGUAGE CENTER ================= -->
+
+<section class="section" id="languages">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">UNIVERO LANGUAGE CENTER</span>
+      <h2>Learn Languages. Connect with the World.</h2>
+      <p>Explore language learning resources organized around CEFR levels, from A1 to C2.</p>
+    </div>
+
+    <div class="category-grid">
+
+      <article class="category-card">
+        <div class="category-icon languages"><i class="fa-solid fa-language"></i></div>
+        <h3>🇬🇧 English</h3>
+        <p>Grammar, vocabulary, speaking, listening and academic English.</p>
+        <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
+        <a href="languages/english.html">Explore English <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+      <article class="category-card">
+        <div class="category-icon languages"><i class="fa-solid fa-comments"></i></div>
+        <h3>🇫🇷 French</h3>
+        <p>Build French communication skills for education and everyday life.</p>
+        <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
+        <a href="languages/french.html">Explore French <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+      <article class="category-card">
+        <div class="category-icon languages"><i class="fa-solid fa-earth-europe"></i></div>
+        <h3>🇮🇹 Italian</h3>
+        <p>Learn Italian for travel, university, work and daily communication.</p>
+        <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
+        <a href="languages/italian.html">Explore Italian <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+      <article class="category-card">
+        <div class="category-icon languages"><i class="fa-solid fa-book-open"></i></div>
+        <h3>🇩🇪 German</h3>
+        <p>Develop German language skills for international opportunities.</p>
+        <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
+        <a href="languages/german.html">Explore German <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+      <article class="category-card">
+        <div class="category-icon languages"><i class="fa-solid fa-globe"></i></div>
+        <h3>🇪🇸 Spanish</h3>
+        <p>Start learning Spanish through grammar, vocabulary and conversation.</p>
+        <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
+        <a href="languages/spanish.html">Explore Spanish <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+    </div>
+
+    <div class="section-heading" style="margin-top:45px;">
+      <h3>External Language Learning Resources</h3>
+      <p>Useful websites and learning platforms selected by UNIVERO Academy.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <article class="feature-card">
+        <i class="fa-solid fa-headphones"></i>
+        <h3>BBC Learning English</h3>
+        <p>English lessons, listening activities and vocabulary.</p>
+        <a href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-book"></i>
+        <h3>DW Learn German</h3>
+        <p>German language courses and learning materials.</p>
+        <a href="https://learngerman.dw.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h3>France Éducation international</h3>
+        <p>French language learning and educational information.</p>
+        <a href="https://www.france-education-international.fr/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-flag"></i>
+        <h3>Italian Language Portal</h3>
+        <p>Resources for discovering and learning Italian.</p>
+        <a href="https://www.linguaitaliana.esteri.it/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-language"></i>
+        <h3>Instituto Cervantes</h3>
+        <p>Spanish language and cultural learning resources.</p>
+        <a href="https://www.cervantes.es/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= EXTERNAL RESOURCES ================= -->
+
+<section class="section" id="resources">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">LEARN FROM TRUSTED SOURCES</span>
+      <h2>Educational Resources & Platforms</h2>
+      <p>Explore external learning websites, official documentation and free educational material.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <article class="feature-card">
+        <i class="fa-solid fa-laptop-code"></i>
+        <h3>freeCodeCamp</h3>
+        <p>Free coding lessons, projects and programming certifications.</p>
+        <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-brands fa-js"></i>
+        <h3>MDN Web Docs</h3>
+        <p>Technical documentation for HTML, CSS, JavaScript and web development.</p>
+        <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">Visit Documentation ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-database"></i>
+        <h3>Kaggle Learn</h3>
+        <p>Practical tutorials in Python, data science and machine learning.</p>
+        <a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-brain"></i>
+        <h3>DeepLearning.AI</h3>
+        <p>Artificial intelligence and machine learning educational programs.</p>
+        <a href="https://www.deeplearning.ai/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>PortSwigger Academy</h3>
+        <p>Free interactive web security lessons and practical labs.</p>
+        <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">Visit Academy ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-network-wired"></i>
+        <h3>Cisco Networking Academy</h3>
+        <p>Networking, cybersecurity and IT learning resources.</p>
+        <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Visit Academy ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-code-branch"></i>
+        <h3>The Odin Project</h3>
+        <p>A structured open curriculum for learning web development.</p>
+        <a href="https://www.theodinproject.com/" target="_blank" rel="noopener noreferrer">Visit Curriculum ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-book-open"></i>
+        <h3>OpenLearn</h3>
+        <p>Free courses and educational content across many subjects.</p>
+        <a href="https://www.open.edu/openlearn/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-robot"></i>
+        <h3>Hugging Face Learn</h3>
+        <p>Explore machine learning, AI models and practical tutorials.</p>
+        <a href="https://huggingface.co/learn" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= BLOG ================= -->
+
+<section class="section" id="blog">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">KNOWLEDGE & INSIGHTS</span>
+      <h2>Articles & Learning Guides</h2>
+      <p>Explore educational articles, practical advice and insights to support your development.</p>
+    </div>
+
+    <div class="course-grid">
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" alt="Online learning" loading="lazy">
+        </div>
+        <div class="course-info">
+          <span class="course-meta">LEARNING STRATEGIES</span>
+          <h3>How to Build an Effective Self-Learning Routine</h3>
+          <p>Discover practical ways to organize your study time and stay motivated.</p>
+          <div class="course-footer">
+            <strong>Learning Guide</strong>
+            <a href="articles/self-learning-routine.html"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800" alt="Artificial intelligence" loading="lazy">
+        </div>
+        <div class="course-info">
+          <span class="course-meta">ARTIFICIAL INTELLIGENCE</span>
+          <h3>Where Should Beginners Start with AI?</h3>
+          <p>Understand the foundations and skills needed to explore artificial intelligence.</p>
+          <div class="course-footer">
+            <strong>Technology Guide</strong>
+            <a href="articles/starting-with-ai.html"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800" alt="Books and learning" loading="lazy">
+        </div>
+        <div class="course-info">
+          <span class="course-meta">LANGUAGES</span>
+          <h3>Why Learning a New Language Matters</h3>
+          <p>Discover how language skills can support academic and professional opportunities.</p>
+          <div class="course-footer">
+            <strong>Language Guide</strong>
+            <a href="articles/learning-languages.html"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= TUTORIALS ================= -->
+
+<section class="section" id="tutorials">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">PRACTICAL LEARNING</span>
+      <h2>Tutorials & Step-by-Step Guides</h2>
+      <p>Learn by doing with practical tutorials and guided exercises.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <article class="feature-card">
+        <i class="fa-solid fa-code"></i>
+        <h3>Build Your First Website</h3>
+        <p>Start with HTML, CSS and JavaScript fundamentals.</p>
+        <a href="tutorials/first-website.html">Start Tutorial ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-brands fa-python"></i>
+        <h3>Python for Beginners</h3>
+        <p>Learn variables, conditions, loops and functions.</p>
+        <a href="tutorials/python-basics.html">Start Tutorial ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-pen-ruler"></i>
+        <h3>Digital Design Basics</h3>
+        <p>Explore typography, colors, layouts and visual communication.</p>
+        <a href="tutorials/digital-design.html">Start Tutorial ↗</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CAREER ================= -->
+
+<section class="section" id="career">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">YOUR PROFESSIONAL FUTURE</span>
+      <h2>Career Development Center</h2>
+      <p>Develop practical skills and prepare for professional opportunities.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <article class="feature-card">
+        <i class="fa-solid fa-file-lines"></i>
+        <h3>CV & Cover Letter</h3>
+        <p>Learn how to prepare a clear and professional CV and cover letter.</p>
+        <a href="career/cv-portfolio.html">Explore Guide ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-briefcase"></i>
+        <h3>Freelancing</h3>
+        <p>Understand how to build a portfolio, find clients and manage projects.</p>
+        <a href="career/freelancing.html">Explore Guide ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-comments"></i>
+        <h3>Interview Preparation</h3>
+        <p>Improve your communication and prepare for job interviews.</p>
+        <a href="career/interview-preparation.html">Explore Guide ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-lightbulb"></i>
+        <h3>Entrepreneurship</h3>
+        <p>Learn how to develop ideas, validate projects and understand business models.</p>
+        <a href="career/entrepreneurship.html">Explore Guide ↗</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= DIGITAL TOOLS ================= -->
+
+<section class="section" id="tools">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">TOOLS FOR YOUR JOURNEY</span>
+      <h2>Useful Digital Tools</h2>
+      <p>Discover platforms that can help you study, design, code and organize your work.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <article class="feature-card">
+        <i class="fa-solid fa-palette"></i>
+        <h3>Canva</h3>
+        <p>Create presentations, graphics and visual content.</p>
+        <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-brands fa-figma"></i>
+        <h3>Figma</h3>
+        <p>Design interfaces, prototypes and digital experiences.</p>
+        <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-brands fa-github"></i>
+        <h3>GitHub</h3>
+        <p>Host code, manage projects and collaborate with developers.</p>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
+      </article>
+
+      <article class="feature-card">
+        <i class="fa-solid fa-note-sticky"></i>
+        <h3>Notion</h3>
+        <p>Organize notes, study plans, projects and tasks.</p>
+        <a href="https://www.notion.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= INSTRUCTORS ================= -->
+
+<section class="instructor-section section" id="instructors">
+  <div class="container instructor-grid">
+
+    <div class="instructor-content">
+
+      <span class="section-label" data-i18n="instructor_label">TEACH WITH US</span>
+
+      <h2 data-i18n="instructor_title">
+        Share Your Knowledge.
+        <span>Inspire The Future.</span>
+      </h2>
+
+      <p data-i18n="instructor_description">
+        Join UNIVERO Academy as an instructor. Share your expertise,
+        create professional courses and reach learners around the world.
+      </p>
+
+      <ul class="instructor-benefits">
+        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_1">Create and manage your courses</span></li>
+        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_2">Build your professional profile</span></li>
+        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_3">Submit qualifications for verification</span></li>
+        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_4">Earn from your expertise</span></li>
+      </ul>
+
+      <button type="button" class="primary-btn" onclick="openInstructorApplication()">
+        <span data-i18n="join_instructor">Become an Instructor</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+      <button type="button" class="secondary-btn" onclick="openInstructorLogin()">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        Instructor Login
+      </button>
+
+    </div>
+
+    <div class="instructor-visual">
+      <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1000"
+           alt="Professional instructor teaching">
+
+      <div class="instructor-note">
+        <i class="fa-solid fa-award"></i>
+        <span data-i18n="verified_teachers">Verified Instructors</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= INSTRUCTOR APPLICATION ================= -->
+
+<section class="section" id="instructorApplication" hidden>
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">JOIN OUR TEACHING COMMUNITY</span>
+      <h2>Instructor Application</h2>
+      <p>Tell us about yourself and your professional experience.</p>
+    </div>
+
+    <form id="instructorApplicationForm" class="instructor-form">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="appFullName">Full Name *</label>
+          <input type="text" id="appFullName" name="full_name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="appEmail">Email Address *</label>
+          <input type="email" id="appEmail" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="appCountry">Country *</label>
+          <input type="text" id="appCountry" name="country" required>
+        </div>
+
+        <div class="form-group">
+          <label for="appPhone">Phone Number</label>
+          <input type="tel" id="appPhone" name="phone">
+        </div>
+
+        <div class="form-group">
+          <label for="appSpecialization">Specialization *</label>
+          <select id="appSpecialization" name="specialization" required>
+            <option value="">Select specialization</option>
+            <option>Artificial Intelligence</option>
+            <option>Programming & Technology</option>
+            <option>Cybersecurity</option>
+            <option>Languages</option>
+            <option>Graphic Design</option>
+            <option>Business & Entrepreneurship</option>
+            <option>Personal Development</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="appExperience">Years of Experience</label>
+          <select id="appExperience" name="experience">
+            <option value="">Select experience</option>
+            <option>Less than 1 year</option>
+            <option>1–3 years</option>
+            <option>3–5 years</option>
+            <option>5–10 years</option>
+            <option>More than 10 years</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="appBio">Professional Biography *</label>
+          <textarea id="appBio" name="bio" rows="5" required></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="appQualifications">Qualifications and Certifications</label>
+          <textarea id="appQualifications" name="qualifications" rows="3"></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="appPortfolio">Portfolio / LinkedIn / Website</label>
+          <input type="url" id="appPortfolio" name="portfolio" placeholder="https://">
+        </div>
+
+      </div>
+
+      <p class="form-notice">
+        Your application will be reviewed by the UNIVERO Academy team.
+      </p>
+
+      <button type="submit" class="primary-btn">
+        Submit Application <i class="fa-solid fa-paper-plane"></i>
+      </button>
+
+      <button type="button" class="outline-btn" onclick="closeInstructorApplication()">
+        Cancel
+      </button>
+
+      <p id="applicationMessage" role="status" aria-live="polite"></p>
+
+    </form>
+
+  </div>
+</section>
+
+
+<!-- ================= WHY US ================= -->
+
+<section class="why-us section" id="about">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label" data-i18n="why_label">WHY UNIVERO</span>
+      <h2 data-i18n="why_title">Learning That Moves You Forward</h2>
+      <p data-i18n="why_description">More than courses. A place to develop your potential.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <i class="fa-solid fa-user-check"></i>
+        <h3 data-i18n="feature_1_title">Verified Instructors</h3>
+        <p data-i18n="feature_1_desc">Learn from instructors whose qualifications and experience are reviewed.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-laptop"></i>
+        <h3 data-i18n="feature_2_title">Flexible Learning</h3>
+        <p data-i18n="feature_2_desc">Learn online and develop skills at your own pace.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-briefcase"></i>
+        <h3 data-i18n="feature_3_title">Career Development</h3>
+        <p data-i18n="feature_3_desc">Build practical skills that support your professional future.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-earth-europe"></i>
+        <h3 data-i18n="feature_4_title">Global Community</h3>
+        <p data-i18n="feature_4_desc">Connect with instructors and learners from different countries.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta-section">
+  <div class="container cta-content">
+    <span data-i18n="cta_label">YOUR JOURNEY STARTS TODAY</span>
+    <h2 data-i18n="cta_title">Invest in Yourself. Build Your Future.</h2>
+    <p data-i18n="cta_description">Take the next step towards your professional goals.</p>
+    <a href="#instructors" class="cta-btn" data-i18n="cta_button">Join UNIVERO Academy</a>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ================================================== -->
+<!-- INSTRUCTOR DASHBOARD -->
+<!-- ================================================== -->
+
+<section id="instructorDashboard" class="instructor-dashboard" hidden>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="dashboard-sidebar">
+
+      <div class="dashboard-brand">
+        <span class="logo-icon">U</span>
+        <span>UNIVERO <small>INSTRUCTOR</small></span>
+      </div>
+
+      <div class="dashboard-user">
+        <div class="user-avatar" id="instructorAvatar">I</div>
+        <div>
+          <strong id="instructorDisplayName">Instructor</strong>
+          <small>Instructor Account</small>
+        </div>
+      </div>
+
+      <nav class="dashboard-nav" aria-label="Instructor navigation">
+
+        <button class="dashboard-nav-item active" data-panel="overview">
+          <i class="fa-solid fa-chart-pie"></i>
+          Dashboard
+        </button>
+
+        <button class="dashboard-nav-item" data-panel="myCourses">
+          <i class="fa-solid fa-book-open"></i>
+          My Courses
+        </button>
+
+        <button class="dashboard-nav-item" data-panel="createCourse">
+          <i class="fa-solid fa-circle-plus"></i>
+          Create Course
+        </button>
+
+        <button class="dashboard-nav-item" data-panel="lessons">
+          <i class="fa-solid fa-video"></i>
+          Lessons
+        </button>
+
+        <button class="dashboard-nav-item" data-panel="students">
+          <i class="fa-solid fa-users"></i>
+          My Students
+        </button>
+
+        <button class="dashboard-nav-item" data-panel="assignments">
+          <i class="fa-solid fa-clipboard-check"></i>
+          Assignments & Quizzes
+        </button>
+
+        <span class="dashboard-nav-label">FINANCIAL</span>
+
+        <button class="dashboard-nav-item" data-panel="earnings">
+          <i class="fa-solid fa-wallet"></i>
+          Payments & Earnings
+        </button>
+
+        <button class="dashboard-nav-item" data-panel="withdrawals">
+          <i class="fa-solid fa-money-bill-transfer"></i>
+          Withdrawals
+        </button>
+
+        <span class="dashboard-nav-label">ACCOUNT</span>
+
+        <button class="dashboard-nav-item" data-panel="profile">
+          <i class="fa-solid fa-user"></i>
+          My Profile
+        </button>
+
+        <button class="dashboard-nav-item" data-panel="settings">
+          <i class="fa-solid fa-gear"></i>
+          Settings
+        </button>
+
+      </nav>
+
+      <button type="button" class="dashboard-logout" onclick="logoutInstructor()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Log Out
+      </button>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <div class="dashboard-main">
+
+      <div class="dashboard-topbar">
+        <div>
+          <button class="dashboard-mobile-menu" id="dashboardMenuToggle" aria-label="Toggle dashboard menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <span class="dashboard-breadcrumb">UNIVERO / Instructor Space</span>
+        </div>
+
+        <div class="dashboard-top-actions">
+          <button type="button" class="dashboard-icon-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+          <span class="dashboard-status">
+            <i class="fa-solid fa-circle"></i> Instructor
+          </span>
+        </div>
+      </div>
+
+
+      <!-- OVERVIEW -->
+
+      <div class="dashboard-panel active" id="panel-overview">
+
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">INSTRUCTOR WORKSPACE</span>
+            <h1>Welcome back, <span id="welcomeInstructorName">Instructor</span>!</h1>
+            <p>Manage your teaching activities and track your performance.</p>
+          </div>
+
+          <button type="button" class="primary-btn" onclick="showDashboardPanel('createCourse')">
+            <i class="fa-solid fa-plus"></i> Create New Course
+          </button>
+        </div>
+
+        <div class="dashboard-stats">
+
+          <article class="dashboard-stat-card">
+            <div class="stat-icon blue"><i class="fa-solid fa-book-open"></i></div>
+            <span>Total Courses</span>
+            <strong id="statCourses">0</strong>
+            <small>Your courses</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-icon green"><i class="fa-solid fa-users"></i></div>
+            <span>Total Students</span>
+            <strong id="statStudents">0</strong>
+            <small>Registered learners</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-eye"></i></div>
+            <span>Course Views</span>
+            <strong id="statViews">0</strong>
+            <small>Overall views</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-icon orange"><i class="fa-solid fa-wallet"></i></div>
+            <span>Total Earnings</span>
+            <strong id="statEarnings">0.00 TND</strong>
+            <small>Illustrative value</small>
+          </article>
+
+        </div>
+
+        <div class="dashboard-content-grid">
+
+          <div class="dashboard-card">
+            <div class="dashboard-card-header">
+              <div>
+                <h3>Recent Courses</h3>
+                <p>Your latest course activity</p>
+              </div>
+              <button class="text-btn" onclick="showDashboardPanel('myCourses')">View All</button>
+            </div>
+
+            <div id="recentCoursesList" class="dashboard-empty">
+              <i class="fa-solid fa-book-open"></i>
+              <p>You haven't created any courses yet.</p>
+              <button class="outline-btn" onclick="showDashboardPanel('createCourse')">Create Your First Course</button>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="dashboard-card-header">
+              <div>
+                <h3>Quick Actions</h3>
+                <p>Manage your teaching workspace</p>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button onclick="showDashboardPanel('createCourse')">
+                <i class="fa-solid fa-plus"></i> New Course
+              </button>
+              <button onclick="showDashboardPanel('lessons')">
+                <i class="fa-solid fa-video"></i> Add Lesson
+              </button>
+              <button onclick="showDashboardPanel('assignments')">
+                <i class="fa-solid fa-file-pen"></i> Create Quiz
+              </button>
+              <button onclick="showDashboardPanel('earnings')">
+                <i class="fa-solid fa-wallet"></i> View Earnings
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- MY COURSES -->
+
+      <div class="dashboard-panel" id="panel-myCourses">
+
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">COURSE MANAGEMENT</span>
+            <h1>My Courses</h1>
+            <p>Manage your courses and publication status.</p>
+          </div>
+
+          <button class="primary-btn" onclick="showDashboardPanel('createCourse')">
+            <i class="fa-solid fa-plus"></i> New Course
+          </button>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <h3>All Courses</h3>
+            <span id="courseCountLabel">0 courses</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Category</th>
+                  <th>Level</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="instructorCoursesTable">
+                <tr>
+                  <td colspan="5" class="table-empty">No courses created yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- CREATE COURSE -->
+
+      <div class="dashboard-panel" id="panel-createCourse">
+
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">COURSE CREATION</span>
+            <h1>Create a New Course</h1>
+            <p>Share your knowledge with learners around the world.</p>
+          </div>
+        </div>
+
+        <form id="createCourseForm" class="dashboard-card dashboard-form">
+
+          <div class="form-grid">
+
+            <div class="form-group full-width">
+              <label for="courseTitle">Course Title *</label>
+              <input type="text" id="courseTitle" required placeholder="Example: Complete Python Course">
+            </div>
+
+            <div class="form-group">
+              <label for="courseCategory">Category *</label>
+              <select id="courseCategory" required>
+                <option value="">Select Category</option>
+                <option>AI & Technology</option>
+                <option>Programming</option>
+                <option>Cybersecurity</option>
+                <option>Languages</option>
+                <option>Creative Skills</option>
+                <option>Business</option>
+                <option>Personal Development</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="courseLevel">Difficulty Level *</label>
+              <select id="courseLevel" required>
+                <option value="">Select Level</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+                <option>All Levels</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="courseLanguage">Course Language</label>
+              <select id="courseLanguage">
+                <option>English</option>
+                <option>French</option>
+                <option>Arabic</option>
+                <option>Italian</option>
+                <option>German</option>
+                <option>Spanish</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="coursePrice">Price (TND)</label>
+              <input type="number" id="coursePrice" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="form-group full-width">
+              <label for="courseDescription">Course Description *</label>
+              <textarea id="courseDescription" rows="5" required placeholder="Describe what students will learn..."></textarea>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="courseImage">Course Image URL</label>
+              <input type="url" id="courseImage" placeholder="https://">
+            </div>
+
+            <div class="form-group full-width">
+              <label for="courseRequirements">Requirements</label>
+              <textarea id="courseRequirements" rows="3" placeholder="What should students know before starting?"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="courseObjectives">Learning Objectives</label>
+              <textarea id="courseObjectives" rows="3" placeholder="What will students be able to do?"></textarea>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">
+              <i class="fa-solid fa-floppy-disk"></i> Save Course
+            </button>
+            <button type="reset" class="outline-btn">Reset</button>
+          </div>
+
+          <p id="courseMessage" role="status" aria-live="polite"></p>
+
+        </form>
+
+      </div>
+
+
+      <!-- LESSONS -->
+
+      <div class="dashboard-panel" id="panel-lessons">
+
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">LEARNING CONTENT</span>
+            <h1>Lessons Management</h1>
+            <p>Create and organize your course lessons.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Add a New Lesson</h3>
+
+          <form id="lessonForm" class="dashboard-form">
+
+            <div class="form-grid">
+
+              <div class="form-group full-width">
+                <label for="lessonCourse">Select Course *</label>
+                <select id="lessonCourse" required>
+                  <option value="">Choose a course</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="lessonTitle">Lesson Title *</label>
+                <input type="text" id="lessonTitle" required>
+              </div>
+
+              <div class="form-group">
+                <label for="lessonType">Lesson Type</label>
+                <select id="lessonType">
+                  <option value="video">Video</option>
+                  <option value="text">Text Lesson</option>
+                  <option value="pdf">PDF Resource</option>
+                  <option value="link">External Resource</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="lessonContent">Lesson Content / Video URL</label>
+                <textarea id="lessonContent" rows="4"></textarea>
+              </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+              <i class="fa-solid fa-plus"></i> Add Lesson
+            </button>
+
+            <p id="lessonMessage" role="status"></p>
+
+          </form>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Course Lessons</h3>
+          <div id="lessonsList" class="dashboard-empty">
+            <i class="fa-solid fa-video"></i>
+            <p>No lessons added yet.</p>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- STUDENTS -->
+
+      <div class="dashboard-panel" id="panel-students">
+
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">LEARNER COMMUNITY</span>
+            <h1>My Students</h1>
+            <p>Follow your students and their learning progress.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <h3>Student List</h3>
+            <span>Student data will appear after platform integration</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Email</th>
+                  <th>Course</th>
+                  <th>Progress</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTable">
+                <tr>
+                  <td colspan="5" class="table-empty">
+                    No student records available yet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ASSIGNMENTS -->
+
+      <div class="dashboard-panel" id="panel-assignments">
+
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">ASSESSMENT CENTER</span>
+            <h1>Assignments & Quizzes</h1>
+            <p>Create activities to evaluate student progress.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Create an Assignment or Quiz</h3>
+
+          <form id="assignmentForm" class="dashboard-form">
+
+            <div class="form-grid">
+
+              <div class="form-group full-width">
+                <label for="assignmentCourse">Course *</label>
+                <select id="assignmentCourse" required>
+                  <option value="">Select Course</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="assignmentTitle">Title *</label>
+                <input type="text" id="assignmentTitle" required>
+              </div>
+
+              <div class="form-group">
+                <label for="assignmentType">Activity Type</label>
+                <select id="assignmentType">
+                  <option>Assignment</option>
+                  <option>Quiz</option>
+                  <option>Exam</option>
+                  <option>Practical Project</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="assignmentDescription">Instructions</label>
+                <textarea id="assignmentDescription" rows="4"></textarea>
+              </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">Create Activity</button>
+            <p id="assignmentMessage" role="status"></p>
+
+          </form>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>My Activities</h3>
+          <div id="assignmentsList" class="dashboard-empty">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <p>No activities created yet.</p>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- EARNINGS -->
+
+      <div class="dashboard-panel" id="panel-earnings">
+
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">FINANCIAL CENTER</span>
+            <h1>Payments & Earnings</h1>
+            <p>Track your course revenue and instructor payments.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-stats">
+
+          <article class="dashboard-stat-card">
+            <div class="stat-icon green"><i class="fa-solid fa-coins"></i></div>
+            <span>Total Earnings</span>
+            <strong id="totalEarnings">0.00 TND</strong>
+            <small>Confirmed earnings</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-icon blue"><i class="fa-solid fa-wallet"></i></div>
+            <span>Available Balance</span>
+            <strong id="availableBalance">0.00 TND</strong>
+            <small>Available for withdrawal</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-icon orange"><i class="fa-solid fa-hourglass-half"></i></div>
+            <span>Pending Payments</span>
+            <strong id="pendingPayments">0.00 TND</strong>
+            <small>Awaiting confirmation</small>
+          </article>
+
+        </div>
+
+        <div class="dashboard-content-grid">
+
+          <div class="dashboard-card">
+            <div class="dashboard-card-header">
+              <h3>Payment History</h3>
+            </div>
+
+            <div class="table-responsive">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentHistoryTable">
+                  <tr>
+                    <td colspan="4" class="table-empty">
+                      No confirmed payment records yet.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Payment Information</h3>
+            <p>Manage your preferred withdrawal method.</p>
+
+            <div class="payment-method-list">
+              <div><i class="fa-solid fa-mobile-screen"></i> D17</div>
+              <div><i class="fa-solid fa-mobile-screen-button"></i> Flouci</div>
+              <div><i class="fa-brands fa-paypal"></i> PayPal</div>
+              <div><i class="fa-solid fa-building-columns"></i> Bank Transfer</div>
+            </div>
+
+            <button class="outline-btn" onclick="showDashboardPanel('settings')">
+              Manage Payment Details
+            </button>
+          </div>
+
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Request a Withdrawal</h3>
+
+          <form id="withdrawalForm" class="dashboard-form">
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="withdrawalAmount">Amount (TND) *</label>
+                <input type="number" id="withdrawalAmount" min="1" step="0.01" required>
+              </div>
+
+              <div class="form-group">
+                <label for="withdrawalMethod">Payment Method *</label>
+                <select id="withdrawalMethod" required>
+                  <option value="">Choose a method</option>
+                  <option>D17</option>
+                  <option>Flouci</option>
+                  <option>PayPal</option>
+                  <option>Bank Transfer</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="withdrawalAccount">Account / Wallet Details *</label>
+                <input type="text" id="withdrawalAccount" required
+                       placeholder="Enter your payment account details">
+              </div>
+
+            </div>
+
+            <p class="form-notice">
+              Withdrawal requests require administrative review and payment verification.
+            </p>
+
+            <button type="submit" class="primary-btn">
+              <i class="fa-solid fa-money-bill-transfer"></i>
+              Request Withdrawal
+            </button>
+
+            <p id="withdrawalMessage" role="status"></p>
+
+          </form>
+        </div>
+
+      </div>
+
+
+      <!-- WITHDRAWALS -->
+
+      <div class="dashboard-panel" id="panel-withdrawals">
+
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">PAYOUT MANAGEMENT</span>
+            <h1>Withdrawal Requests</h1>
+            <p>Track the status of your payout requests.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="table-responsive">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="withdrawalsTable">
+                <tr>
+                  <td colspan="4" class="table-empty">
+                    No withdrawal requests yet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- PROFILE -->
+
+      <div class="dashboard-panel" id="panel-profile">
+
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">PROFESSIONAL IDENTITY</span>
+            <h1>My Instructor Profile</h1>
+            <p>Present your expertise and professional experience.</p>
+          </div>
+        </div>
+
+        <form id="instructorProfileForm" class="dashboard-card dashboard-form">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="profileName">Full Name</label>
+              <input type="text" id="profileName">
+            </div>
+
+            <div class="form-group">
+              <label for="profileTitle">Professional Title</label>
+              <input type="text" id="profileTitle" placeholder="Example: Web Developer">
+            </div>
+
+            <div class="form-group">
+              <label for="profileEmail">Email</label>
+              <input type="email" id="profileEmail">
+            </div>
+
+            <div class="form-group">
+              <label for="profileCountry">Country</label>
+              <input type="text" id="profileCountry">
+            </div>
+
+            <div class="form-group full-width">
+              <label for="profileBio">Biography</label>
+              <textarea id="profileBio" rows="5"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="profileExpertise">Areas of Expertise</label>
+              <input type="text" id="profileExpertise">
+            </div>
+
+            <div class="form-group full-width">
+              <label for="profilePortfolio">Portfolio URL</label>
+              <input type="url" id="profilePortfolio">
+            </div>
+
+            <div class="form-group full-width">
+              <label for="profileCertificates">Certificates / Qualifications</label>
+              <input type="file" id="profileCertificates" multiple accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+          </div>
+
+          <button type="submit" class="primary-btn">
+            <i class="fa-solid fa-floppy-disk"></i> Save Profile
+          </button>
+
+          <p id="profileMessage" role="status"></p>
+
+        </form>
+
+      </div>
+
+
+      <!-- SETTINGS -->
+
+      <div class="dashboard-panel" id="panel-settings">
+
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">ACCOUNT MANAGEMENT</span>
+            <h1>Account Settings</h1>
+            <p>Manage your account preferences and payment details.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Payment Methods</h3>
+
+          <form id="paymentSettingsForm" class="dashboard-form">
+
+            <div class="form-group">
+              <label for="settingsPaymentMethod">Preferred Payment Method</label>
+              <select id="settingsPaymentMethod">
+                <option value="">Select method</option>
+                <option>D17</option>
+                <option>Flouci</option>
+                <option>PayPal</option>
+                <option>Bank Transfer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="settingsPaymentAccount">Account / Wallet Details</label>
+              <input type="text" id="settingsPaymentAccount">
+            </div>
+
+            <button type="submit" class="primary-btn">Save Payment Settings</button>
+            <p id="paymentSettingsMessage" role="status"></p>
+
+          </form>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Account Information</h3>
+          <p id="accountInformation">
+            Your account information will appear here after authentication is configured.
+          </p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Security</h3>
+          <p>Account security and password management will be connected to Supabase Authentication.</p>
+          <button type="button" class="outline-btn" onclick="logoutInstructor()">
+            Log Out
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= INSTRUCTOR LOGIN MODAL ================= -->
+
+<div class="modal-overlay" id="instructorLoginModal" hidden>
+
+  <div class="modal-box">
+
+    <button class="modal-close" type="button" onclick="closeInstructorLogin()" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-logo">
+      <span class="logo-icon">U</span>
+    </div>
+
+    <h2>Instructor Login</h2>
+    <p>Access your UNIVERO teaching workspace.</p>
+
+    <form id="instructorLoginForm">
+
+      <div class="form-group">
+        <label for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" required autocomplete="email">
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="primary-btn">
+        <i class="fa-solid fa-right-to-bracket"></i> Log In
+      </button>
+
+      <p id="loginMessage" role="status"></p>
+
+    </form>
+
+    <p class="modal-footer-text">
+      Not an instructor yet?
+      <button type="button" class="text-btn" onclick="closeInstructorLogin();openInstructorApplication()">
+        Apply Here
+      </button>
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+  <div class="container footer-grid">
+
+    <div class="footer-brand">
+      <a href="#home" class="logo footer-logo">
         <span class="logo-icon">U</span>
         <span>UNIVERO<span class="logo-academy">ACADEMY</span></span>
       </a>
 
-      <!-- ORIGINAL NAVIGATION PRESERVED -->
-      <nav class="nav-menu" id="navMenu">
-        <a href="#home" data-i18n="nav_home">Home</a>
-        <a href="#courses" data-i18n="nav_courses">Courses</a>
-        <a href="#categories" data-i18n="nav_categories">Categories</a>
-        <a href="#instructors" data-i18n="nav_instructors">Instructors</a>
-        <a href="#about" data-i18n="nav_about">About Us</a>
-      </nav>
+      <p data-i18n="footer_description">
+        Empowering people through education, professional skills and lifelong learning.
+      </p>
 
-      <div class="nav-actions">
+      <div class="social-links">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+    </div>
 
-        <select id="languageSelect" aria-label="Select language">
-          <option value="en">EN</option>
-          <option value="fr">FR</option>
-          <option value="ar">AR</option>
-        </select>
+    <div class="footer-column">
+      <h4 data-i18n="footer_platform">Platform</h4>
+      <a href="#courses" data-i18n="nav_courses">Courses</a>
+      <a href="#categories" data-i18n="nav_categories">Categories</a>
+      <a href="#instructors" data-i18n="nav_instructors">Instructors</a>
+    </div>
 
-        <a href="#" class="login-btn" data-i18n="login">Log In</a>
+    <div class="footer-column">
+      <h4 data-i18n="footer_support">Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+    </div>
 
-        <a href="#" class="signup-btn" data-i18n="signup">
-          Get Started
-        </a>
+    <div class="footer-column">
+      <h4>UNIVERO</h4>
+      <a href="#about" data-i18n="nav_about">About Us</a>
+      <a href="#">Terms of Service</a>
+      <a href="#instructors">Become an Instructor</a>
+    </div>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
-          <i class="fa-solid fa-bars"></i>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© <span id="currentYear"></span> UNIVERO Academy. All rights reserved.</p>
+    <span data-i18n="footer_tagline">Learn. Grow. Become.</span>
+  </div>
+
+</footer>
+
+
+<!-- ================= SCRIPTS ================= -->
+
+<script>
+/* ==========================================
+   INSTRUCTOR SPACE - FRONTEND FOUNDATION
+   Supabase integration will be added later.
+========================================== */
+
+const publicWebsite = document.getElementById("publicWebsite");
+const instructorDashboard = document.getElementById("instructorDashboard");
+const loginModal = document.getElementById("instructorLoginModal");
+const applicationSection = document.getElementById("instructorApplication");
+
+let instructorCourses = [];
+let instructorLessons = [];
+let instructorAssignments = [];
+let instructorWithdrawals = [];
+
+let currentInstructor = null;
+
+
+/* NAVIGATION */
+
+function showDashboardPanel(panelName) {
+
+  document.querySelectorAll(".dashboard-panel").forEach(panel => {
+    panel.classList.remove("active");
+  });
+
+  const selectedPanel = document.getElementById("panel-" + panelName);
+
+  if (selectedPanel) {
+    selectedPanel.classList.add("active");
+  }
+
+  document.querySelectorAll(".dashboard-nav-item").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.panel === panelName
+    );
+  });
+
+  document.querySelector(".dashboard-layout")
+    ?.classList.remove("sidebar-open");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+document.querySelectorAll(".dashboard-nav-item").forEach(button => {
+  button.addEventListener("click", () => {
+    showDashboardPanel(button.dataset.panel);
+  });
+});
+
+
+/* APPLICATION */
+
+function openInstructorApplication() {
+  applicationSection.hidden = false;
+  applicationSection.scrollIntoView({ behavior: "smooth" });
+}
+
+function closeInstructorApplication() {
+  applicationSection.hidden = true;
+  document.getElementById("instructorApplicationForm").reset();
+}
+
+
+/* LOGIN MODAL */
+
+function openInstructorLogin(event) {
+  if (event) event.preventDefault();
+  loginModal.hidden = false;
+}
+
+function closeInstructorLogin() {
+  loginModal.hidden = true;
+}
+
+loginModal.addEventListener("click", function(event) {
+  if (event.target === loginModal) {
+    closeInstructorLogin();
+  }
+});
+
+
+/* DEMO DASHBOARD ACCESS
+   Replace with verified Supabase authentication.
+*/
+
+function openDashboard(user) {
+
+  currentInstructor = user;
+
+  publicWebsite.hidden = true;
+  instructorDashboard.hidden = false;
+  applicationSection.hidden = true;
+
+  const name = user.name || "Instructor";
+
+  document.getElementById("instructorDisplayName").textContent = name;
+  document.getElementById("welcomeInstructorName").textContent = name;
+  document.getElementById("instructorAvatar").textContent =
+    name.charAt(0).toUpperCase();
+
+  showDashboardPanel("overview");
+
+  window.scrollTo(0, 0);
+}
+
+
+/* LOGIN
+   Demo-only access. Never use this as real authentication.
+*/
+
+document.getElementById("instructorLoginForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "Authentication is not connected yet. Supabase integration is required.";
+  message.className = "form-notice";
+
+  // No fake successful login.
+});
+
+
+/* LOGOUT */
+
+function logoutInstructor() {
+
+  currentInstructor = null;
+
+  instructorDashboard.hidden = true;
+  publicWebsite.hidden = false;
+
+  closeInstructorLogin();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+/* APPLICATION FORM */
+
+document.getElementById("instructorApplicationForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const message = document.getElementById("applicationMessage");
+
+  message.textContent =
+    "Your application form is ready. Connect Supabase to submit and save applications securely.";
+
+  message.className = "form-notice";
+
+});
+
+
+/* COURSE CREATION */
+
+document.getElementById("createCourseForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const course = {
+    id: Date.now(),
+    title: document.getElementById("courseTitle").value.trim(),
+    category: document.getElementById("courseCategory").value,
+    level: document.getElementById("courseLevel").value,
+    language: document.getElementById("courseLanguage").value,
+    price: Number(document.getElementById("coursePrice").value),
+    description: document.getElementById("courseDescription").value.trim(),
+    image: document.getElementById("courseImage").value.trim(),
+    status: "Draft"
+  };
+
+  instructorCourses.push(course);
+
+  renderCourses();
+
+  document.getElementById("courseMessage").textContent =
+    "Course added to the temporary interface. Supabase is needed for permanent storage.";
+
+  this.reset();
+});
+
+
+/* RENDER COURSES */
+
+function renderCourses() {
+
+  const table = document.getElementById("instructorCoursesTable");
+  const recent = document.getElementById("recentCoursesList");
+
+  document.getElementById("statCourses").textContent =
+    instructorCourses.length;
+
+  document.getElementById("courseCountLabel").textContent =
+    instructorCourses.length + " courses";
+
+  if (!instructorCourses.length) {
+    table.innerHTML = `
+      <tr><td colspan="5" class="table-empty">No courses created yet.</td></tr>
+    `;
+
+    recent.innerHTML = `
+      <i class="fa-solid fa-book-open"></i>
+      <p>You haven't created any courses yet.</p>
+      <button class="outline-btn" onclick="showDashboardPanel('createCourse')">
+        Create Your First Course
+      </button>
+    `;
+
+    return;
+  }
+
+  table.innerHTML = instructorCourses.map(course => `
+    <tr>
+      <td>${escapeHTML(course.title)}</td>
+      <td>${escapeHTML(course.category)}</td>
+      <td>${escapeHTML(course.level)}</td>
+      <td><span class="status-badge draft">${course.status}</span></td>
+      <td>
+        <button class="text-btn" onclick="deleteCourse(${course.id})">
+          Delete
         </button>
+      </td>
+    </tr>
+  `).join("");
 
-      </div>
+  recent.innerHTML = instructorCourses.slice(-3).reverse().map(course => `
+    <div class="recent-course-item">
+      <strong>${escapeHTML(course.title)}</strong>
+      <span>${escapeHTML(course.category)} · ${escapeHTML(course.status)}</span>
     </div>
-  </header>
+  `).join("");
+
+  updateCourseSelects();
+}
 
 
-  <main>
+function deleteCourse(id) {
 
-    <!-- ================= HERO ================= -->
+  if (!confirm("Delete this temporary course?")) return;
 
-    <section class="hero" id="home">
-      <div class="container hero-grid">
+  instructorCourses = instructorCourses.filter(course => course.id !== id);
 
-        <div class="hero-content">
+  renderCourses();
+}
 
-          <span class="hero-tag">
-            <i class="fa-solid fa-bolt"></i>
-            <span data-i18n="hero_tag">YOUR FUTURE STARTS HERE</span>
-          </span>
 
-          <h1 data-i18n="hero_title">
-            Learn New Skills.
-            <span>Build Your Future.</span>
-          </h1>
+/* COURSE SELECTS */
 
-          <p data-i18n="hero_description">
-            Discover professional courses, learn from experienced instructors and develop the skills that open doors to new opportunities.
-          </p>
+function updateCourseSelects() {
 
-          <div class="hero-buttons">
-            <a href="#courses" class="primary-btn">
-              <span data-i18n="explore_courses">Explore Courses</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
+  const selects = [
+    document.getElementById("lessonCourse"),
+    document.getElementById("assignmentCourse")
+  ];
 
-            <a href="#instructors" class="secondary-btn">
-              <i class="fa-solid fa-chalkboard-user"></i>
-              <span data-i18n="become_instructor">Become an Instructor</span>
-            </a>
-          </div>
+  selects.forEach(select => {
 
-          <div class="hero-trust">
-            <div class="trust-avatars">
-              <span>U</span>
-              <span>A</span>
-              <span>+</span>
-            </div>
+    const previous = select.value;
 
-            <div>
-              <strong data-i18n="hero_trust">Learn without limits</strong>
-              <small data-i18n="hero_trust_sub">Skills for your next opportunity</small>
-            </div>
-          </div>
+    select.innerHTML = '<option value="">Select Course</option>';
 
-        </div>
+    instructorCourses.forEach(course => {
 
-        <div class="hero-visual">
+      const option = document.createElement("option");
 
-          <div class="hero-image">
-            <img
-              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000"
-              alt="Students learning together"
-            >
-          </div>
+      option.value = course.id;
+      option.textContent = course.title;
 
-          <div class="floating-card floating-card-top">
-            <div class="floating-icon blue">
-              <i class="fa-solid fa-graduation-cap"></i>
-            </div>
-            <div>
-              <strong data-i18n="card_learning">Smart Learning</strong>
-              <small data-i18n="card_learning_sub">Learn at your own pace</small>
-            </div>
-          </div>
+      select.appendChild(option);
 
-          <div class="floating-card floating-card-bottom">
-            <div class="floating-icon green">
-              <i class="fa-solid fa-certificate"></i>
-            </div>
-            <div>
-              <strong data-i18n="card_skills">Build Your Skills</strong>
-              <small data-i18n="card_skills_sub">Grow professionally</small>
-            </div>
-          </div>
+    });
 
-        </div>
+    if (instructorCourses.some(course => String(course.id) === previous)) {
+      select.value = previous;
+    }
 
+  });
+
+}
+
+
+/* LESSON CREATION */
+
+document.getElementById("lessonForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const lesson = {
+    id: Date.now(),
+    courseId: document.getElementById("lessonCourse").value,
+    title: document.getElementById("lessonTitle").value.trim(),
+    type: document.getElementById("lessonType").value,
+    content: document.getElementById("lessonContent").value.trim()
+  };
+
+  instructorLessons.push(lesson);
+
+  renderLessons();
+
+  document.getElementById("lessonMessage").textContent =
+    "Lesson added to the temporary interface. Supabase storage is not connected yet.";
+
+  this.reset();
+
+});
+
+
+function renderLessons() {
+
+  const container = document.getElementById("lessonsList");
+
+  if (!instructorLessons.length) {
+    container.innerHTML = `
+      <i class="fa-solid fa-video"></i>
+      <p>No lessons added yet.</p>
+    `;
+    return;
+  }
+
+  container.innerHTML = instructorLessons.map(lesson => {
+
+    const course = instructorCourses.find(
+      item => String(item.id) === String(lesson.courseId)
+    );
+
+    return `
+      <div class="recent-course-item">
+        <strong>${escapeHTML(lesson.title)}</strong>
+        <span>${escapeHTML(course?.title || "Course")} · ${escapeHTML(lesson.type)}</span>
       </div>
-    </section>
+    `;
 
+  }).join("");
 
-    <!-- ================= CATEGORIES ================= -->
+}
 
-    <section class="categories section" id="categories">
-      <div class="container">
 
-        <div class="section-heading">
-          <span class="section-label" data-i18n="category_label">EXPLORE LEARNING</span>
-          <h2 data-i18n="category_title">Explore Our Categories</h2>
-          <p data-i18n="category_description">
-            Discover the knowledge and skills you need to move forward.
-          </p>
-        </div>
+/* ASSIGNMENTS */
 
-        <div class="category-grid">
+document.getElementById("assignmentForm")
+.addEventListener("submit", function(event) {
 
-          <a href="#courses" class="category-card">
-            <div class="category-icon ai">
-              <i class="fa-solid fa-brain"></i>
-            </div>
-            <h3>AI & Technology</h3>
-            <p data-i18n="cat_ai">Artificial Intelligence, Python and Data Science</p>
-            <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
+  event.preventDefault();
 
-          <a href="#courses" class="category-card">
-            <div class="category-icon cyber">
-              <i class="fa-solid fa-shield-halved"></i>
-            </div>
-            <h3>Cybersecurity</h3>
-            <p data-i18n="cat_cyber">Network Security and Ethical Hacking</p>
-            <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
+  const assignment = {
+    id: Date.now(),
+    courseId: document.getElementById("assignmentCourse").value,
+    title: document.getElementById("assignmentTitle").value.trim(),
+    type: document.getElementById("assignmentType").value,
+    description: document.getElementById("assignmentDescription").value.trim()
+  };
 
-          <a href="#languages" class="category-card">
-            <div class="category-icon languages">
-              <i class="fa-solid fa-language"></i>
-            </div>
-            <h3>Languages</h3>
-            <p data-i18n="cat_languages">English, German, French and Italian</p>
-            <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
+  instructorAssignments.push(assignment);
 
-          <a href="#courses" class="category-card">
-            <div class="category-icon design">
-              <i class="fa-solid fa-pen-ruler"></i>
-            </div>
-            <h3>Creative Skills</h3>
-            <p data-i18n="cat_design">Graphic Design, UI/UX and Video Editing</p>
-            <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
+  renderAssignments();
 
-          <!-- ADDED CATEGORY -->
-          <a href="#courses" class="category-card">
-            <div class="category-icon business">
-              <i class="fa-solid fa-chart-line"></i>
-            </div>
-            <h3>Business & Entrepreneurship</h3>
-            <p>Business management, marketing and startup skills.</p>
-            <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
+  document.getElementById("assignmentMessage").textContent =
+    "Activity added to the temporary interface.";
 
-          <!-- ADDED CATEGORY -->
-          <a href="#courses" class="category-card">
-            <div class="category-icon personal">
-              <i class="fa-solid fa-user-tie"></i>
-            </div>
-            <h3>Personal Development</h3>
-            <p>Communication, productivity and leadership skills.</p>
-            <span>Explore <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
+  this.reset();
 
-        </div>
-      </div>
-    </section>
+});
 
 
-    <!-- ================= COURSES ================= -->
+function renderAssignments() {
 
-    <section class="courses section" id="courses">
-      <div class="container">
+  const container = document.getElementById("assignmentsList");
 
-        <div class="section-heading">
-          <span class="section-label" data-i18n="courses_label">START LEARNING</span>
-          <h2 data-i18n="courses_title">Featured Courses</h2>
-          <p data-i18n="courses_description">
-            Discover courses designed to help you develop real-world skills.
-          </p>
-        </div>
+  if (!instructorAssignments.length) {
+    container.innerHTML = `
+      <i class="fa-solid fa-clipboard-check"></i>
+      <p>No activities created yet.</p>
+    `;
+    return;
+  }
 
-        <div class="course-grid">
-
-          <article class="course-card">
-            <div class="course-image">
-              <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800" alt="Artificial Intelligence">
-              <span class="course-badge">AI & Technology</span>
-            </div>
-            <div class="course-info">
-              <div class="course-meta">
-                <span><i class="fa-solid fa-clock"></i> 20 Hours</span>
-                <span><i class="fa-solid fa-signal"></i> Beginner</span>
-              </div>
-              <h3>Introduction to Artificial Intelligence</h3>
-              <p>Discover AI fundamentals and practical applications.</p>
-              <div class="course-footer">
-                <strong>Coming Soon</strong>
-                <a href="#" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="course-card">
-            <div class="course-image">
-              <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800" alt="Cybersecurity">
-              <span class="course-badge">Cybersecurity</span>
-            </div>
-            <div class="course-info">
-              <div class="course-meta">
-                <span><i class="fa-solid fa-clock"></i> 25 Hours</span>
-                <span><i class="fa-solid fa-signal"></i> Beginner</span>
-              </div>
-              <h3>Cybersecurity Fundamentals</h3>
-              <p>Understand networks, threats and digital security.</p>
-              <div class="course-footer">
-                <strong>Coming Soon</strong>
-                <a href="#" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="course-card">
-            <div class="course-image">
-              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800" alt="Language learning">
-              <span class="course-badge">Languages</span>
-            </div>
-            <div class="course-info">
-              <div class="course-meta">
-                <span><i class="fa-solid fa-clock"></i> 30 Hours</span>
-                <span><i class="fa-solid fa-signal"></i> Beginner</span>
-              </div>
-              <h3>English Language Development</h3>
-              <p>Improve your communication and professional English.</p>
-              <div class="course-footer">
-                <strong>Coming Soon</strong>
-                <a href="#" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ADDED COURSE -->
-          <article class="course-card">
-            <div class="course-image">
-              <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800" alt="Python programming" loading="lazy">
-              <span class="course-badge">Programming</span>
-            </div>
-            <div class="course-info">
-              <div class="course-meta">
-                <span><i class="fa-solid fa-clock"></i> Self-paced</span>
-                <span><i class="fa-solid fa-signal"></i> Beginner</span>
-              </div>
-              <h3>Python Programming for Beginners</h3>
-              <p>Learn programming fundamentals using Python.</p>
-              <div class="course-footer">
-                <strong>Coming Soon</strong>
-                <a href="courses/python.html" aria-label="View Python course"><i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ADDED COURSE -->
-          <article class="course-card">
-            <div class="course-image">
-              <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=800" alt="UI UX design" loading="lazy">
-              <span class="course-badge">Creative Skills</span>
-            </div>
-            <div class="course-info">
-              <div class="course-meta">
-                <span><i class="fa-solid fa-clock"></i> Self-paced</span>
-                <span><i class="fa-solid fa-signal"></i> Beginner</span>
-              </div>
-              <h3>UI/UX Design Fundamentals</h3>
-              <p>Discover user experience and interface design principles.</p>
-              <div class="course-footer">
-                <strong>Coming Soon</strong>
-                <a href="courses/ui-ux.html" aria-label="View UI UX course"><i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ADDED COURSE -->
-          <article class="course-card">
-            <div class="course-image">
-              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800" alt="Business and teamwork" loading="lazy">
-              <span class="course-badge">Business</span>
-            </div>
-            <div class="course-info">
-              <div class="course-meta">
-                <span><i class="fa-solid fa-clock"></i> Self-paced</span>
-                <span><i class="fa-solid fa-signal"></i> Beginner</span>
-              </div>
-              <h3>Introduction to Entrepreneurship</h3>
-              <p>Learn how to develop ideas and understand business basics.</p>
-              <div class="course-footer">
-                <strong>Coming Soon</strong>
-                <a href="courses/entrepreneurship.html" aria-label="View entrepreneurship course"><i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <div class="courses-action">
-          <a href="#learning-paths" class="outline-btn" data-i18n="all_courses">
-            Explore All Courses
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ================= NEW: LEARNING PATHS ================= -->
-
-    <section class="section" id="learning-paths">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label">YOUR LEARNING JOURNEY</span>
-          <h2>Structured Learning Paths</h2>
-          <p>Follow organized learning journeys, from beginner foundations to advanced skills.</p>
-        </div>
-
-        <div class="features-grid">
-
-          <article class="feature-card">
-            <i class="fa-solid fa-code"></i>
-            <h3>Full-Stack Developer</h3>
-            <p>HTML, CSS, JavaScript, frontend, backend and databases.</p>
-            <a href="paths/full-stack.html">Explore Path <i class="fa-solid fa-arrow-right"></i></a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-robot"></i>
-            <h3>AI & Data Science</h3>
-            <p>Python, data analysis, machine learning and AI foundations.</p>
-            <a href="paths/ai-data-science.html">Explore Path <i class="fa-solid fa-arrow-right"></i></a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-user-shield"></i>
-            <h3>Cybersecurity Specialist</h3>
-            <p>Networking, Linux, security fundamentals and ethical hacking.</p>
-            <a href="paths/cybersecurity.html">Explore Path <i class="fa-solid fa-arrow-right"></i></a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= NEW: LANGUAGE CENTER ================= -->
-
-    <section class="section" id="languages">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label">UNIVERO LANGUAGE CENTER</span>
-          <h2>Learn Languages. Connect with the World.</h2>
-          <p>Explore language learning resources organized around the CEFR levels, from A1 to C2.</p>
-        </div>
-
-        <div class="category-grid">
-
-          <article class="category-card">
-            <div class="category-icon languages">
-              <i class="fa-solid fa-language"></i>
-            </div>
-            <h3>🇬🇧 English</h3>
-            <p>Grammar, vocabulary, speaking, listening and academic English.</p>
-            <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
-            <a href="languages/english.html">Explore English <i class="fa-solid fa-arrow-right"></i></a>
-          </article>
-
-          <article class="category-card">
-            <div class="category-icon languages">
-              <i class="fa-solid fa-comments"></i>
-            </div>
-            <h3>🇫🇷 French</h3>
-            <p>Build French communication skills for education and everyday life.</p>
-            <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
-            <a href="languages/french.html">Explore French <i class="fa-solid fa-arrow-right"></i></a>
-          </article>
-
-          <article class="category-card">
-            <div class="category-icon languages">
-              <i class="fa-solid fa-earth-europe"></i>
-            </div>
-            <h3>🇮🇹 Italian</h3>
-            <p>Learn Italian for travel, university, work and daily communication.</p>
-            <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
-            <a href="languages/italian.html">Explore Italian <i class="fa-solid fa-arrow-right"></i></a>
-          </article>
-
-          <article class="category-card">
-            <div class="category-icon languages">
-              <i class="fa-solid fa-book-open"></i>
-            </div>
-            <h3>🇩🇪 German</h3>
-            <p>Develop German language skills for international opportunities.</p>
-            <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
-            <a href="languages/german.html">Explore German <i class="fa-solid fa-arrow-right"></i></a>
-          </article>
-
-          <article class="category-card">
-            <div class="category-icon languages">
-              <i class="fa-solid fa-globe"></i>
-            </div>
-            <h3>🇪🇸 Spanish</h3>
-            <p>Start learning Spanish through grammar, vocabulary and conversation.</p>
-            <p><strong>Levels:</strong> A1 · A2 · B1 · B2 · C1 · C2</p>
-            <a href="languages/spanish.html">Explore Spanish <i class="fa-solid fa-arrow-right"></i></a>
-          </article>
-
-        </div>
-
-        <div class="section-heading" style="margin-top:45px;">
-          <h3>External Language Learning Resources</h3>
-          <p>Useful websites and learning platforms selected by UNIVERO Academy.</p>
-        </div>
-
-        <div class="features-grid">
-
-          <article class="feature-card">
-            <i class="fa-solid fa-headphones"></i>
-            <h3>BBC Learning English</h3>
-            <p>English lessons, listening activities and vocabulary.</p>
-            <a href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-book"></i>
-            <h3>DW Learn German</h3>
-            <p>German language courses and learning materials.</p>
-            <a href="https://learngerman.dw.com/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <h3>France Éducation international</h3>
-            <p>French language learning and educational information.</p>
-            <a href="https://www.france-education-international.fr/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-flag"></i>
-            <h3>Italian Language Portal</h3>
-            <p>Resources for discovering and learning Italian.</p>
-            <a href="https://www.linguaitaliana.esteri.it/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-language"></i>
-            <h3>Instituto Cervantes</h3>
-            <p>Spanish language and cultural learning resources.</p>
-            <a href="https://www.cervantes.es/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= NEW: EXTERNAL LEARNING RESOURCES ================= -->
-
-    <section class="section" id="resources">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label">LEARN FROM TRUSTED SOURCES</span>
-          <h2>Educational Resources & Platforms</h2>
-          <p>Explore external learning websites, official documentation and free educational material.</p>
-        </div>
-
-        <div class="features-grid">
-
-          <article class="feature-card">
-            <i class="fa-solid fa-laptop-code"></i>
-            <h3>freeCodeCamp</h3>
-            <p>Free coding lessons, projects and programming certifications.</p>
-            <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-brands fa-js"></i>
-            <h3>MDN Web Docs</h3>
-            <p>Technical documentation for HTML, CSS, JavaScript and web development.</p>
-            <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">Visit Documentation ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-database"></i>
-            <h3>Kaggle Learn</h3>
-            <p>Practical tutorials in Python, data science and machine learning.</p>
-            <a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-brain"></i>
-            <h3>DeepLearning.AI</h3>
-            <p>Artificial intelligence and machine learning educational programs.</p>
-            <a href="https://www.deeplearning.ai/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-shield-halved"></i>
-            <h3>PortSwigger Academy</h3>
-            <p>Free interactive web security lessons and practical labs.</p>
-            <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">Visit Academy ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-network-wired"></i>
-            <h3>Cisco Networking Academy</h3>
-            <p>Networking, cybersecurity and IT learning resources.</p>
-            <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Visit Academy ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-code-branch"></i>
-            <h3>The Odin Project</h3>
-            <p>A structured open curriculum for learning web development.</p>
-            <a href="https://www.theodinproject.com/" target="_blank" rel="noopener noreferrer">Visit Curriculum ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-book-open"></i>
-            <h3>OpenLearn</h3>
-            <p>Free courses and educational content across many subjects.</p>
-            <a href="https://www.open.edu/openlearn/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-robot"></i>
-            <h3>Hugging Face Learn</h3>
-            <p>Explore machine learning, AI models and practical tutorials.</p>
-            <a href="https://huggingface.co/learn" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= NEW: BLOG & ARTICLES ================= -->
-
-    <section class="section" id="blog">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label">KNOWLEDGE & INSIGHTS</span>
-          <h2>Articles & Learning Guides</h2>
-          <p>Explore educational articles, practical advice and insights to support your development.</p>
-        </div>
-
-        <div class="course-grid">
-
-          <article class="course-card">
-            <div class="course-image">
-              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" alt="Online learning" loading="lazy">
-            </div>
-            <div class="course-info">
-              <span class="course-meta">LEARNING STRATEGIES</span>
-              <h3>How to Build an Effective Self-Learning Routine</h3>
-              <p>Discover practical ways to organize your study time and stay motivated.</p>
-              <div class="course-footer">
-                <strong>Learning Guide</strong>
-                <a href="articles/self-learning-routine.html" aria-label="Read article"><i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="course-card">
-            <div class="course-image">
-              <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800" alt="Artificial intelligence" loading="lazy">
-            </div>
-            <div class="course-info">
-              <span class="course-meta">ARTIFICIAL INTELLIGENCE</span>
-              <h3>Where Should Beginners Start with AI?</h3>
-              <p>Understand the foundations and skills needed to explore artificial intelligence.</p>
-              <div class="course-footer">
-                <strong>Technology Guide</strong>
-                <a href="articles/starting-with-ai.html" aria-label="Read article"><i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="course-card">
-            <div class="course-image">
-              <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800" alt="Books and learning" loading="lazy">
-            </div>
-            <div class="course-info">
-              <span class="course-meta">LANGUAGES</span>
-              <h3>Why Learning a New Language Matters</h3>
-              <p>Discover how language skills can support academic and professional opportunities.</p>
-              <div class="course-footer">
-                <strong>Language Guide</strong>
-                <a href="articles/learning-languages.html" aria-label="Read article"><i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= NEW: TUTORIALS ================= -->
-
-    <section class="section" id="tutorials">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label">PRACTICAL LEARNING</span>
-          <h2>Tutorials & Step-by-Step Guides</h2>
-          <p>Learn by doing with practical tutorials and guided exercises.</p>
-        </div>
-
-        <div class="features-grid">
-
-          <article class="feature-card">
-            <i class="fa-solid fa-code"></i>
-            <h3>Build Your First Website</h3>
-            <p>Start with HTML, CSS and JavaScript fundamentals.</p>
-            <a href="tutorials/first-website.html">Start Tutorial ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-brands fa-python"></i>
-            <h3>Python for Beginners</h3>
-            <p>Learn variables, conditions, loops and functions.</p>
-            <a href="tutorials/python-basics.html">Start Tutorial ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-pen-ruler"></i>
-            <h3>Digital Design Basics</h3>
-            <p>Explore typography, colors, layouts and visual communication.</p>
-            <a href="tutorials/digital-design.html">Start Tutorial ↗</a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= NEW: CAREER DEVELOPMENT ================= -->
-
-    <section class="section" id="career">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label">YOUR PROFESSIONAL FUTURE</span>
-          <h2>Career Development Center</h2>
-          <p>Develop practical skills and prepare for professional opportunities.</p>
-        </div>
-
-        <div class="features-grid">
-
-          <article class="feature-card">
-            <i class="fa-solid fa-file-lines"></i>
-            <h3>CV & Cover Letter</h3>
-            <p>Learn how to prepare a clear and professional CV and cover letter.</p>
-            <a href="career/cv-portfolio.html">Explore Guide ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-briefcase"></i>
-            <h3>Freelancing</h3>
-            <p>Understand how to build a portfolio, find clients and manage projects.</p>
-            <a href="career/freelancing.html">Explore Guide ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-comments"></i>
-            <h3>Interview Preparation</h3>
-            <p>Improve your communication and prepare for job interviews.</p>
-            <a href="career/interview-preparation.html">Explore Guide ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-lightbulb"></i>
-            <h3>Entrepreneurship</h3>
-            <p>Learn how to develop ideas, validate projects and understand business models.</p>
-            <a href="career/entrepreneurship.html">Explore Guide ↗</a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= NEW: DIGITAL TOOLS ================= -->
-
-    <section class="section" id="tools">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label">TOOLS FOR YOUR JOURNEY</span>
-          <h2>Useful Digital Tools</h2>
-          <p>Discover platforms that can help you study, design, code and organize your work.</p>
-        </div>
-
-        <div class="features-grid">
-
-          <article class="feature-card">
-            <i class="fa-solid fa-palette"></i>
-            <h3>Canva</h3>
-            <p>Create presentations, graphics and visual content.</p>
-            <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-brands fa-figma"></i>
-            <h3>Figma</h3>
-            <p>Design interfaces, prototypes and digital experiences.</p>
-            <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-brands fa-github"></i>
-            <h3>GitHub</h3>
-            <p>Host code, manage projects and collaborate with developers.</p>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
-          </article>
-
-          <article class="feature-card">
-            <i class="fa-solid fa-note-sticky"></i>
-            <h3>Notion</h3>
-            <p>Organize notes, study plans, projects and tasks.</p>
-            <a href="https://www.notion.com/" target="_blank" rel="noopener noreferrer">Visit Tool ↗</a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= INSTRUCTORS ================= -->
-
-    <section class="instructor-section section" id="instructors">
-      <div class="container instructor-grid">
-
-        <div class="instructor-content">
-
-          <span class="section-label" data-i18n="instructor_label">TEACH WITH US</span>
-
-          <h2 data-i18n="instructor_title">
-            Share Your Knowledge.
-            <span>Inspire The Future.</span>
-          </h2>
-
-          <p data-i18n="instructor_description">
-            Join UNIVERO Academy as an instructor. Share your expertise, create professional courses and reach learners around the world.
-          </p>
-
-          <ul class="instructor-benefits">
-            <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_1">Create and manage your courses</span></li>
-            <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_2">Build your professional profile</span></li>
-            <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_3">Submit qualifications for verification</span></li>
-            <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_4">Earn from your expertise</span></li>
-          </ul>
-
-          <a href="#" class="primary-btn">
-            <span data-i18n="join_instructor">Become an Instructor</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-
-        </div>
-
-        <div class="instructor-visual">
-          <img
-            src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1000"
-            alt="Professional instructor teaching"
-          >
-
-          <div class="instructor-note">
-            <i class="fa-solid fa-award"></i>
-            <span data-i18n="verified_teachers">Verified Instructors</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ================= WHY US ================= -->
-
-    <section class="why-us section" id="about">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-label" data-i18n="why_label">WHY UNIVERO</span>
-          <h2 data-i18n="why_title">Learning That Moves You Forward</h2>
-          <p data-i18n="why_description">
-            More than courses. A place to develop your potential.
-          </p>
-        </div>
-
-        <div class="features-grid">
-
-          <div class="feature-card">
-            <i class="fa-solid fa-user-check"></i>
-            <h3 data-i18n="feature_1_title">Verified Instructors</h3>
-            <p data-i18n="feature_1_desc">Learn from instructors whose qualifications and experience are reviewed.</p>
-          </div>
-
-          <div class="feature-card">
-            <i class="fa-solid fa-laptop"></i>
-            <h3 data-i18n="feature_2_title">Flexible Learning</h3>
-            <p data-i18n="feature_2_desc">Learn online and develop skills at your own pace.</p>
-          </div>
-
-          <div class="feature-card">
-            <i class="fa-solid fa-briefcase"></i>
-            <h3 data-i18n="feature_3_title">Career Development</h3>
-            <p data-i18n="feature_3_desc">Build practical skills that support your professional future.</p>
-          </div>
-
-          <div class="feature-card">
-            <i class="fa-solid fa-earth-europe"></i>
-            <h3 data-i18n="feature_4_title">Global Community</h3>
-            <p data-i18n="feature_4_desc">Connect with instructors and learners from different countries.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ================= CTA ================= -->
-
-    <section class="cta-section">
-      <div class="container cta-content">
-        <span data-i18n="cta_label">YOUR JOURNEY STARTS TODAY</span>
-        <h2 data-i18n="cta_title">Invest in Yourself. Build Your Future.</h2>
-        <p data-i18n="cta_description">Take the next step towards your professional goals.</p>
-        <a href="#" class="cta-btn" data-i18n="cta_button">Join UNIVERO Academy</a>
-      </div>
-    </section>
-
-  </main>
-
-
-  <!-- ================= FOOTER ================= -->
-
-  <footer class="footer">
-
-    <div class="container footer-grid">
-
-      <div class="footer-brand">
-        <a href="#" class="logo footer-logo">
-          <span class="logo-icon">U</span>
-          <span>UNIVERO<span class="logo-academy">ACADEMY</span></span>
-        </a>
-
-        <p data-i18n="footer_description">
-          Empowering people through education, professional skills and lifelong learning.
-        </p>
-
-        <div class="social-links">
-          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        </div>
-      </div>
-
-      <div class="footer-column">
-        <h4 data-i18n="footer_platform">Platform</h4>
-        <a href="#courses" data-i18n="nav_courses">Courses</a>
-        <a href="#categories" data-i18n="nav_categories">Categories</a>
-        <a href="#instructors" data-i18n="nav_instructors">Instructors</a>
-      </div>
-
-      <div class="footer-column">
-        <h4 data-i18n="footer_support">Support</h4>
-        <a href="#" data-i18n="footer_help">Help Center</a>
-        <a href="#" data-i18n="footer_contact">Contact Us</a>
-        <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
-      </div>
-
-      <div class="footer-column">
-        <h4 data-i18n="footer_company">UNIVERO</h4>
-        <a href="#about" data-i18n="nav_about">About Us</a>
-        <a href="#" data-i18n="footer_terms">Terms of Service</a>
-      </div>
-
+  container.innerHTML = instructorAssignments.map(item => `
+    <div class="recent-course-item">
+      <strong>${escapeHTML(item.title)}</strong>
+      <span>${escapeHTML(item.type)}</span>
     </div>
+  `).join("");
 
-    <div class="container footer-bottom">
-      <p>© <span id="currentYear"></span> UNIVERO Academy. All rights reserved.</p>
-      <span data-i18n="footer_tagline">Learn. Grow. Become.</span>
-    </div>
+}
 
-  </footer>
 
-  <script src="script.js"></script>
+/* WITHDRAWAL REQUEST */
 
+document.getElementById("withdrawalForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const amount = Number(
+    document.getElementById("withdrawalAmount").value
+  );
+
+  const method = document.getElementById("withdrawalMethod").value;
+  const account = document.getElementById("withdrawalAccount").value.trim();
+
+  if (!amount || amount <= 0 || !method || !account) {
+    document.getElementById("withdrawalMessage").textContent =
+      "Please complete all required fields.";
+    return;
+  }
+
+  document.getElementById("withdrawalMessage").textContent =
+    "Withdrawal requests cannot be submitted until the secure payment and Supabase backend is configured.";
+
+});
+
+
+/* PROFILE */
+
+document.getElementById("instructorProfileForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  document.getElementById("profileMessage").textContent =
+    "Profile interface ready. Supabase is needed to save your profile permanently.";
+
+});
+
+
+/* PAYMENT SETTINGS */
+
+document.getElementById("paymentSettingsForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  document.getElementById("paymentSettingsMessage").textContent =
+    "Payment settings interface ready. Secure backend storage is not connected yet.";
+
+});
+
+
+/* MOBILE DASHBOARD MENU */
+
+document.getElementById("dashboardMenuToggle")
+.addEventListener("click", function() {
+
+  document.querySelector(".dashboard-layout")
+    .classList.toggle("sidebar-open");
+
+});
+
+
+/* SAFE HTML OUTPUT */
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+
+}
+
+
+/* YEAR */
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+</script>
+
+<script src="script.js"></script>
+
+<!-- Supabase Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Main JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
 </body>
 </html>
