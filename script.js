@@ -1,3 +1,8 @@
+/* =========================================================
+   UNIVERO ACADEMY — COMPLETE JAVASCRIPT V3
+   Public Website + Instructor Space + Supabase
+   Languages: EN / FR / AR
+========================================================= */
 
 "use strict";
 
