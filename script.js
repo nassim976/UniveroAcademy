@@ -11,7 +11,7 @@
 ========================================================= */
 
 const SUPABASE_URL = "https://bwidcbsydufpqxsezhxf.supabase.co";
-const SUPABASE_ANON_KEY = "ضع_مفتاح_ANON_KEY_هنا";
+const SUPABASE_ANON_KEY = "sb_publishable_iRoZ7NDBtSqUW_eSkYQdSQ_3NjXGgmy";
 const SUPABASE_CONFIGURED =
   SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("YOUR_") &&
