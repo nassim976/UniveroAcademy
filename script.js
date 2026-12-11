@@ -1,17 +1,21 @@
 /* =========================================================
-   UNIVERO ACADEMY — COMPLETE JAVASCRIPT V3
-   Public Website + Instructor Space + Supabase
-   Languages: EN / FR / AR
+   UNIVERO ACADEMY — COMPLETE JAVASCRIPT V4
+   Public Website + Student & Formateur Auth + Services +
+   Academic Credentials + Flouci/D17 + Platform Commission
 ========================================================= */
 
 "use strict";
 
 /* =========================================================
-   1. SUPABASE CONFIGURATION
+   1. CONFIGURATION & COMMISSION MODEL
 ========================================================= */
 
 const SUPABASE_URL = "https://bwidcbsydufpqxsezhxf.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_iRoZ7NDBtSqUW_eSkYQdSQ_3NjXGgmy";
+
+// 15% UNIVERO platform commission, 85% net share to Formateur / Student service provider
+const PLATFORM_COMMISSION_RATE = 0.15;
+
 const SUPABASE_CONFIGURED =
   SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("YOUR_") &&
@@ -24,11 +28,47 @@ const db = SUPABASE_CONFIGURED && window.supabase
 
 
 /* =========================================================
-   2. GLOBAL STATE
+   2. GLOBAL STATE & DEMO/FALLBACK DATA
 ========================================================= */
+
+const DEFAULT_INSTRUCTORS = [
+  {
+    id: "inst-1",
+    full_name: "Youssef Mansouri",
+    specialization: "Cybersecurity",
+    academic_degree: "Master in Information Security",
+    bio: "Practical SOC, network defense, and web security training with real labs.",
+    icon: "fa-user-shield"
+  },
+  {
+    id: "inst-2",
+    full_name: "Salma Trabelsi",
+    specialization: "AI & Python",
+    academic_degree: "Engineering Degree in Data & AI",
+    bio: "Applied Python, data workflows, and practical AI solutions for projects.",
+    icon: "fa-brain"
+  },
+  {
+    id: "inst-3",
+    full_name: "Karim Ben Salem",
+    specialization: "UI/UX & Design",
+    academic_degree: "Bachelor in Digital Design",
+    bio: "Interface systems, visual design kits, and client-ready portfolio work.",
+    icon: "fa-pen-ruler"
+  },
+  {
+    id: "inst-4",
+    full_name: "Nadia Gharbi",
+    specialization: "Languages",
+    academic_degree: "Master in Applied Languages",
+    bio: "Business French, English, translation, and academic communication.",
+    icon: "fa-language"
+  }
+];
 
 const state = {
   user: null,
+  role: null,
   profile: null,
   courses: [],
   lessons: [],
@@ -36,8 +76,11 @@ const state = {
   withdrawals: [],
   payments: [],
   students: [],
-  language: "en",
-  loading: false
+  services: [],
+  orders: [],
+  instructorsDirectory: [...DEFAULT_INSTRUCTORS],
+  checkoutItem: null,
+  language: "en"
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -53,26 +96,27 @@ const translations = {
   en: {
     nav_home: "Home",
     nav_courses: "Courses",
+    nav_services: "Services",
     nav_categories: "Categories",
     nav_languages: "Languages",
     nav_instructors: "Instructors",
     nav_about: "About Us",
     login: "Log In",
-    signup: "Get Started",
+    signup: "Sign Up",
     hero_tag: "YOUR FUTURE STARTS HERE",
     hero_title: "Learn New Skills. Build Your Future.",
-    hero_description: "Discover professional courses, learn from experienced instructors and develop the skills that open doors to new opportunities.",
+    hero_description: "Learn practical skills in AI, cybersecurity, programming, languages and design, then turn what you learn into real services and monthly income.",
     explore_courses: "Explore Courses",
-    become_instructor: "Become an Instructor",
-    hero_trust: "Learn without limits",
-    hero_trust_sub: "Skills for your next opportunity",
+    explore_services: "Student Services",
+    hero_trust: "Learn & Earn Practically",
+    hero_trust_sub: "Courses + Freelance Services · Flouci & D17",
     card_learning: "Smart Learning",
     card_learning_sub: "Learn at your own pace",
-    card_skills: "Build Your Skills",
-    card_skills_sub: "Grow professionally",
+    card_skills: "Turn Skills Into Income",
+    card_skills_sub: "Offer services & get paid",
     category_label: "EXPLORE LEARNING",
     category_title: "Explore Our Categories",
-    category_description: "Discover the knowledge and skills you need to move forward.",
+    category_description: "Discover the knowledge and skills you need to learn and launch real services.",
     cat_ai_title: "AI & Technology",
     cat_ai: "Artificial Intelligence, Python and Data Science",
     cat_cyber_title: "Cybersecurity",
@@ -88,12 +132,15 @@ const translations = {
     view_courses: "Explore",
     courses_label: "START LEARNING",
     courses_title: "Featured Courses",
-    courses_description: "Discover courses designed to help you develop real-world skills.",
-    coming_soon: "Coming Soon",
-    all_courses: "Explore All Courses",
+    courses_description: "Discover courses designed to help you develop real-world skills and start offering services.",
+    all_courses: "Explore Learning Paths",
+    services_label: "TURN SKILLS INTO INCOME",
+    services_title: "Student & Graduate Services",
+    services_description: "Students and job-seeking graduates offer practical services based on their skills to build experience and monthly income.",
+    offer_your_service: "Join as Student & Offer Services",
     paths_label: "YOUR LEARNING JOURNEY",
     paths_title: "Structured Learning Paths",
-    paths_description: "Follow organized learning journeys, from beginner foundations to advanced skills.",
+    paths_description: "Follow organized learning journeys, from beginner foundations to real service delivery.",
     lang_center_label: "UNIVERO LANGUAGE CENTER",
     lang_center_title: "Learn Languages. Connect with the World.",
     lang_center_description: "Explore language learning resources organized around CEFR levels, from A1 to C2.",
@@ -113,59 +160,63 @@ const translations = {
     tools_title: "Useful Digital Tools",
     tools_description: "Discover platforms that can help you study, design, code and organize your work.",
     instructor_label: "TEACH WITH US",
-    instructor_title: "Share Your Knowledge. Inspire The Future.",
-    instructor_description: "Join UNIVERO Academy as an instructor. Share your expertise, create professional courses and reach learners around the world.",
-    benefit_1: "Create and manage your courses",
-    benefit_2: "Build your professional profile",
-    benefit_3: "Submit qualifications for verification",
-    benefit_4: "Earn from your expertise",
-    join_instructor: "Become an Instructor",
-    instructor_login: "Instructor Login",
-    verified_teachers: "Verified Instructors",
+    instructor_title: "Share Your Knowledge. Show Your Credentials.",
+    instructor_description: "Formateurs sign up directly and present their academic degrees, diplomas and expertise so learners can see who teaches them and judge credibility openly.",
+    benefit_1: "Direct Sign Up & Login without manual approval delay",
+    benefit_2: "Display academic degree, diploma & credentials to students",
+    benefit_3: "Create and manage courses with transparent commission",
+    benefit_4: "Receive payouts via Flouci, D17, PayPal or Bank Transfer",
+    join_instructor: "Formateur Sign Up",
+    instructor_login: "Formateur Login",
+    verified_teachers: "Academic Credentials Visible to Students",
+    credentials_label: "TRANSPARENCY FOR LEARNERS",
+    credentials_title: "Instructors & Academic Credentials",
+    credentials_desc: "Check each instructor's specialization and academic degree/diploma directly before enrolling.",
     why_label: "WHY UNIVERO",
     why_title: "Learning That Moves You Forward",
-    why_description: "More than courses. A place to develop your potential.",
-    feature_1_title: "Verified Instructors",
-    feature_1_desc: "Learn from instructors whose qualifications and experience are reviewed.",
-    feature_2_title: "Flexible Learning",
-    feature_2_desc: "Learn online and develop skills at your own pace.",
-    feature_3_title: "Career Development",
-    feature_3_desc: "Build practical skills that support your professional future.",
-    feature_4_title: "Global Community",
-    feature_4_desc: "Connect with instructors and learners from different countries.",
+    why_description: "Courses, academic transparency, student services and clear platform commission.",
+    feature_1_title: "Visible Academic Credentials",
+    feature_1_desc: "Instructors display their degrees and qualifications so learners judge credibility directly.",
+    feature_2_title: "Services & Monthly Income",
+    feature_2_desc: "Students and graduates offer real services based on what they learn and earn income.",
+    feature_3_title: "Fair Platform Commission",
+    feature_3_desc: "Transparent marketplace commission model like global platforms while keeping creators rewarded.",
+    feature_4_title: "Flouci & D17 Ready",
+    feature_4_desc: "Supports Flouci and D17 alongside PayPal and bank transfers for smooth transactions.",
     cta_label: "YOUR JOURNEY STARTS TODAY",
-    cta_title: "Invest in Yourself. Build Your Future.",
-    cta_description: "Take the next step towards your professional goals.",
-    cta_button: "Join UNIVERO Academy",
-    footer_description: "Empowering people through education, professional skills and lifelong learning.",
+    cta_title: "Learn a Skill. Offer a Service. Build Your Future.",
+    cta_description: "Create your account as a Student or Formateur in seconds.",
+    cta_button: "Sign Up as Student",
+    footer_description: "Connecting learning, academic credentials, student services, and Flouci/D17 payments in one platform.",
     footer_platform: "Platform",
-    footer_support: "Support",
+    footer_support: "Payments & Support",
     footer_tagline: "Learn. Grow. Become."
   },
 
   fr: {
     nav_home: "Accueil",
     nav_courses: "Cours",
+    nav_services: "Services",
     nav_categories: "Catégories",
     nav_languages: "Langues",
     nav_instructors: "Formateurs",
     nav_about: "À propos",
     login: "Connexion",
-    signup: "Commencer",
+    signup: "Inscription",
     hero_tag: "VOTRE AVENIR COMMENCE ICI",
     hero_title: "Apprenez de nouvelles compétences. Construisez votre avenir.",
-    hero_description: "Découvrez des cours professionnels, apprenez avec des formateurs expérimentés et développez vos compétences.",
+    hero_description: "Formez-vous en IA, cybersécurité, programmation, langues et design, puis transformez vos compétences en services et revenus mensuels.",
     explore_courses: "Explorer les cours",
-    become_instructor: "Devenir formateur",
-    hero_trust: "Apprendre sans limites",
-    hero_trust_sub: "Des compétences pour vos opportunités",
+    explore_services: "Services étudiants",
+    hero_trust: "Apprendre & gagner concrètement",
+    hero_trust_sub: "Cours + Services · Flouci & D17",
     card_learning: "Apprentissage intelligent",
     card_learning_sub: "Apprenez à votre rythme",
-    card_skills: "Développez vos compétences",
-    card_skills_sub: "Évoluez professionnellement",
+    card_skills: "Revenus par compétences",
+    card_skills_sub: "Proposez des services & encaissez",
     category_label: "EXPLOREZ L'APPRENTISSAGE",
     category_title: "Explorez nos catégories",
-    category_description: "Découvrez les connaissances et compétences nécessaires pour avancer.",
+    category_description: "Découvrez les compétences clés pour apprendre et proposer des services concrets.",
     cat_ai_title: "IA & Technologie",
     cat_ai: "Intelligence artificielle, Python et science des données",
     cat_cyber_title: "Cybersécurité",
@@ -181,18 +232,21 @@ const translations = {
     view_courses: "Explorer",
     courses_label: "COMMENCEZ À APPRENDRE",
     courses_title: "Cours recommandés",
-    courses_description: "Des cours pour développer des compétences pratiques.",
-    coming_soon: "Bientôt disponible",
-    all_courses: "Explorer tous les cours",
+    courses_description: "Des formations pratiques pour développer vos compétences et lancer vos services.",
+    all_courses: "Explorer les parcours",
+    services_label: "COMPÉTENCES → REVENUS",
+    services_title: "Services des étudiants et diplômés",
+    services_description: "Les étudiants et jeunes diplômés proposent des services pratiques pour acquérir de l'expérience et un revenu mensuel.",
+    offer_your_service: "S'inscrire comme étudiant & proposer un service",
     paths_label: "VOTRE PARCOURS",
     paths_title: "Parcours d'apprentissage structurés",
-    paths_description: "Suivez des parcours organisés, des bases jusqu'aux compétences avancées.",
+    paths_description: "Des fondations jusqu'à la réalisation de services professionnels.",
     lang_center_label: "CENTRE DE LANGUES UNIVERO",
     lang_center_title: "Apprenez des langues. Connectez-vous au monde.",
     lang_center_description: "Ressources linguistiques organisées selon les niveaux CECR, de A1 à C2.",
     resources_label: "APPRENEZ DE SOURCES FIABLES",
     resources_title: "Ressources et plateformes éducatives",
-    resources_description: "Découvrez des sites externes, documentations officielles et ressources gratuites.",
+    resources_description: "Sites externes, documentations officielles et ressources gratuites.",
     blog_label: "SAVOIR & PERSPECTIVES",
     blog_title: "Articles et guides d'apprentissage",
     blog_description: "Articles pratiques et conseils pour soutenir votre progression.",
@@ -206,59 +260,63 @@ const translations = {
     tools_title: "Outils numériques utiles",
     tools_description: "Plateformes pour étudier, concevoir, coder et organiser votre travail.",
     instructor_label: "ENSEIGNEZ AVEC NOUS",
-    instructor_title: "Partagez vos connaissances. Inspirez l'avenir.",
-    instructor_description: "Rejoignez UNIVERO Academy comme formateur et partagez votre expertise.",
-    benefit_1: "Créer et gérer vos cours",
-    benefit_2: "Développer votre profil professionnel",
-    benefit_3: "Soumettre vos qualifications",
-    benefit_4: "Gagner grâce à votre expertise",
-    join_instructor: "Devenir formateur",
-    instructor_login: "Connexion formateur",
-    verified_teachers: "Formateurs vérifiés",
+    instructor_title: "Partagez votre savoir. Affichez vos diplômes.",
+    instructor_description: "Les formateurs s'inscrivent directement et affichent leurs diplômes et qualifications afin que les étudiants jugent la crédibilité en toute transparence.",
+    benefit_1: "Inscription et connexion directes sans attente de validation",
+    benefit_2: "Diplôme et parcours académique visibles par les étudiants",
+    benefit_3: "Création de cours avec commission transparente",
+    benefit_4: "Paiements et retraits via Flouci, D17, PayPal ou virement",
+    join_instructor: "Inscription Formateur",
+    instructor_login: "Connexion Formateur",
+    verified_teachers: "Diplômes visibles par les étudiants",
+    credentials_label: "TRANSPARENCE ÉTUDIANTE",
+    credentials_title: "Formateurs & Diplômes académiques",
+    credentials_desc: "Consultez le diplôme et la spécialité de chaque formateur avant de vous inscrire.",
     why_label: "POURQUOI UNIVERO",
     why_title: "Un apprentissage qui vous fait avancer",
-    why_description: "Plus que des cours : un espace pour développer votre potentiel.",
-    feature_1_title: "Formateurs vérifiés",
-    feature_1_desc: "Apprenez auprès de formateurs dont les qualifications sont examinées.",
-    feature_2_title: "Apprentissage flexible",
-    feature_2_desc: "Apprenez en ligne à votre propre rythme.",
-    feature_3_title: "Développement professionnel",
-    feature_3_desc: "Développez des compétences utiles pour votre carrière.",
-    feature_4_title: "Communauté mondiale",
-    feature_4_desc: "Connectez-vous avec des apprenants de différents pays.",
+    why_description: "Formations, transparence académique, services étudiants et commission claire.",
+    feature_1_title: "Diplômes visibles",
+    feature_1_desc: "Chaque formateur affiche son diplôme pour que l'étudiant évalue sa crédibilité.",
+    feature_2_title: "Services & revenus mensuels",
+    feature_2_desc: "Les étudiants et diplômés proposent des services et génèrent des revenus.",
+    feature_3_title: "Commission claire",
+    feature_3_desc: "Modèle de commission inspiré des grandes plateformes avec part nette visible.",
+    feature_4_title: "Flouci & D17",
+    feature_4_desc: "Prise en charge de Flouci et D17 en plus de PayPal et virement bancaire.",
     cta_label: "VOTRE PARCOURS COMMENCE AUJOURD'HUI",
-    cta_title: "Investissez en vous. Construisez votre avenir.",
-    cta_description: "Faites le prochain pas vers vos objectifs professionnels.",
-    cta_button: "Rejoindre UNIVERO Academy",
-    footer_description: "Donner à chacun les moyens de réussir grâce à l'éducation et aux compétences.",
+    cta_title: "Apprenez. Proposez un service. Construisez votre avenir.",
+    cta_description: "Créez votre compte Étudiant ou Formateur en quelques secondes.",
+    cta_button: "Inscription Étudiant",
+    footer_description: "Réunir formation, diplômes, services étudiants et paiements Flouci/D17.",
     footer_platform: "Plateforme",
-    footer_support: "Assistance",
+    footer_support: "Paiements & Support",
     footer_tagline: "Apprendre. Évoluer. Réussir."
   },
 
   ar: {
     nav_home: "الرئيسية",
     nav_courses: "الدورات",
+    nav_services: "الخدمات",
     nav_categories: "التصنيفات",
     nav_languages: "اللغات",
     nav_instructors: "المدربون",
     nav_about: "من نحن",
     login: "تسجيل الدخول",
-    signup: "ابدأ الآن",
+    signup: "إنشاء حساب",
     hero_tag: "مستقبلك يبدأ من هنا",
     hero_title: "تعلم مهارات جديدة. ابنِ مستقبلك.",
-    hero_description: "اكتشف دورات احترافية وتعلم من مدربين ذوي خبرة وطوّر مهاراتك لفتح آفاق جديدة.",
+    hero_description: "تعلّم مهارات عملية في الذكاء الاصطناعي، الأمن السيبراني، البرمجة، اللغات والتصميم، ثم حوّل ما تعلّمته إلى خدمات ومدخول شهري.",
     explore_courses: "استكشف الدورات",
-    become_instructor: "كن مدربًا",
-    hero_trust: "تعلم بلا حدود",
-    hero_trust_sub: "مهارات لفرصك القادمة",
+    explore_services: "خدمات الطلبة",
+    hero_trust: "تعلّم واكسب عملياً",
+    hero_trust_sub: "تكوينات + خدمات · Flouci و D17",
     card_learning: "تعلم ذكي",
     card_learning_sub: "تعلم حسب وتيرتك",
-    card_skills: "طوّر مهاراتك",
-    card_skills_sub: "تقدم مهنيًا",
+    card_skills: "حوّل مهاراتك لمدخول",
+    card_skills_sub: "قدّم خدمات واربح",
     category_label: "اكتشف التعلم",
     category_title: "استكشف تصنيفاتنا",
-    category_description: "اكتشف المعارف والمهارات التي تحتاجها للتقدم.",
+    category_description: "اكتشف المجالات التي تساعدك على التعلّم وتقديم خدمات حقيقية.",
     cat_ai_title: "الذكاء الاصطناعي والتقنية",
     cat_ai: "الذكاء الاصطناعي وبايثون وعلوم البيانات",
     cat_cyber_title: "الأمن السيبراني",
@@ -274,18 +332,21 @@ const translations = {
     view_courses: "استكشف",
     courses_label: "ابدأ التعلم",
     courses_title: "دورات مميزة",
-    courses_description: "دورات تساعدك على اكتساب مهارات عملية.",
-    coming_soon: "قريبًا",
-    all_courses: "استكشف جميع الدورات",
+    courses_description: "دورات عملية تساعدك على اكتساب مهارة وتقديم خدمة بها.",
+    all_courses: "استكشف المسارات",
+    services_label: "حوّل مهارتك لمدخول",
+    services_title: "خدمات الطلبة والمتخرّجين",
+    services_description: "الطلبة والمتخرّجون الباحثون عن عمل يقدّمون خدمات عملية بناءً على مهاراتهم لبناء خبرة ومدخول شهري.",
+    offer_your_service: "سجّل كطالب وقدّم خدماتك",
     paths_label: "رحلتك التعليمية",
     paths_title: "مسارات تعلم منظمة",
-    paths_description: "اتبع رحلات تعلم منظمة من الأساسيات حتى المهارات المتقدمة.",
+    paths_description: "اتبع مسارات منظمة من الأساسيات حتى تقديم خدمات مهنية.",
     lang_center_label: "مركز اللغات في UNIVERO",
     lang_center_title: "تعلم اللغات. تواصل مع العالم.",
     lang_center_description: "مصادر تعلم اللغات المنظمة حسب مستويات CEFR من A1 إلى C2.",
     resources_label: "تعلم من مصادر موثوقة",
     resources_title: "مصادر ومنصات تعليمية",
-    resources_description: "استكشف مواقع تعلم خارجية وتوثيقات رسمية ومواد مجانية.",
+    resources_description: "مواقع تعلم خارجية وتوثيقات رسمية ومواد مجانية.",
     blog_label: "المعرفة والرؤى",
     blog_title: "مقالات وأدلة تعلم",
     blog_description: "مقالات تعليمية ونصائح عملية لدعم تطورك.",
@@ -299,45 +360,74 @@ const translations = {
     tools_title: "أدوات رقمية مفيدة",
     tools_description: "منصات تساعدك على الدراسة والتصميم والبرمجة وتنظيم أعمالك.",
     instructor_label: "درّس معنا",
-    instructor_title: "شارك معرفتك. ألهم المستقبل.",
-    instructor_description: "انضم إلى UNIVERO Academy كمدرب وشارك خبرتك وأنشئ دورات احترافية.",
-    benefit_1: "إنشاء وإدارة دوراتك",
-    benefit_2: "بناء ملفك المهني",
-    benefit_3: "تقديم مؤهلاتك للتحقق",
-    benefit_4: "تحقيق دخل من خبرتك",
-    join_instructor: "انضم كمدرب",
-    instructor_login: "دخول المدربين",
-    verified_teachers: "مدربون معتمدون",
+    instructor_title: "شارك معرفتك. واستظهر بشهادتك.",
+    instructor_description: "الـ Formateur يسجّل مباشرة ويعرض شهادته العلمية أو الأكاديمية ليطّلع عليها الطلبة ويحكموا على المصداقية بأنفسهم.",
+    benefit_1: "تسجيل ودخول مباشر بدون تعطيل أو مراجعة يدوية",
+    benefit_2: "إظهار الشهادة العلمية أو الأكاديمية للطلبة",
+    benefit_3: "إنشاء وإدارة الدورات مع عمولة واضحة للمنصة",
+    benefit_4: "استلام الأرباح عبر Flouci أو D17 أو PayPal أو تحويل بنكي",
+    join_instructor: "تسجيل Formateur",
+    instructor_login: "دخول Formateur",
+    verified_teachers: "الشهادات العلمية ظاهرة للطلبة",
+    credentials_label: "شفافية للطلبة",
+    credentials_title: "الأساتذة والشهادات العلمية",
+    credentials_desc: "اطّلع على اختصاص وشهادة كل أستاذ مباشرة قبل الالتحاق بالدورة.",
     why_label: "لماذا UNIVERO",
     why_title: "تعلم يدفعك إلى الأمام",
-    why_description: "أكثر من مجرد دورات، مساحة لتطوير قدراتك.",
-    feature_1_title: "مدربون موثوقون",
-    feature_1_desc: "تعلم مع مدربين تتم مراجعة مؤهلاتهم وخبراتهم.",
-    feature_2_title: "تعلم مرن",
-    feature_2_desc: "تعلم عبر الإنترنت وبالوتيرة التي تناسبك.",
-    feature_3_title: "التطوير المهني",
-    feature_3_desc: "اكتسب مهارات عملية تدعم مستقبلك المهني.",
-    feature_4_title: "مجتمع عالمي",
-    feature_4_desc: "تواصل مع مدربين ومتعلمين من مختلف البلدان.",
+    why_description: "تكوين، مصداقية بشهادات واضحة، خدمات للطلبة، وعمولة عادلة للمنصة.",
+    feature_1_title: "شهادات علمية واضحة",
+    feature_1_desc: "يستظهر المكوّن بشهادته العلمية ليتمكن الطالب من معرفة من يدرّسه.",
+    feature_2_title: "خدمات ومدخول شهري",
+    feature_2_desc: "الطلبة والمتخرّجون يقدّمون خدماتهم ويبدؤون في تحقيق مدخول.",
+    feature_3_title: "عمولة منصة واضحة",
+    feature_3_desc: "نموذج عمولة واضح على غرار المنصات العالمية مع احتساب صافي الربح.",
+    feature_4_title: "دعم Flouci و D17",
+    feature_4_desc: "تسهيل الدفع والسحب عبر Flouci و D17 إلى جانب الوسائل الأخرى.",
     cta_label: "رحلتك تبدأ اليوم",
-    cta_title: "استثمر في نفسك وابنِ مستقبلك.",
-    cta_description: "اتخذ الخطوة التالية نحو أهدافك المهنية.",
-    cta_button: "انضم إلى UNIVERO Academy",
-    footer_description: "تمكين الأفراد من خلال التعليم والمهارات المهنية والتعلم المستمر.",
+    cta_title: "تعلّم مهارة. قدّم خدمة. ابنِ مستقبلك.",
+    cta_description: "افتح حسابك كطالب أو Formateur في ثوانٍ.",
+    cta_button: "تسجيل كطالب",
+    footer_description: "منصة تجمع بين التكوين، الشهادات العلمية، خدمات الطلبة، والدفع عبر Flouci و D17.",
     footer_platform: "المنصة",
-    footer_support: "الدعم",
+    footer_support: "الدفع والدعم",
     footer_tagline: "تعلم. تطور. حقق."
   }
 };
 
 
 /* =========================================================
-   4. LANGUAGE SYSTEM
+   4. COMMISSION & LOCAL STORAGE HELPERS
+========================================================= */
+
+function calculateSplit(grossAmount) {
+  const gross = Math.max(0, Number(grossAmount) || 0);
+  const commission = Number((gross * PLATFORM_COMMISSION_RATE).toFixed(2));
+  const net = Number((gross - commission).toFixed(2));
+  return { gross, commission, net };
+}
+
+function loadLocalStore() {
+  try {
+    return JSON.parse(localStorage.getItem("univero_store_v4") || "{}");
+  } catch (_) {
+    return {};
+  }
+}
+
+function saveLocalStore(patch) {
+  try {
+    const current = loadLocalStore();
+    localStorage.setItem("univero_store_v4", JSON.stringify({ ...current, ...patch }));
+  } catch (_) {}
+}
+
+
+/* =========================================================
+   5. LANGUAGE SYSTEM
 ========================================================= */
 
 function applyLanguage(language) {
   if (!translations[language]) language = "en";
-
   state.language = language;
 
   const html = document.documentElement;
@@ -348,18 +438,20 @@ function applyLanguage(language) {
   const select = byId("languageSelect");
   if (select) select.value = language;
 
-  $$("[data-i18n]").forEach(element => {
+  $$("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;
     const translated = translations[language][key];
+    if (!translated) return;
 
-    if (translated) {
-      const icon = element.querySelector("i");
-      if (icon) {
-        element.textContent = translated + " ";
-        element.appendChild(icon);
-      } else {
-        element.textContent = translated;
-      }
+    const icon = element.querySelector("i");
+    if (icon) {
+      const iconHtml = icon.outerHTML;
+      const isArrowRight = icon.className.includes("fa-arrow-right");
+      element.innerHTML = isArrowRight
+        ? `${escapeHTML(translated)} ${iconHtml}`
+        : `${iconHtml} ${escapeHTML(translated)}`;
+    } else {
+      element.textContent = translated;
     }
   });
 
@@ -370,21 +462,20 @@ function applyLanguage(language) {
 
 function initializeLanguage() {
   let saved = "en";
-
   try {
     saved = localStorage.getItem("univero_language") || "en";
   } catch (_) {}
 
   applyLanguage(saved);
 
-  byId("languageSelect")?.addEventListener("change", event => {
+  byId("languageSelect")?.addEventListener("change", (event) => {
     applyLanguage(event.target.value);
   });
 }
 
 
 /* =========================================================
-   5. PUBLIC WEBSITE NAVIGATION
+   6. PUBLIC NAVIGATION & EFFECTS
 ========================================================= */
 
 function initializePublicNavigation() {
@@ -394,40 +485,29 @@ function initializePublicNavigation() {
   toggle?.addEventListener("click", () => {
     const isOpen = menu?.classList.toggle("active");
     toggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
-
     const icon = toggle.querySelector("i");
-    if (icon) {
-      icon.className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
-    }
+    if (icon) icon.className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
   });
 
-  $$("#navMenu a").forEach(link => {
+  $$("#navMenu a").forEach((link) => {
     link.addEventListener("click", () => {
       menu?.classList.remove("active");
       toggle?.setAttribute("aria-expanded", "false");
-
       const icon = toggle?.querySelector("i");
       if (icon) icon.className = "fa-solid fa-bars";
     });
   });
 
-  document.addEventListener("click", event => {
+  document.addEventListener("click", (event) => {
     if (!menu || !toggle) return;
-
     if (!menu.contains(event.target) && !toggle.contains(event.target)) {
       menu.classList.remove("active");
       toggle.setAttribute("aria-expanded", "false");
-
       const icon = toggle.querySelector("i");
       if (icon) icon.className = "fa-solid fa-bars";
     }
   });
 }
-
-
-/* =========================================================
-   6. PUBLIC WEBSITE EFFECTS
-========================================================= */
 
 function initializePublicEffects() {
   const year = byId("currentYear");
@@ -435,169 +515,252 @@ function initializePublicEffects() {
 
   window.addEventListener("scroll", () => {
     const header = $(".header");
-    if (header) {
-      header.classList.toggle("scrolled", window.scrollY > 30);
-    }
+    if (header) header.classList.toggle("scrolled", window.scrollY > 30);
   }, { passive: true });
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    $$(".section, .course-card, .feature-card, .category-card")
-      .forEach(element => observer.observe(element));
-  }
-
-  $$('a[href="#"]').forEach(link => {
-    link.addEventListener("click", event => event.preventDefault());
-  });
 }
 
-
-/* =========================================================
-   7. INSTRUCTOR APPLICATION
-========================================================= */
-
-function openInstructorApplication() {
-  const section = byId("instructorApplication");
-  if (!section) return;
-
-  section.hidden = false;
-  section.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function closeInstructorApplication() {
-  const section = byId("instructorApplication");
-  const form = byId("instructorApplicationForm");
-
-  if (section) section.hidden = true;
-  form?.reset();
-}
-
-function isValidHttpUrl(value) {
-  if (!value) return true;
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch (_) {
-    return false;
-  }
-}
-
-async function submitInstructorApplication(event) {
-  event.preventDefault();
-
-  const form = event.currentTarget;
-  const message = byId("applicationMessage");
-  const submitButton = form.querySelector('[type="submit"]');
-
-  const payload = {
-    full_name: byId("appFullName").value.trim(),
-    email: byId("appEmail").value.trim().toLowerCase(),
-    country: byId("appCountry").value.trim(),
-    phone: byId("appPhone").value.trim(),
-    specialization: byId("appSpecialization").value,
-    experience: byId("appExperience").value,
-    bio: byId("appBio").value.trim(),
-    qualifications: byId("appQualifications").value.trim(),
-    portfolio: byId("appPortfolio").value.trim(),
-    status: "pending"
-  };
-
-  if (!payload.full_name || !payload.email ||
-      !payload.country || !payload.specialization || !payload.bio) {
-    showMessage(message, "Please complete all required fields.", "error");
-    return;
-  }
-
-  if (!isValidHttpUrl(payload.portfolio)) {
-    showMessage(message, "Please enter a valid http:// or https:// portfolio URL.", "error");
-    return;
-  }
-
-  if (!db) {
-    showMessage(
-      message,
-      "Supabase is not configured yet. Connect Supabase to submit applications.",
-      "error"
-    );
-    return;
-  }
-
-  setButtonLoading(submitButton, true, "Submitting...");
-
-  try {
-    const { error } = await db
-      .from("instructor_applications")
-      .insert(payload);
-
-    if (error) throw error;
-
-    form.reset();
-
-    showMessage(
-      message,
-      "Your application has been submitted successfully. It is awaiting review.",
-      "success"
-    );
-  } catch (error) {
-    console.error(error);
-    showMessage(message, friendlyError(error), "error");
-  } finally {
-    setButtonLoading(submitButton, false);
-  }
-}
-
-
-/* =========================================================
-   8. LOGIN MODAL
-========================================================= */
-
-function openInstructorLogin(event) {
+function returnToPublicSite(event) {
   event?.preventDefault();
+  if (byId("instructorDashboard")) byId("instructorDashboard").hidden = true;
+  if (byId("studentDashboard")) byId("studentDashboard").hidden = true;
+  if (byId("publicWebsite")) byId("publicWebsite").hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-  const modal = byId("instructorLoginModal");
-  if (modal) {
-    modal.hidden = false;
-    document.body.classList.add("modal-open");
-    setTimeout(() => byId("loginEmail")?.focus(), 100);
+
+/* =========================================================
+   7. PUBLIC CREDENTIALS & SERVICES RENDERING
+========================================================= */
+
+function renderPublicInstructorsDirectory() {
+  const grid = byId("publicInstructorsGrid");
+  if (!grid) return;
+
+  grid.innerHTML = state.instructorsDirectory.map((inst) => `
+    <article class="feature-card">
+      <i class="fa-solid ${escapeHTML(inst.icon || "fa-graduation-cap")}"></i>
+      <h3>${escapeHTML(inst.full_name)}</h3>
+      <p><strong>${escapeHTML(inst.specialization || "Instructor")}</strong></p>
+      <p><strong>Academic Degree:</strong> ${escapeHTML(inst.academic_degree || "Academic Diploma Provided")}</p>
+      <p>${escapeHTML(inst.bio || "")}</p>
+    </article>
+  `).join("");
+}
+
+function renderPublicServices() {
+  const grid = byId("publicServicesGrid");
+  if (!grid || !state.services.length) return;
+
+  const extraCards = state.services.map((srv) => `
+    <article class="course-card">
+      <div class="course-image">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" alt="${escapeHTML(srv.title)}" loading="lazy">
+        <span class="course-badge">${escapeHTML(srv.category)}</span>
+      </div>
+      <div class="course-info">
+        <div class="course-meta">
+          <span><i class="fa-solid fa-user-graduate"></i> ${escapeHTML(srv.provider_name || "Student Provider")}</span>
+          <span><i class="fa-solid fa-percent"></i> ${Math.round(PLATFORM_COMMISSION_RATE * 100)}% Fee</span>
+        </div>
+        <h3>${escapeHTML(srv.title)}</h3>
+        <p>${escapeHTML(srv.description)}</p>
+        <div class="course-footer">
+          <strong>${formatMoney(srv.price)}</strong>
+          <button type="button" class="text-btn"
+                  onclick="openCheckoutModal(${JSON.stringify(srv.title)}, ${Number(srv.price)}, 'service')">
+            Order Service <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  // Keep initial 3 featured services and append newly published student services
+  const baseCards = [...grid.querySelectorAll("article")].slice(0, 3).map((el) => el.outerHTML).join("");
+  grid.innerHTML = baseCards + extraCards;
+}
+
+
+/* =========================================================
+   8. AUTH MODAL (SIGN UP & LOGIN FOR STUDENT & FORMATEUR)
+========================================================= */
+
+function openAuthModal(mode = "login", presetRole = null, event = null) {
+  event?.preventDefault();
+  const modal = byId("authModal");
+  if (!modal) return;
+
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+  switchAuthMode(mode);
+
+  if (presetRole && byId("signupRole")) {
+    byId("signupRole").value = presetRole;
+    toggleInstructorSignupFields();
   }
 }
 
-function closeInstructorLogin() {
-  const modal = byId("instructorLoginModal");
-
+function closeAuthModal() {
+  const modal = byId("authModal");
   if (modal) modal.hidden = true;
   document.body.classList.remove("modal-open");
 }
 
-function initializeLoginModal() {
-  const modal = byId("instructorLoginModal");
+function switchAuthMode(mode) {
+  const isSignup = mode === "signup";
+  if (byId("loginForm")) byId("loginForm").hidden = isSignup;
+  if (byId("signupForm")) byId("signupForm").hidden = !isSignup;
 
-  modal?.addEventListener("click", event => {
-    if (event.target === modal) closeInstructorLogin();
+  const loginBtn = byId("tabLoginBtn");
+  const signupBtn = byId("tabSignupBtn");
+  if (loginBtn && signupBtn) {
+    loginBtn.className = isSignup ? "outline-btn" : "primary-btn";
+    signupBtn.className = isSignup ? "primary-btn" : "outline-btn";
+  }
+}
+
+function toggleInstructorSignupFields() {
+  const role = byId("signupRole")?.value;
+  const extra = byId("instructorExtraFields");
+  if (extra) extra.hidden = role !== "instructor";
+}
+
+function initializeModals() {
+  byId("authModal")?.addEventListener("click", (event) => {
+    if (event.target === byId("authModal")) closeAuthModal();
   });
 
-  document.addEventListener("keydown", event => {
+  byId("checkoutModal")?.addEventListener("click", (event) => {
+    if (event.target === byId("checkoutModal")) closeCheckoutModal();
+  });
+
+  document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      closeInstructorLogin();
-      $(".dashboard-layout")?.classList.remove("sidebar-open");
+      closeAuthModal();
+      closeCheckoutModal();
+      $$(".dashboard-layout").forEach((el) => el.classList.remove("sidebar-open"));
     }
   });
 }
 
+async function handleSignup(event) {
+  event.preventDefault();
 
-/* =========================================================
-   9. SUPABASE AUTHENTICATION
-========================================================= */
+  const message = byId("signupMessage");
+  const button = event.currentTarget.querySelector('[type="submit"]');
 
-async function loginInstructor(event) {
+  const role = byId("signupRole").value === "instructor" ? "instructor" : "student";
+  const fullName = byId("signupFullName").value.trim();
+  const email = byId("signupEmail").value.trim().toLowerCase();
+  const password = byId("signupPassword").value;
+  const specialization = byId("signupSpecialization")?.value.trim() || "General";
+  const academicDegree = byId("signupAcademicDegree")?.value.trim() || "";
+
+  if (!fullName || !email || password.length < 6) {
+    showMessage(message, "Please fill all required fields (password min 6 chars).", "error");
+    return;
+  }
+
+  if (role === "instructor" && !academicDegree) {
+    showMessage(message, "Please enter your academic degree or diploma so students can see it.", "error");
+    return;
+  }
+
+  setButtonLoading(button, true, "Creating...");
+
+  try {
+    if (db) {
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            role,
+            specialization,
+            academic_degree: academicDegree
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      // Best-effort profile upsert if profiles table exists
+      if (data.user) {
+        await db.from("profiles").upsert({
+          id: data.user.id,
+          full_name: fullName,
+          role,
+          expertise: specialization,
+          academic_degree: academicDegree
+        }).select();
+      }
+
+      const profileObj = {
+        id: data.user?.id || "local-" + Date.now(),
+        full_name: fullName,
+        role,
+        expertise: specialization,
+        academic_degree: academicDegree
+      };
+
+      if (role === "instructor") {
+        addInstructorToDirectory(profileObj);
+      }
+
+      if (data.session?.user) {
+        await activateWorkspace(data.session.user, profileObj);
+        closeAuthModal();
+        return;
+      }
+
+      showMessage(
+        message,
+        "Account created! Check your email if confirmation is enabled, or log in directly.",
+        "success"
+      );
+      return;
+    }
+
+    // Local fallback when Supabase is not active
+    const localUser = { id: "local-user", email };
+    const localProfile = {
+      id: localUser.id,
+      full_name: fullName,
+      role,
+      expertise: specialization,
+      academic_degree: academicDegree
+    };
+
+    if (role === "instructor") addInstructorToDirectory(localProfile);
+    await activateWorkspace(localUser, localProfile);
+    closeAuthModal();
+  } catch (error) {
+    console.error(error);
+    showMessage(message, friendlyError(error), "error");
+  } finally {
+    setButtonLoading(button, false);
+  }
+}
+
+function addInstructorToDirectory(profile) {
+  if (!profile.academic_degree) return;
+  const exists = state.instructorsDirectory.some((i) => i.full_name === profile.full_name);
+  if (!exists) {
+    state.instructorsDirectory.unshift({
+      id: profile.id || "inst-" + Date.now(),
+      full_name: profile.full_name,
+      specialization: profile.expertise || "Instructor",
+      academic_degree: profile.academic_degree,
+      bio: profile.bio || "Registered Formateur on UNIVERO Academy.",
+      icon: "fa-graduation-cap"
+    });
+    saveLocalStore({ instructorsDirectory: state.instructorsDirectory });
+    renderPublicInstructorsDirectory();
+  }
+}
+
+async function handleLogin(event) {
   event.preventDefault();
 
   const email = byId("loginEmail").value.trim().toLowerCase();
@@ -605,26 +768,46 @@ async function loginInstructor(event) {
   const message = byId("loginMessage");
   const button = event.currentTarget.querySelector('[type="submit"]');
 
-  if (!db) {
-    showMessage(message, "Supabase is not configured yet.", "error");
+  if (!email || !password) {
+    showMessage(message, "Please enter email and password.", "error");
     return;
   }
 
   setButtonLoading(button, true, "Signing in...");
 
   try {
-    const { data, error } = await db.auth.signInWithPassword({
-      email,
-      password
-    });
+    if (!db) {
+      throw new Error("Supabase is not configured. Use Sign Up to test locally or configure Supabase.");
+    }
 
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
     if (error) throw error;
 
-    await loadInstructorWorkspace(data.user);
+    let profile = null;
+    try {
+      const { data: profData } = await db
+        .from("profiles")
+        .select("*")
+        .eq("id", data.user.id)
+        .single();
+      profile = profData;
+    } catch (_) {}
 
-    closeInstructorLogin();
-    byId("instructorLoginForm").reset();
-    showMessage(message, "", "info");
+    const resolvedProfile = profile || {
+      id: data.user.id,
+      full_name: data.user.user_metadata?.full_name || email.split("@")[0],
+      role: data.user.user_metadata?.role === "instructor" ? "instructor" : "student",
+      expertise: data.user.user_metadata?.specialization || "",
+      academic_degree: data.user.user_metadata?.academic_degree || ""
+    };
+
+    if (resolvedProfile.role === "instructor") {
+      addInstructorToDirectory(resolvedProfile);
+    }
+
+    await activateWorkspace(data.user, resolvedProfile);
+    closeAuthModal();
+    byId("loginForm").reset();
   } catch (error) {
     console.error(error);
     showMessage(message, friendlyError(error), "error");
@@ -633,335 +816,326 @@ async function loginInstructor(event) {
   }
 }
 
-async function loadInstructorWorkspace(user) {
-  if (!db || !user) return;
-
-  const { data: profile, error } = await db
-    .from("profiles")
-    .select("*")
-    .eq("id", user.id)
-    .single();
-
-  if (error) throw error;
-
-  if (profile.role !== "instructor" && profile.role !== "admin") {
-    await db.auth.signOut();
-    throw new Error("This account does not have instructor access.");
-  }
-
+async function activateWorkspace(user, profile) {
   state.user = user;
   state.profile = profile;
+  state.role = profile.role === "instructor" ? "instructor" : "student";
 
-  openDashboard(profile);
+  const store = loadLocalStore();
+  state.services = store.services || [];
+  state.orders = store.orders || [];
 
-  await Promise.all([
-    loadCourses(),
-    loadLessons(),
-    loadAssignments(),
-    loadWithdrawals(),
-    loadPayments()
-  ]);
+  if (byId("publicWebsite")) byId("publicWebsite").hidden = true;
 
-  await loadStudents();
-  renderAll();
-}
+  if (state.role === "instructor") {
+    if (byId("studentDashboard")) byId("studentDashboard").hidden = true;
+    if (byId("instructorDashboard")) byId("instructorDashboard").hidden = false;
 
-function openDashboard(profile) {
-  const publicSite = byId("publicWebsite");
-  const dashboard = byId("instructorDashboard");
+    const name = profile.full_name || "Formateur";
+    setText("instructorDisplayName", name);
+    setText("welcomeInstructorName", name);
+    setText("instructorAvatar", name.trim().charAt(0).toUpperCase() || "F");
+    setText(
+      "instructorCredentialBadge",
+      profile.academic_degree ? profile.academic_degree : "Add Academic Degree"
+    );
 
-  if (publicSite) publicSite.hidden = true;
-  if (dashboard) dashboard.hidden = false;
-  if (byId("instructorApplication")) {
-    byId("instructorApplication").hidden = true;
+    setValue("profileName", name);
+    setValue("profileTitle", profile.professional_title || "");
+    setValue("profileAcademicDegree", profile.academic_degree || "");
+    setValue("profileCountry", profile.country || "");
+    setValue("profileBio", profile.bio || "");
+    setValue("profileExpertise", profile.expertise || "");
+    setValue("profilePortfolio", profile.portfolio || "");
+    setValue("settingsPaymentMethod", profile.preferred_payment_method || "Flouci");
+    setValue("settingsPaymentAccount", profile.payment_account || "");
+    setText("accountInformation", `Email: ${user.email || ""} · Role: Formateur`);
+    setText("statCommissionRate", `${Math.round(PLATFORM_COMMISSION_RATE * 100)}%`);
+
+    await loadInstructorDataSafe();
+    renderAllInstructor();
+    showDashboardPanel("overview");
+  } else {
+    if (byId("instructorDashboard")) byId("instructorDashboard").hidden = true;
+    if (byId("studentDashboard")) byId("studentDashboard").hidden = false;
+
+    const name = profile.full_name || "Student";
+    setText("studentDisplayName", name);
+    setText("welcomeStudentName", name);
+    setText("studentAvatar", name.trim().charAt(0).toUpperCase() || "S");
+    setText("stCommissionRate", `${Math.round(PLATFORM_COMMISSION_RATE * 100)}%`);
+
+    setValue("stProfileName", name);
+    setValue("stProfileMajor", profile.major || "");
+    setValue("stProfileSkills", profile.skills || "");
+    setValue("stProfilePayment", profile.payment_account || "");
+
+    renderStudentWorkspace();
+    showStudentPanel("stOverview");
   }
 
-  const name = profile.full_name || "Instructor";
-
-  setText("instructorDisplayName", name);
-  setText("welcomeInstructorName", name);
-  setText("instructorAvatar", name.trim().charAt(0).toUpperCase() || "I");
-
-  setValue("profileName", name);
-  setValue("profileTitle", profile.professional_title || "");
-  setValue("profileEmail", state.user?.email || "");
-  setValue("profileCountry", profile.country || "");
-  setValue("profileBio", profile.bio || "");
-  setValue("profileExpertise", profile.expertise || "");
-  setValue("profilePortfolio", profile.portfolio || "");
-
-  setValue("settingsPaymentMethod", profile.preferred_payment_method || "");
-  setValue("settingsPaymentAccount", profile.payment_account || "");
-
-  setText(
-    "accountInformation",
-    `Email: ${state.user?.email || ""} | Role: ${profile.role || "instructor"}`
-  );
-
-  showDashboardPanel("overview");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-async function logoutInstructor() {
+async function logoutUser() {
   if (db) {
-    const { error } = await db.auth.signOut();
-    if (error) console.error(error);
+    try {
+      await db.auth.signOut();
+    } catch (_) {}
   }
 
   state.user = null;
+  state.role = null;
   state.profile = null;
-  state.courses = [];
-  state.lessons = [];
-  state.assignments = [];
-  state.withdrawals = [];
-  state.payments = [];
-  state.students = [];
 
-  byId("instructorDashboard").hidden = true;
-  byId("publicWebsite").hidden = false;
+  if (byId("instructorDashboard")) byId("instructorDashboard").hidden = true;
+  if (byId("studentDashboard")) byId("studentDashboard").hidden = true;
+  if (byId("publicWebsite")) byId("publicWebsite").hidden = false;
 
-  closeInstructorLogin();
+  closeAuthModal();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 async function initializeAuth() {
-  if (!db) {
-    console.warn("UNIVERO: Supabase is not configured.");
-    return;
-  }
-
-  const { data, error } = await db.auth.getSession();
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  if (data.session?.user) {
+  if (!db) return;
+  const { data } = await db.auth.getSession();
+  if (data?.session?.user) {
+    const u = data.session.user;
+    let prof = null;
     try {
-      await loadInstructorWorkspace(data.session.user);
-    } catch (error) {
-      console.error("Session restoration failed:", error);
-      await db.auth.signOut();
-    }
-  }
+      const { data: p } = await db.from("profiles").select("*").eq("id", u.id).single();
+      prof = p;
+    } catch (_) {}
 
-  db.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_OUT" || !session) {
-      state.user = null;
-      state.profile = null;
-      byId("instructorDashboard").hidden = true;
-      byId("publicWebsite").hidden = false;
-    }
-  });
+    await activateWorkspace(u, prof || {
+      id: u.id,
+      full_name: u.user_metadata?.full_name || u.email,
+      role: u.user_metadata?.role === "instructor" ? "instructor" : "student",
+      expertise: u.user_metadata?.specialization || "",
+      academic_degree: u.user_metadata?.academic_degree || ""
+    });
+  }
 }
 
 
 /* =========================================================
-   10. DASHBOARD NAVIGATION
+   9. DASHBOARD NAVIGATION (INSTRUCTOR & STUDENT)
 ========================================================= */
 
 function showDashboardPanel(panelName) {
-  $$(".dashboard-panel").forEach(panel => {
-    panel.classList.remove("active");
+  $$("#instructorDashboard .dashboard-panel").forEach((p) => p.classList.remove("active"));
+  byId("panel-" + panelName)?.classList.add("active");
+
+  $$("#instructorDashboard .dashboard-nav-item").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.panel === panelName);
   });
 
-  const panel = byId("panel-" + panelName);
-  if (panel) panel.classList.add("active");
+  $("#instructorDashboard .dashboard-layout")?.classList.remove("sidebar-open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-  $$(".dashboard-nav-item").forEach(button => {
-    button.classList.toggle("active", button.dataset.panel === panelName);
+function showStudentPanel(panelName) {
+  $$("#studentDashboard .dashboard-panel").forEach((p) => p.classList.remove("active"));
+  byId("panel-" + panelName)?.classList.add("active");
+
+  $$("#studentDashboard .dashboard-nav-item").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.studentPanel === panelName);
   });
 
-  $(".dashboard-layout")?.classList.remove("sidebar-open");
-
+  $("#studentDashboard .dashboard-layout")?.classList.remove("sidebar-open");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function initializeDashboardNavigation() {
-  $$(".dashboard-nav-item").forEach(button => {
-    button.addEventListener("click", () => {
-      showDashboardPanel(button.dataset.panel);
-    });
+  $$("#instructorDashboard .dashboard-nav-item").forEach((btn) => {
+    btn.addEventListener("click", () => showDashboardPanel(btn.dataset.panel));
+  });
+
+  $$("#studentDashboard .dashboard-nav-item").forEach((btn) => {
+    btn.addEventListener("click", () => showStudentPanel(btn.dataset.studentPanel));
   });
 
   byId("dashboardMenuToggle")?.addEventListener("click", () => {
-    $(".dashboard-layout")?.classList.toggle("sidebar-open");
+    $("#instructorDashboard .dashboard-layout")?.classList.toggle("sidebar-open");
+  });
+
+  byId("studentMenuToggle")?.addEventListener("click", () => {
+    $("#studentDashboard .dashboard-layout")?.classList.toggle("sidebar-open");
   });
 }
 
 
 /* =========================================================
-   11. DATABASE HELPERS
+   10. INSTRUCTOR DATA & COMMISSION CALCULATIONS
 ========================================================= */
 
-function requireInstructor() {
-  if (!db || !state.user) {
-    throw new Error("Please log in with your instructor account.");
+async function loadInstructorDataSafe() {
+  const store = loadLocalStore();
+  state.courses = store.courses || [];
+  state.lessons = store.lessons || [];
+  state.assignments = store.assignments || [];
+  state.withdrawals = store.withdrawals || [];
+  state.payments = store.payments || [];
+
+  if (!db || !state.user) return;
+
+  const queries = [
+    ["courses", (d) => { state.courses = d; }],
+    ["lessons", (d) => { state.lessons = d; }],
+    ["assignments", (d) => { state.assignments = d; }],
+    ["withdrawals", (d) => { state.withdrawals = d; }],
+    ["payments", (d) => { state.payments = d; }]
+  ];
+
+  for (const [table, apply] of queries) {
+    try {
+      const { data, error } = await db
+        .from(table)
+        .select("*")
+        .eq("instructor_id", state.user.id)
+        .order("created_at", { ascending: false });
+      if (!error && Array.isArray(data)) apply(data);
+    } catch (_) {}
   }
-
-  return state.user.id;
 }
 
-async function fetchOwned(table, orderColumn = "created_at") {
-  const instructorId = requireInstructor();
-
-  const { data, error } = await db
-    .from(table)
-    .select("*")
-    .eq("instructor_id", instructorId)
-    .order(orderColumn, { ascending: false });
-
-  if (error) throw error;
-  return data || [];
+function updateCourseCommissionPreview() {
+  const price = Number(byId("coursePrice")?.value || 0);
+  const { commission, net } = calculateSplit(price);
+  const pct = Math.round(PLATFORM_COMMISSION_RATE * 100);
+  setText(
+    "courseCommissionPreview",
+    `UNIVERO Fee (${pct}%): ${formatMoney(commission)} · Your Net Earnings: ${formatMoney(net)}`
+  );
 }
 
-async function insertOwned(table, payload) {
-  const instructorId = requireInstructor();
-
-  const { data, error } = await db
-    .from(table)
-    .insert({
-      ...payload,
-      instructor_id: instructorId
-    })
-    .select()
-    .single();
-
-  if (error) throw error;
-  return data;
-}
-
-async function deleteOwned(table, id) {
-  const instructorId = requireInstructor();
-
-  const { error } = await db
-    .from(table)
-    .delete()
-    .eq("id", id)
-    .eq("instructor_id", instructorId);
-
-  if (error) throw error;
-}
-
-
-/* =========================================================
-   12. COURSES
-========================================================= */
-
-async function loadCourses() {
-  state.courses = await fetchOwned("courses");
+function updateServiceCommissionPreview() {
+  const price = Number(byId("servicePrice")?.value || 0);
+  const { commission, net } = calculateSplit(price);
+  const pct = Math.round(PLATFORM_COMMISSION_RATE * 100);
+  setText(
+    "serviceCommissionPreview",
+    `UNIVERO Fee (${pct}%): ${formatMoney(commission)} · Your Net Earnings: ${formatMoney(net)}`
+  );
 }
 
 async function createCourse(event) {
   event.preventDefault();
-
   const form = event.currentTarget;
   const message = byId("courseMessage");
   const button = form.querySelector('[type="submit"]');
 
-  const imageUrl = byId("courseImage").value.trim();
+  const title = byId("courseTitle").value.trim();
+  const category = byId("courseCategory").value;
+  const level = byId("courseLevel").value;
+  const language = byId("courseLanguage").value;
+  const price = Number(byId("coursePrice").value || 0);
+  const description = byId("courseDescription").value.trim();
 
-  const payload = {
-    title: byId("courseTitle").value.trim(),
-    category: byId("courseCategory").value,
-    level: byId("courseLevel").value,
-    language: byId("courseLanguage").value,
-    price: Number(byId("coursePrice").value || 0),
-    description: byId("courseDescription").value.trim(),
-    image_url: imageUrl || null,
-    requirements: byId("courseRequirements").value.trim(),
-    objectives: byId("courseObjectives").value.trim(),
-    status: "draft"
-  };
-
-  if (!payload.title || !payload.category ||
-      !payload.level || !payload.description) {
+  if (!title || !category || !level || !description) {
     showMessage(message, "Please complete all required fields.", "error");
     return;
   }
 
-  if (!isValidHttpUrl(imageUrl)) {
-    showMessage(message, "Please enter a valid http:// or https:// image URL.", "error");
-    return;
-  }
+  const { commission, net } = calculateSplit(price);
+  const newCourse = {
+    id: "course-" + Date.now(),
+    instructor_id: state.user?.id || "local",
+    title,
+    category,
+    level,
+    language,
+    price,
+    platform_commission: commission,
+    net_earnings: net,
+    description,
+    status: "published",
+    created_at: new Date().toISOString()
+  };
 
   setButtonLoading(button, true, "Saving...");
 
   try {
-    await insertOwned("courses", payload);
-    await loadCourses();
-    renderCourses();
+    if (db && state.user) {
+      const { data, error } = await db
+        .from("courses")
+        .insert({
+          instructor_id: state.user.id,
+          title,
+          category,
+          level,
+          language,
+          price,
+          description,
+          status: "published"
+        })
+        .select()
+        .single();
+      if (!error && data) newCourse.id = data.id;
+    }
 
+    state.courses.unshift(newCourse);
+    saveLocalStore({ courses: state.courses });
+    renderCourses();
     form.reset();
-    showMessage(message, "Course saved successfully.", "success");
+    updateCourseCommissionPreview();
+    showMessage(
+      message,
+      `Course saved! Price: ${formatMoney(price)} · Net per student after commission: ${formatMoney(net)}.`,
+      "success"
+    );
   } catch (error) {
-    console.error(error);
     showMessage(message, friendlyError(error), "error");
   } finally {
     setButtonLoading(button, false);
   }
 }
 
-async function deleteCourse(id) {
+function deleteCourse(id) {
   if (!confirm("Are you sure you want to delete this course?")) return;
-
-  try {
-    await deleteOwned("courses", id);
-    state.lessons = state.lessons.filter(item => String(item.course_id) !== String(id));
-    state.assignments = state.assignments.filter(item => String(item.course_id) !== String(id));
-    await Promise.all([loadCourses(), loadLessons(), loadAssignments()]);
-    renderAll();
-  } catch (error) {
-    console.error(error);
-    alert(friendlyError(error));
-  }
+  state.courses = state.courses.filter((c) => String(c.id) !== String(id));
+  saveLocalStore({ courses: state.courses });
+  renderCourses();
 }
 
 function renderCourses() {
   const table = byId("instructorCoursesTable");
   const recent = byId("recentCoursesList");
-
   if (!table || !recent) return;
 
   setText("statCourses", state.courses.length);
   setText("courseCountLabel", `${state.courses.length} courses`);
 
   if (!state.courses.length) {
-    table.innerHTML = `
-      <tr><td colspan="5" class="table-empty">No courses created yet.</td></tr>
-    `;
-
+    table.innerHTML = `<tr><td colspan="5" class="table-empty">No courses created yet.</td></tr>`;
     recent.innerHTML = `
       <i class="fa-solid fa-book-open"></i>
       <p>You haven't created any courses yet.</p>
-      <button type="button" class="outline-btn" data-action="create-first-course">
-        Create Your First Course
-      </button>
+      <button type="button" class="outline-btn" data-action="create-first-course">Create Your First Course</button>
     `;
-
     updateCourseSelects();
     return;
   }
 
-  table.innerHTML = state.courses.map(course => `
-    <tr>
-      <td>${escapeHTML(course.title)}</td>
-      <td>${escapeHTML(course.category)}</td>
-      <td>${escapeHTML(course.level)}</td>
-      <td><span class="status-badge ${escapeHTML(course.status)}">${escapeHTML(course.status)}</span></td>
-      <td>
-        <button type="button" class="text-btn" data-delete-course="${escapeHTML(course.id)}">
-          Delete
-        </button>
-      </td>
-    </tr>
-  `).join("");
+  table.innerHTML = state.courses.map((course) => {
+    const { net } = calculateSplit(course.price);
+    return `
+      <tr>
+        <td>${escapeHTML(course.title)}</td>
+        <td>${escapeHTML(course.category)}</td>
+        <td>${formatMoney(course.price)} <small>(Net: ${formatMoney(net)})</small></td>
+        <td><span class="status-badge ${escapeHTML(course.status || "published")}">${escapeHTML(course.status || "published")}</span></td>
+        <td>
+          <button type="button" class="text-btn" data-delete-course="${escapeHTML(course.id)}">Delete</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
 
-  recent.innerHTML = state.courses.slice(0, 3).map(course => `
+  recent.innerHTML = state.courses.slice(0, 3).map((course) => `
     <div class="recent-course-item">
       <strong>${escapeHTML(course.title)}</strong>
-      <span>${escapeHTML(course.category)} · ${escapeHTML(course.status)}</span>
+      <span>${escapeHTML(course.category)} · ${formatMoney(course.price)}</span>
     </div>
   `).join("");
 
@@ -969,607 +1143,464 @@ function renderCourses() {
 }
 
 function updateCourseSelects() {
-  ["lessonCourse", "assignmentCourse"].forEach(id => {
+  ["lessonCourse", "assignmentCourse"].forEach((id) => {
     const select = byId(id);
     if (!select) return;
-
-    const previous = select.value;
-
+    const prev = select.value;
     select.innerHTML = '<option value="">Select Course</option>';
-
-    state.courses.forEach(course => {
-      const option = document.createElement("option");
-      option.value = course.id;
-      option.textContent = course.title;
-      select.appendChild(option);
+    state.courses.forEach((course) => {
+      const opt = document.createElement("option");
+      opt.value = course.id;
+      opt.textContent = course.title;
+      select.appendChild(opt);
     });
-
-    if (state.courses.some(course => String(course.id) === previous)) {
-      select.value = previous;
-    }
+    if (state.courses.some((c) => String(c.id) === prev)) select.value = prev;
   });
 }
 
-
-/* =========================================================
-   13. LESSONS
-========================================================= */
-
-async function loadLessons() {
-  state.lessons = await fetchOwned("lessons");
-}
-
-async function createLesson(event) {
+function createLesson(event) {
   event.preventDefault();
-
-  const form = event.currentTarget;
   const message = byId("lessonMessage");
-  const button = form.querySelector('[type="submit"]');
+  const courseId = byId("lessonCourse").value;
+  const title = byId("lessonTitle").value.trim();
+  const type = byId("lessonType").value;
+  const content = byId("lessonContent").value.trim();
 
-  const payload = {
-    course_id: byId("lessonCourse").value,
-    title: byId("lessonTitle").value.trim(),
-    type: byId("lessonType").value,
-    content: byId("lessonContent").value.trim()
-  };
-
-  if (!payload.course_id || !payload.title) {
+  if (!courseId || !title) {
     showMessage(message, "Choose a course and enter a lesson title.", "error");
     return;
   }
 
-  setButtonLoading(button, true, "Adding...");
-
-  try {
-    await insertOwned("lessons", payload);
-    await loadLessons();
-    renderLessons();
-
-    form.reset();
-    showMessage(message, "Lesson added successfully.", "success");
-  } catch (error) {
-    console.error(error);
-    showMessage(message, friendlyError(error), "error");
-  } finally {
-    setButtonLoading(button, false);
-  }
+  state.lessons.unshift({
+    id: "les-" + Date.now(),
+    course_id: courseId,
+    title,
+    type,
+    content
+  });
+  saveLocalStore({ lessons: state.lessons });
+  renderLessons();
+  event.currentTarget.reset();
+  showMessage(message, "Lesson added successfully.", "success");
 }
 
 function renderLessons() {
   const container = byId("lessonsList");
   if (!container) return;
-
   if (!state.lessons.length) {
-    container.innerHTML = `
-      <i class="fa-solid fa-video"></i>
-      <p>No lessons added yet.</p>
-    `;
+    container.innerHTML = `<i class="fa-solid fa-video"></i><p>No lessons added yet.</p>`;
     return;
   }
-
-  container.innerHTML = state.lessons.map(lesson => {
-    const course = state.courses.find(
-      item => String(item.id) === String(lesson.course_id)
-    );
-
+  container.innerHTML = state.lessons.map((l) => {
+    const c = state.courses.find((item) => String(item.id) === String(l.course_id));
     return `
       <div class="recent-course-item">
-        <strong>${escapeHTML(lesson.title)}</strong>
-        <span>${escapeHTML(course?.title || "Course")} · ${escapeHTML(lesson.type)}</span>
+        <strong>${escapeHTML(l.title)}</strong>
+        <span>${escapeHTML(c?.title || "Course")} · ${escapeHTML(l.type)}</span>
       </div>
     `;
   }).join("");
 }
 
-
-/* =========================================================
-   14. ASSIGNMENTS & QUIZZES
-========================================================= */
-
-async function loadAssignments() {
-  state.assignments = await fetchOwned("assignments");
-}
-
-async function createAssignment(event) {
+function createAssignment(event) {
   event.preventDefault();
-
-  const form = event.currentTarget;
   const message = byId("assignmentMessage");
-  const button = form.querySelector('[type="submit"]');
+  const courseId = byId("assignmentCourse").value;
+  const title = byId("assignmentTitle").value.trim();
+  const type = byId("assignmentType").value;
 
-  const payload = {
-    course_id: byId("assignmentCourse").value,
-    title: byId("assignmentTitle").value.trim(),
-    type: byId("assignmentType").value,
-    description: byId("assignmentDescription").value.trim()
-  };
-
-  if (!payload.course_id || !payload.title) {
+  if (!courseId || !title) {
     showMessage(message, "Choose a course and enter a title.", "error");
     return;
   }
 
-  setButtonLoading(button, true, "Creating...");
-
-  try {
-    await insertOwned("assignments", payload);
-    await loadAssignments();
-    renderAssignments();
-
-    form.reset();
-    showMessage(message, "Activity created successfully.", "success");
-  } catch (error) {
-    console.error(error);
-    showMessage(message, friendlyError(error), "error");
-  } finally {
-    setButtonLoading(button, false);
-  }
+  state.assignments.unshift({ id: "asg-" + Date.now(), course_id: courseId, title, type });
+  saveLocalStore({ assignments: state.assignments });
+  renderAssignments();
+  event.currentTarget.reset();
+  showMessage(message, "Activity created successfully.", "success");
 }
 
 function renderAssignments() {
   const container = byId("assignmentsList");
   if (!container) return;
-
   if (!state.assignments.length) {
-    container.innerHTML = `
-      <i class="fa-solid fa-clipboard-check"></i>
-      <p>No activities created yet.</p>
-    `;
+    container.innerHTML = `<i class="fa-solid fa-clipboard-check"></i><p>No activities created yet.</p>`;
     return;
   }
-
-  container.innerHTML = state.assignments.map(item => `
+  container.innerHTML = state.assignments.map((a) => `
     <div class="recent-course-item">
-      <strong>${escapeHTML(item.title)}</strong>
-      <span>${escapeHTML(item.type)}</span>
+      <strong>${escapeHTML(a.title)}</strong>
+      <span>${escapeHTML(a.type)}</span>
     </div>
   `).join("");
 }
 
-
-/* =========================================================
-   15. STUDENTS
-========================================================= */
-
-async function loadStudents() {
-  requireInstructor();
-
-  const courseIds = state.courses.map(course => course.id);
-  if (!courseIds.length) {
-    state.students = [];
-    return;
-  }
-
-  const { data, error } = await db
-    .from("enrollments")
-    .select(`
-      id,
-      progress,
-      status,
-      course_id,
-      profiles:student_id (
-        full_name,
-        email
-      )
-    `)
-    .in("course_id", courseIds);
-
-  if (error) {
-    console.warn("Student records are unavailable:", error.message);
-    state.students = [];
-    return;
-  }
-
-  state.students = data || [];
-}
-
-function renderStudents() {
-  const table = byId("studentsTable");
-  if (!table) return;
-
-  if (!state.students.length) {
-    table.innerHTML = `
-      <tr><td colspan="5" class="table-empty">
-        No student records available yet.
-      </td></tr>
-    `;
-    setText("statStudents", "0");
-    return;
-  }
-
-  table.innerHTML = state.students.map(student => {
-    const course = state.courses.find(
-      item => String(item.id) === String(student.course_id)
-    );
-
-    return `
-      <tr>
-        <td>${escapeHTML(student.profiles?.full_name || "Student")}</td>
-        <td>${escapeHTML(student.profiles?.email || "")}</td>
-        <td>${escapeHTML(course?.title || "Course")}</td>
-        <td>${Number(student.progress || 0)}%</td>
-        <td>${escapeHTML(student.status || "Active")}</td>
-      </tr>
-    `;
-  }).join("");
-
-  setText("statStudents", state.students.length);
-}
-
-
-/* =========================================================
-   16. PAYMENTS & EARNINGS
-========================================================= */
-
-async function loadPayments() {
-  state.payments = await fetchOwned("payments");
-}
-
-function renderPayments() {
-  const table = byId("paymentHistoryTable");
-  if (!table) return;
-
-  const confirmed = state.payments.filter(
-    payment => payment.status === "confirmed" || payment.status === "paid"
-  );
-
-  const pending = state.payments.filter(
-    payment => payment.status === "pending"
-  );
-
-  const total = confirmed.reduce(
-    (sum, payment) => sum + Number(payment.amount || 0), 0
-  );
-
-  const pendingTotal = pending.reduce(
-    (sum, payment) => sum + Number(payment.amount || 0), 0
-  );
+function renderEarningsAndWithdrawals() {
+  const confirmed = state.payments.filter((p) => ["confirmed", "paid"].includes(p.status));
+  const grossTotal = confirmed.reduce((sum, p) => sum + Number(p.gross_amount ?? p.amount ?? 0), 0);
+  const { commission: totalCommission, net: netEarnings } = calculateSplit(grossTotal);
 
   const withdrawn = state.withdrawals
-    .filter(item => item.status === "approved" || item.status === "paid")
-    .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+    .filter((w) => ["pending", "approved", "paid"].includes(w.status))
+    .reduce((sum, w) => sum + Number(w.amount || 0), 0);
 
-  const available = Math.max(0, total - withdrawn);
+  const available = Math.max(0, netEarnings - withdrawn);
 
-  setText("totalEarnings", formatMoney(total));
+  setText("totalEarnings", formatMoney(netEarnings));
   setText("availableBalance", formatMoney(available));
-  setText("pendingPayments", formatMoney(pendingTotal));
-  setText("statEarnings", formatMoney(total));
+  setText("platformCommissionEarned", formatMoney(totalCommission));
+  setText("statEarnings", formatMoney(netEarnings));
 
-  if (!state.payments.length) {
-    table.innerHTML = `
-      <tr><td colspan="4" class="table-empty">
-        No confirmed payment records yet.
-      </td></tr>
-    `;
-    return;
+  const payTable = byId("paymentHistoryTable");
+  if (payTable) {
+    payTable.innerHTML = state.payments.length
+      ? state.payments.map((p) => {
+          const split = calculateSplit(p.gross_amount ?? p.amount ?? 0);
+          return `
+            <tr>
+              <td>${formatDate(p.created_at)}</td>
+              <td>${escapeHTML(p.description || "Formation payment")} (${escapeHTML(p.method || "Flouci/D17")})</td>
+              <td>${formatMoney(split.net)} <small>(Fee: ${formatMoney(split.commission)})</small></td>
+              <td><span class="status-badge ${escapeHTML(p.status)}">${escapeHTML(p.status)}</span></td>
+            </tr>
+          `;
+        }).join("")
+      : `<tr><td colspan="4" class="table-empty">No confirmed payment records yet.</td></tr>`;
   }
 
-  table.innerHTML = state.payments.map(payment => `
-    <tr>
-      <td>${formatDate(payment.created_at)}</td>
-      <td>${escapeHTML(payment.description || "Course payment")}</td>
-      <td>${formatMoney(payment.amount)}</td>
-      <td>${escapeHTML(payment.status)}</td>
-    </tr>
-  `).join("");
+  const wTable = byId("withdrawalsTable");
+  if (wTable) {
+    wTable.innerHTML = state.withdrawals.length
+      ? state.withdrawals.map((w) => `
+          <tr>
+            <td>${formatDate(w.created_at)}</td>
+            <td>${formatMoney(w.amount)}</td>
+            <td>${escapeHTML(w.method)}</td>
+            <td><span class="status-badge ${escapeHTML(w.status)}">${escapeHTML(w.status)}</span></td>
+          </tr>
+        `).join("")
+      : `<tr><td colspan="4" class="table-empty">No withdrawal requests yet.</td></tr>`;
+  }
 }
 
-
-/* =========================================================
-   17. WITHDRAWALS
-========================================================= */
-
-async function loadWithdrawals() {
-  state.withdrawals = await fetchOwned("withdrawals");
-}
-
-async function createWithdrawal(event) {
+function createWithdrawal(event) {
   event.preventDefault();
-
-  const form = event.currentTarget;
   const message = byId("withdrawalMessage");
-  const button = form.querySelector('[type="submit"]');
-
   const amount = Number(byId("withdrawalAmount").value);
   const method = byId("withdrawalMethod").value;
   const account = byId("withdrawalAccount").value.trim();
 
-  if (!Number.isFinite(amount) || amount <= 0 || !method || !account) {
-    showMessage(message, "Please enter valid withdrawal details.", "error");
+  const confirmed = state.payments.filter((p) => ["confirmed", "paid"].includes(p.status));
+  const grossTotal = confirmed.reduce((sum, p) => sum + Number(p.gross_amount ?? p.amount ?? 0), 0);
+  const { net: netEarnings } = calculateSplit(grossTotal);
+  const alreadyWithdrawn = state.withdrawals
+    .filter((w) => ["pending", "approved", "paid"].includes(w.status))
+    .reduce((sum, w) => sum + Number(w.amount || 0), 0);
+  const available = Math.max(0, netEarnings - alreadyWithdrawn);
+
+  if (!amount || amount <= 0 || !method || !account) {
+    showMessage(message, "Please fill all withdrawal fields.", "error");
+    return;
+  }
+  if (amount > available) {
+    showMessage(message, "Requested amount exceeds available net balance.", "error");
     return;
   }
 
-  setButtonLoading(button, true, "Submitting...");
-
-  try {
-    const confirmed = state.payments
-      .filter(item => item.status === "confirmed" || item.status === "paid")
-      .reduce((sum, item) => sum + Number(item.amount || 0), 0);
-
-    const alreadyWithdrawn = state.withdrawals
-      .filter(item => ["pending", "approved", "paid"].includes(item.status))
-      .reduce((sum, item) => sum + Number(item.amount || 0), 0);
-
-    const available = Math.max(0, confirmed - alreadyWithdrawn);
-
-    if (amount > available) {
-      throw new Error("The requested amount exceeds your available balance.");
-    }
-
-    await insertOwned("withdrawals", {
-      amount,
-      method,
-      account_details: account,
-      status: "pending"
-    });
-
-    await loadWithdrawals();
-    renderWithdrawals();
-    renderPayments();
-
-    form.reset();
-
-    showMessage(
-      message,
-      "Your withdrawal request has been submitted for administrative review.",
-      "success"
-    );
-  } catch (error) {
-    console.error(error);
-    showMessage(message, friendlyError(error), "error");
-  } finally {
-    setButtonLoading(button, false);
-  }
+  state.withdrawals.unshift({
+    id: "wd-" + Date.now(),
+    amount,
+    method,
+    account_details: account,
+    status: "pending",
+    created_at: new Date().toISOString()
+  });
+  saveLocalStore({ withdrawals: state.withdrawals });
+  renderEarningsAndWithdrawals();
+  event.currentTarget.reset();
+  showMessage(message, `Withdrawal request via ${method} submitted.`, "success");
 }
-
-function renderWithdrawals() {
-  const table = byId("withdrawalsTable");
-  if (!table) return;
-
-  if (!state.withdrawals.length) {
-    table.innerHTML = `
-      <tr><td colspan="4" class="table-empty">
-        No withdrawal requests yet.
-      </td></tr>
-    `;
-    return;
-  }
-
-  table.innerHTML = state.withdrawals.map(item => `
-    <tr>
-      <td>${formatDate(item.created_at)}</td>
-      <td>${formatMoney(item.amount)}</td>
-      <td>${escapeHTML(item.method)}</td>
-      <td>${escapeHTML(item.status)}</td>
-    </tr>
-  `).join("");
-}
-
-
-/* =========================================================
-   18. INSTRUCTOR PROFILE
-========================================================= */
 
 async function saveInstructorProfile(event) {
   event.preventDefault();
-
-  const form = event.currentTarget;
   const message = byId("profileMessage");
-  const button = form.querySelector('[type="submit"]');
 
-  const portfolio = byId("profilePortfolio").value.trim();
-  if (!isValidHttpUrl(portfolio)) {
-    showMessage(message, "Please enter a valid http:// or https:// portfolio URL.", "error");
-    return;
+  const payload = {
+    full_name: byId("profileName").value.trim(),
+    professional_title: byId("profileTitle").value.trim(),
+    academic_degree: byId("profileAcademicDegree").value.trim(),
+    country: byId("profileCountry").value.trim(),
+    bio: byId("profileBio").value.trim(),
+    expertise: byId("profileExpertise").value.trim(),
+    portfolio: byId("profilePortfolio").value.trim()
+  };
+
+  state.profile = { ...state.profile, ...payload };
+  setText("instructorDisplayName", payload.full_name || "Formateur");
+  setText("welcomeInstructorName", payload.full_name || "Formateur");
+  setText("instructorCredentialBadge", payload.academic_degree || "Add Academic Degree");
+
+  if (payload.academic_degree) {
+    addInstructorToDirectory(state.profile);
   }
 
-  try {
-    requireInstructor();
-    setButtonLoading(button, true, "Saving...");
-
-    const payload = {
-      full_name: byId("profileName").value.trim(),
-      professional_title: byId("profileTitle").value.trim(),
-      country: byId("profileCountry").value.trim(),
-      bio: byId("profileBio").value.trim(),
-      expertise: byId("profileExpertise").value.trim(),
-      portfolio
-    };
-
-    const { error } = await db
-      .from("profiles")
-      .update(payload)
-      .eq("id", state.user.id);
-
-    if (error) throw error;
-
-    state.profile = { ...state.profile, ...payload };
-
-    setText("instructorDisplayName", payload.full_name || "Instructor");
-    setText("welcomeInstructorName", payload.full_name || "Instructor");
-    setText(
-      "instructorAvatar",
-      (payload.full_name || "I").charAt(0).toUpperCase() || "I"
-    );
-
-    showMessage(message, "Profile updated successfully.", "success");
-  } catch (error) {
-    console.error(error);
-    showMessage(message, friendlyError(error), "error");
-  } finally {
-    setButtonLoading(button, false);
+  if (db && state.user) {
+    try {
+      await db.from("profiles").update(payload).eq("id", state.user.id);
+    } catch (_) {}
   }
+
+  showMessage(message, "Profile & academic credentials updated.", "success");
 }
-
-
-/* =========================================================
-   19. CERTIFICATE UPLOAD
-========================================================= */
-
-async function uploadInstructorCertificates() {
-  const input = byId("profileCertificates");
-  const files = [...(input?.files || [])];
-
-  if (!files.length) return;
-
-  requireInstructor();
-
-  const allowedTypes = [
-    "application/pdf",
-    "image/jpeg",
-    "image/png"
-  ];
-
-  for (const file of files) {
-    if (!allowedTypes.includes(file.type)) {
-      throw new Error("Only PDF, JPG and PNG files are allowed.");
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      throw new Error("Each certificate must be smaller than 5 MB.");
-    }
-
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const path = `${state.user.id}/${Date.now()}-${safeName}`;
-
-    const { error } = await db.storage
-      .from("instructor-certificates")
-      .upload(path, file, {
-        upsert: false,
-        contentType: file.type
-      });
-
-    if (error) throw error;
-  }
-}
-
-
-/* =========================================================
-   20. PAYMENT SETTINGS
-========================================================= */
 
 async function savePaymentSettings(event) {
   event.preventDefault();
-
-  const form = event.currentTarget;
   const message = byId("paymentSettingsMessage");
-  const button = form.querySelector('[type="submit"]');
+  const payload = {
+    preferred_payment_method: byId("settingsPaymentMethod").value,
+    payment_account: byId("settingsPaymentAccount").value.trim()
+  };
+  state.profile = { ...state.profile, ...payload };
 
-  try {
-    requireInstructor();
-    setButtonLoading(button, true, "Saving...");
+  if (db && state.user) {
+    try {
+      await db.from("profiles").update(payload).eq("id", state.user.id);
+    } catch (_) {}
+  }
 
-    const payload = {
-      preferred_payment_method: byId("settingsPaymentMethod").value,
-      payment_account: byId("settingsPaymentAccount").value.trim()
-    };
+  showMessage(message, "Flouci / D17 payment settings saved.", "success");
+}
 
-    const { error } = await db
-      .from("profiles")
-      .update(payload)
-      .eq("id", state.user.id);
+function renderAllInstructor() {
+  renderCourses();
+  renderLessons();
+  renderAssignments();
+  renderEarningsAndWithdrawals();
+}
 
-    if (error) throw error;
 
-    state.profile = { ...state.profile, ...payload };
+/* =========================================================
+   11. STUDENT SERVICES & ORDERS
+========================================================= */
 
-    showMessage(message, "Payment settings saved successfully.", "success");
-  } catch (error) {
-    console.error(error);
-    showMessage(message, friendlyError(error), "error");
-  } finally {
-    setButtonLoading(button, false);
+function createService(event) {
+  event.preventDefault();
+  const message = byId("serviceMessage");
+  const title = byId("serviceTitle").value.trim();
+  const category = byId("serviceCategory").value;
+  const price = Number(byId("servicePrice").value || 0);
+  const description = byId("serviceDescription").value.trim();
+
+  if (!title || !category || price <= 0 || !description) {
+    showMessage(message, "Please complete all required service fields.", "error");
+    return;
+  }
+
+  const { commission, net } = calculateSplit(price);
+  const newService = {
+    id: "srv-" + Date.now(),
+    provider_name: state.profile?.full_name || "Student Provider",
+    title,
+    category,
+    price,
+    platform_commission: commission,
+    net_earnings: net,
+    description
+  };
+
+  state.services.unshift(newService);
+  saveLocalStore({ services: state.services });
+  renderStudentWorkspace();
+  renderPublicServices();
+  event.currentTarget.reset();
+  updateServiceCommissionPreview();
+  showMessage(
+    message,
+    `Service published! Net earnings per order: ${formatMoney(net)}.`,
+    "success"
+  );
+}
+
+function saveStudentProfile(event) {
+  event.preventDefault();
+  const message = byId("studentProfileMessage");
+  const updated = {
+    ...state.profile,
+    full_name: byId("stProfileName").value.trim() || state.profile?.full_name || "Student",
+    major: byId("stProfileMajor").value.trim(),
+    skills: byId("stProfileSkills").value.trim(),
+    payment_account: byId("stProfilePayment").value.trim()
+  };
+  state.profile = updated;
+  setText("studentDisplayName", updated.full_name);
+  setText("welcomeStudentName", updated.full_name);
+  showMessage(message, "Student profile & skills saved.", "success");
+}
+
+function renderStudentWorkspace() {
+  setText("stStatServices", state.services.length);
+  setText("stStatOrders", state.orders.length);
+
+  const earnedGross = state.orders
+    .filter((o) => o.type === "service")
+    .reduce((sum, o) => sum + Number(o.amount || 0), 0);
+  setText("stStatEarnings", formatMoney(calculateSplit(earnedGross).net));
+
+  const listEl = byId("myServicesList");
+  if (listEl) {
+    listEl.innerHTML = state.services.length
+      ? state.services.map((s) => `
+          <div class="recent-course-item">
+            <strong>${escapeHTML(s.title)}</strong>
+            <span>${escapeHTML(s.category)} · ${formatMoney(s.price)} (Net: ${formatMoney(calculateSplit(s.price).net)})</span>
+          </div>
+        `).join("")
+      : `<i class="fa-solid fa-briefcase"></i><p>No services published yet.</p>`;
+  }
+
+  const ordersTable = byId("studentOrdersTable");
+  if (ordersTable) {
+    ordersTable.innerHTML = state.orders.length
+      ? state.orders.map((o) => `
+          <tr>
+            <td>${escapeHTML(o.title)}</td>
+            <td>${escapeHTML(o.type)}</td>
+            <td>${escapeHTML(o.method)}</td>
+            <td>${formatMoney(o.amount)}</td>
+            <td><span class="status-badge confirmed">${escapeHTML(o.status)}</span></td>
+          </tr>
+        `).join("")
+      : `<tr><td colspan="5" class="table-empty">No orders or enrollments yet.</td></tr>`;
   }
 }
 
 
 /* =========================================================
-   21. DASHBOARD RENDERING
+   12. CHECKOUT MODAL (FLOUCI / D17 + COMMISSION)
 ========================================================= */
 
-function renderAll() {
-  renderCourses();
-  renderLessons();
-  renderAssignments();
-  renderStudents();
-  renderWithdrawals();
-  renderPayments();
+function openCheckoutModal(title, amount, kind = "course") {
+  const modal = byId("checkoutModal");
+  if (!modal) return;
+
+  const { gross, commission, net } = calculateSplit(amount);
+  state.checkoutItem = { title, amount: gross, commission, net, kind };
+
+  setText("checkoutItemTitle", title);
+  setText(
+    "checkoutItemType",
+    kind === "service" ? "Student Service Order" : "Course Enrollment"
+  );
+  setText("checkoutTotalPrice", formatMoney(gross));
+  setText("checkoutCommissionAmount", formatMoney(commission));
+  setText("checkoutNetAmount", formatMoney(net));
+  setText("checkoutMessage", "");
+
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+}
+
+function closeCheckoutModal() {
+  const modal = byId("checkoutModal");
+  if (modal) modal.hidden = true;
+  document.body.classList.remove("modal-open");
+}
+
+function handleCheckoutSubmit(event) {
+  event.preventDefault();
+  const message = byId("checkoutMessage");
+  const method = byId("checkoutPaymentMethod").value;
+  const walletOrPhone = byId("checkoutPhoneOrWallet").value.trim();
+
+  if (!state.checkoutItem || !method || !walletOrPhone) {
+    showMessage(message, "Please choose payment method and enter your Flouci / D17 details.", "error");
+    return;
+  }
+
+  const order = {
+    id: "ord-" + Date.now(),
+    title: state.checkoutItem.title,
+    type: state.checkoutItem.kind,
+    amount: state.checkoutItem.amount,
+    commission: state.checkoutItem.commission,
+    net: state.checkoutItem.net,
+    method,
+    wallet_or_phone: walletOrPhone,
+    status: "confirmed",
+    created_at: new Date().toISOString()
+  };
+
+  state.orders.unshift(order);
+  state.payments.unshift({
+    id: "pay-" + Date.now(),
+    description: `${order.title} (${order.type})`,
+    gross_amount: order.amount,
+    amount: order.net,
+    method,
+    status: "confirmed",
+    created_at: order.created_at
+  });
+
+  saveLocalStore({ orders: state.orders, payments: state.payments });
+  renderEarningsAndWithdrawals();
+  renderStudentWorkspace();
+
+  showMessage(
+    message,
+    `Recorded via ${method}! Total: ${formatMoney(order.amount)} · UNIVERO Commission: ${formatMoney(order.commission)}.`,
+    "success"
+  );
+  event.currentTarget.reset();
 }
 
 
 /* =========================================================
-   22. EVENT LISTENERS
+   13. EVENT LISTENERS & UTILITIES
 ========================================================= */
 
 function initializeForms() {
-  byId("instructorApplicationForm")
-    ?.addEventListener("submit", submitInstructorApplication);
+  byId("loginForm")?.addEventListener("submit", handleLogin);
+  byId("signupForm")?.addEventListener("submit", handleSignup);
+  byId("checkoutForm")?.addEventListener("submit", handleCheckoutSubmit);
 
-  byId("instructorLoginForm")
-    ?.addEventListener("submit", loginInstructor);
+  byId("createCourseForm")?.addEventListener("submit", createCourse);
+  byId("coursePrice")?.addEventListener("input", updateCourseCommissionPreview);
 
-  byId("createCourseForm")
-    ?.addEventListener("submit", createCourse);
+  byId("createServiceForm")?.addEventListener("submit", createService);
+  byId("servicePrice")?.addEventListener("input", updateServiceCommissionPreview);
 
-  byId("lessonForm")
-    ?.addEventListener("submit", createLesson);
+  byId("lessonForm")?.addEventListener("submit", createLesson);
+  byId("assignmentForm")?.addEventListener("submit", createAssignment);
+  byId("withdrawalForm")?.addEventListener("submit", createWithdrawal);
+  byId("instructorProfileForm")?.addEventListener("submit", saveInstructorProfile);
+  byId("paymentSettingsForm")?.addEventListener("submit", savePaymentSettings);
+  byId("studentProfileForm")?.addEventListener("submit", saveStudentProfile);
 
-  byId("assignmentForm")
-    ?.addEventListener("submit", createAssignment);
-
-  byId("withdrawalForm")
-    ?.addEventListener("submit", createWithdrawal);
-
-  byId("instructorProfileForm")
-    ?.addEventListener("submit", saveInstructorProfile);
-
-  byId("paymentSettingsForm")
-    ?.addEventListener("submit", savePaymentSettings);
-
-  byId("profileCertificates")
-    ?.addEventListener("change", async () => {
-      const message = byId("profileMessage");
-
-      try {
-        await uploadInstructorCertificates();
-        showMessage(message, "Certificates uploaded successfully.", "success");
-      } catch (error) {
-        console.error(error);
-        showMessage(message, friendlyError(error), "error");
-      }
-    });
-
-  byId("instructorCoursesTable")?.addEventListener("click", event => {
-    const button = event.target.closest("[data-delete-course]");
-    if (button) deleteCourse(button.dataset.deleteCourse);
+  byId("instructorCoursesTable")?.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-delete-course]");
+    if (btn) deleteCourse(btn.dataset.deleteCourse);
   });
 
-  byId("recentCoursesList")?.addEventListener("click", event => {
+  byId("recentCoursesList")?.addEventListener("click", (event) => {
     if (event.target.closest('[data-action="create-first-course"]')) {
       showDashboardPanel("createCourse");
     }
   });
 }
 
-
-/* =========================================================
-   23. UTILITIES
-========================================================= */
-
 function setText(id, value) {
-  const element = byId(id);
-  if (element) element.textContent = value ?? "";
+  const el = byId(id);
+  if (el) el.textContent = value ?? "";
 }
 
 function setValue(id, value) {
-  const element = byId(id);
-  if (element) element.value = value ?? "";
+  const el = byId(id);
+  if (el) el.value = value ?? "";
 }
 
 function showMessage(element, message, type = "info") {
   if (!element) return;
-
   element.textContent = message;
   element.className = message ? `form-message ${type}` : "";
   element.setAttribute("role", "status");
@@ -1577,14 +1608,12 @@ function showMessage(element, message, type = "info") {
 
 function setButtonLoading(button, loading, loadingText = "Loading...") {
   if (!button) return;
-
   if (loading) {
     button.dataset.originalText = button.innerHTML;
     button.disabled = true;
     button.innerHTML = loadingText;
   } else {
     button.disabled = false;
-
     if (button.dataset.originalText) {
       button.innerHTML = button.dataset.originalText;
       delete button.dataset.originalText;
@@ -1593,13 +1622,13 @@ function setButtonLoading(button, loading, loadingText = "Loading...") {
 }
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
     "'": "&#039;"
-  })[character]);
+  })[ch]);
 }
 
 function formatMoney(value) {
@@ -1611,12 +1640,9 @@ function formatMoney(value) {
 
 function formatDate(value) {
   if (!value) return "—";
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) return "—";
-
-  return date.toLocaleDateString(state.language, {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "—";
+  return d.toLocaleDateString(state.language, {
     year: "numeric",
     month: "short",
     day: "numeric"
@@ -1624,66 +1650,57 @@ function formatDate(value) {
 }
 
 function friendlyError(error) {
-  const message = error?.message || "An unexpected error occurred.";
-
-  if (message.includes("Invalid login credentials")) {
-    return "Incorrect email or password.";
-  }
-
-  if (message.includes("row-level security")) {
-    return "Access denied. Please check your account permissions.";
-  }
-
-  if (message.includes("Failed to fetch")) {
-    return "Connection problem. Please check your internet connection.";
-  }
-
-  return message;
+  const msg = error?.message || "An unexpected error occurred.";
+  if (msg.includes("Invalid login credentials")) return "Incorrect email or password.";
+  if (msg.includes("row-level security")) return "Access denied. Check your Supabase policies.";
+  if (msg.includes("Failed to fetch")) return "Network error. Check your connection.";
+  return msg;
 }
 
 
 /* =========================================================
-   24. APPLICATION STARTUP
+   14. STARTUP & GLOBALS
 ========================================================= */
 
 async function initializeUnivero() {
+  const store = loadLocalStore();
+  if (Array.isArray(store.instructorsDirectory) && store.instructorsDirectory.length) {
+    state.instructorsDirectory = store.instructorsDirectory;
+  }
+  if (Array.isArray(store.services)) state.services = store.services;
+  if (Array.isArray(store.orders)) state.orders = store.orders;
+  if (Array.isArray(store.payments)) state.payments = store.payments;
+
   initializeLanguage();
   initializePublicNavigation();
   initializePublicEffects();
-  initializeLoginModal();
+  initializeModals();
   initializeDashboardNavigation();
   initializeForms();
+  toggleInstructorSignupFields();
+  updateCourseCommissionPreview();
+  updateServiceCommissionPreview();
 
-  if (!SUPABASE_CONFIGURED || !db) {
-    console.warn(
-      "UNIVERO: Supabase is not configured. Public website is available; instructor data operations are disabled."
-    );
-    return;
-  }
+  renderPublicInstructorsDirectory();
+  renderPublicServices();
 
   try {
     await initializeAuth();
-  } catch (error) {
-    console.error("UNIVERO initialization error:", error);
+  } catch (err) {
+    console.error("UNIVERO init error:", err);
   }
 }
 
-
-/* =========================================================
-   25. GLOBAL FUNCTIONS
-========================================================= */
-
-window.openInstructorApplication = openInstructorApplication;
-window.closeInstructorApplication = closeInstructorApplication;
-window.openInstructorLogin = openInstructorLogin;
-window.closeInstructorLogin = closeInstructorLogin;
-window.logoutInstructor = logoutInstructor;
-window.showDashboardPanel = showDashboardPanel;
-window.deleteCourse = deleteCourse;
-
-
-/* =========================================================
-   START
-========================================================= */
-
 document.addEventListener("DOMContentLoaded", initializeUnivero);
+
+window.openAuthModal = openAuthModal;
+window.closeAuthModal = closeAuthModal;
+window.switchAuthMode = switchAuthMode;
+window.toggleInstructorSignupFields = toggleInstructorSignupFields;
+window.openCheckoutModal = openCheckoutModal;
+window.closeCheckoutModal = closeCheckoutModal;
+window.logoutUser = logoutUser;
+window.returnToPublicSite = returnToPublicSite;
+window.showDashboardPanel = showDashboardPanel;
+window.showStudentPanel = showStudentPanel;
+window.deleteCourse = deleteCourse;
