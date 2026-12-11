@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101D35">
-  <meta name="description" content="UNIVERO Academy - Learn professional skills, develop your career and build your future.">
+  <meta name="description" content="UNIVERO Academy - Learn professional skills, offer career services, develop your career and build your future.">
 
   <title>UNIVERO Academy | Learn. Grow. Become.</title>
 
@@ -31,6 +31,7 @@
     <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
       <a href="#home" data-i18n="nav_home">Home</a>
       <a href="#courses" data-i18n="nav_courses">Courses</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
       <a href="#categories" data-i18n="nav_categories">Categories</a>
       <a href="#languages" data-i18n="nav_languages">Languages</a>
       <a href="#instructors" data-i18n="nav_instructors">Instructors</a>
@@ -46,11 +47,11 @@
       </select>
 
       <a href="#login" class="login-btn" data-i18n="login"
-         onclick="openInstructorLogin(event)">Log In</a>
+         onclick="openAuthModal('login', null, event)">Log In</a>
 
-      <a href="#instructors" class="signup-btn" data-i18n="signup"
-         onclick="openInstructorApplication()">
-        Get Started
+      <a href="#signup" class="signup-btn" data-i18n="signup"
+         onclick="openAuthModal('signup', 'student', event)">
+        Sign Up
       </a>
 
       <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
@@ -82,8 +83,8 @@
       </h1>
 
       <p data-i18n="hero_description">
-        Discover professional courses, learn from experienced instructors
-        and develop the skills that open doors to new opportunities.
+        Learn practical skills in AI, cybersecurity, programming, languages and design,
+        then turn what you learn into real services and monthly income.
       </p>
 
       <div class="hero-buttons">
@@ -92,9 +93,9 @@
           <i class="fa-solid fa-arrow-right"></i>
         </a>
 
-        <a href="#instructors" class="secondary-btn" onclick="openInstructorApplication()">
-          <i class="fa-solid fa-chalkboard-user"></i>
-          <span data-i18n="become_instructor">Become an Instructor</span>
+        <a href="#services" class="secondary-btn">
+          <i class="fa-solid fa-briefcase"></i>
+          <span data-i18n="explore_services">Student Services</span>
         </a>
       </div>
 
@@ -105,8 +106,8 @@
           <span>+</span>
         </div>
         <div>
-          <strong data-i18n="hero_trust">Learn without limits</strong>
-          <small data-i18n="hero_trust_sub">Skills for your next opportunity</small>
+          <strong data-i18n="hero_trust">Learn &amp; Earn Practically</strong>
+          <small data-i18n="hero_trust_sub">Courses + Freelance Services · Flouci &amp; D17</small>
         </div>
       </div>
 
@@ -130,11 +131,11 @@
 
       <div class="floating-card floating-card-bottom">
         <div class="floating-icon green">
-          <i class="fa-solid fa-certificate"></i>
+          <i class="fa-solid fa-sack-dollar"></i>
         </div>
         <div>
-          <strong data-i18n="card_skills">Build Your Skills</strong>
-          <small data-i18n="card_skills_sub">Grow professionally</small>
+          <strong data-i18n="card_skills">Turn Skills Into Income</strong>
+          <small data-i18n="card_skills_sub">Offer services &amp; get paid</small>
         </div>
       </div>
     </div>
@@ -152,7 +153,7 @@
       <span class="section-label" data-i18n="category_label">EXPLORE LEARNING</span>
       <h2 data-i18n="category_title">Explore Our Categories</h2>
       <p data-i18n="category_description">
-        Discover the knowledge and skills you need to move forward.
+        Discover the knowledge and skills you need to learn and launch real services.
       </p>
     </div>
 
@@ -160,7 +161,7 @@
 
       <a href="#courses" class="category-card">
         <div class="category-icon ai"><i class="fa-solid fa-brain"></i></div>
-        <h3 data-i18n="cat_ai_title">AI & Technology</h3>
+        <h3 data-i18n="cat_ai_title">AI &amp; Technology</h3>
         <p data-i18n="cat_ai">Artificial Intelligence, Python and Data Science</p>
         <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
       </a>
@@ -188,7 +189,7 @@
 
       <a href="#courses" class="category-card">
         <div class="category-icon business"><i class="fa-solid fa-chart-line"></i></div>
-        <h3 data-i18n="cat_business_title">Business & Entrepreneurship</h3>
+        <h3 data-i18n="cat_business_title">Business &amp; Entrepreneurship</h3>
         <p data-i18n="cat_business">Business management, marketing and startup skills.</p>
         <span data-i18n="view_courses">Explore <i class="fa-solid fa-arrow-right"></i></span>
       </a>
@@ -214,16 +215,16 @@
       <span class="section-label" data-i18n="courses_label">START LEARNING</span>
       <h2 data-i18n="courses_title">Featured Courses</h2>
       <p data-i18n="courses_description">
-        Discover courses designed to help you develop real-world skills.
+        Discover courses designed to help you develop real-world skills and start offering services.
       </p>
     </div>
 
-    <div class="course-grid">
+    <div class="course-grid" id="publicCoursesGrid">
 
       <article class="course-card">
         <div class="course-image">
           <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800" alt="Artificial Intelligence">
-          <span class="course-badge">AI & Technology</span>
+          <span class="course-badge">AI &amp; Technology</span>
         </div>
         <div class="course-info">
           <div class="course-meta">
@@ -231,10 +232,13 @@
             <span><i class="fa-solid fa-signal"></i> Beginner</span>
           </div>
           <h3>Introduction to Artificial Intelligence</h3>
-          <p>Discover AI fundamentals and practical applications.</p>
+          <p>Discover AI fundamentals, prompt workflows and practical real-world tasks.</p>
           <div class="course-footer">
-            <strong data-i18n="coming_soon">Coming Soon</strong>
-            <a href="#learning-paths" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+            <strong>90.00 TND</strong>
+            <button type="button" class="text-btn"
+                    onclick="openCheckoutModal('Introduction to Artificial Intelligence', 90, 'course')">
+              Enroll <i class="fa-solid fa-arrow-right"></i>
+            </button>
           </div>
         </div>
       </article>
@@ -249,11 +253,14 @@
             <span><i class="fa-solid fa-clock"></i> 25 Hours</span>
             <span><i class="fa-solid fa-signal"></i> Beginner</span>
           </div>
-          <h3>Cybersecurity Fundamentals</h3>
-          <p>Understand networks, threats and digital security.</p>
+          <h3>Cybersecurity Fundamentals &amp; Labs</h3>
+          <p>Understand networks, threats, security audits and hands-on defense practices.</p>
           <div class="course-footer">
-            <strong data-i18n="coming_soon">Coming Soon</strong>
-            <a href="#learning-paths" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+            <strong>120.00 TND</strong>
+            <button type="button" class="text-btn"
+                    onclick="openCheckoutModal('Cybersecurity Fundamentals & Labs', 120, 'course')">
+              Enroll <i class="fa-solid fa-arrow-right"></i>
+            </button>
           </div>
         </div>
       </article>
@@ -268,11 +275,14 @@
             <span><i class="fa-solid fa-clock"></i> 30 Hours</span>
             <span><i class="fa-solid fa-signal"></i> Beginner</span>
           </div>
-          <h3>English Language Development</h3>
-          <p>Improve your communication and professional English.</p>
+          <h3>Professional &amp; Academic Languages</h3>
+          <p>Improve communication, translation and professional writing for work and study.</p>
           <div class="course-footer">
-            <strong data-i18n="coming_soon">Coming Soon</strong>
-            <a href="#languages" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+            <strong>75.00 TND</strong>
+            <button type="button" class="text-btn"
+                    onclick="openCheckoutModal('Professional & Academic Languages', 75, 'course')">
+              Enroll <i class="fa-solid fa-arrow-right"></i>
+            </button>
           </div>
         </div>
       </article>
@@ -287,11 +297,14 @@
             <span><i class="fa-solid fa-clock"></i> Self-paced</span>
             <span><i class="fa-solid fa-signal"></i> Beginner</span>
           </div>
-          <h3>Python Programming for Beginners</h3>
-          <p>Learn programming fundamentals using Python.</p>
+          <h3>Python &amp; Web Development</h3>
+          <p>Build practical scripts, web pages and automation projects from scratch.</p>
           <div class="course-footer">
-            <strong data-i18n="coming_soon">Coming Soon</strong>
-            <a href="#tutorials" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+            <strong>95.00 TND</strong>
+            <button type="button" class="text-btn"
+                    onclick="openCheckoutModal('Python & Web Development', 95, 'course')">
+              Enroll <i class="fa-solid fa-arrow-right"></i>
+            </button>
           </div>
         </div>
       </article>
@@ -306,11 +319,14 @@
             <span><i class="fa-solid fa-clock"></i> Self-paced</span>
             <span><i class="fa-solid fa-signal"></i> Beginner</span>
           </div>
-          <h3>UI/UX Design Fundamentals</h3>
-          <p>Discover user experience and interface design principles.</p>
+          <h3>UI/UX &amp; Graphic Design</h3>
+          <p>Design interfaces, social media visuals and brand assets ready for client work.</p>
           <div class="course-footer">
-            <strong data-i18n="coming_soon">Coming Soon</strong>
-            <a href="#tutorials" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+            <strong>80.00 TND</strong>
+            <button type="button" class="text-btn"
+                    onclick="openCheckoutModal('UI/UX & Graphic Design', 80, 'course')">
+              Enroll <i class="fa-solid fa-arrow-right"></i>
+            </button>
           </div>
         </div>
       </article>
@@ -325,11 +341,14 @@
             <span><i class="fa-solid fa-clock"></i> Self-paced</span>
             <span><i class="fa-solid fa-signal"></i> Beginner</span>
           </div>
-          <h3>Introduction to Entrepreneurship</h3>
-          <p>Learn how to develop ideas and understand business basics.</p>
+          <h3>Freelancing &amp; Client Services</h3>
+          <p>Turn your skills into freelance offers, price services and build monthly income.</p>
           <div class="course-footer">
-            <strong data-i18n="coming_soon">Coming Soon</strong>
-            <a href="#career" aria-label="View course"><i class="fa-solid fa-arrow-right"></i></a>
+            <strong>65.00 TND</strong>
+            <button type="button" class="text-btn"
+                    onclick="openCheckoutModal('Freelancing & Client Services', 65, 'course')">
+              Enroll <i class="fa-solid fa-arrow-right"></i>
+            </button>
           </div>
         </div>
       </article>
@@ -337,7 +356,101 @@
     </div>
 
     <div class="courses-action">
-      <a href="#learning-paths" class="outline-btn" data-i18n="all_courses">Explore All Courses</a>
+      <a href="#learning-paths" class="outline-btn" data-i18n="all_courses">Explore Learning Paths</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= STUDENT & GRADUATE SERVICES MARKETPLACE ================= -->
+
+<section class="section" id="services">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label" data-i18n="services_label">TURN SKILLS INTO INCOME</span>
+      <h2 data-i18n="services_title">Student &amp; Graduate Services</h2>
+      <p data-i18n="services_description">
+        Students and job-seeking graduates offer practical services based on their skills to build experience and monthly income.
+      </p>
+    </div>
+
+    <div class="course-grid" id="publicServicesGrid">
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800" alt="Security review service" loading="lazy">
+          <span class="course-badge">Cybersecurity</span>
+        </div>
+        <div class="course-info">
+          <div class="course-meta">
+            <span><i class="fa-solid fa-user-graduate"></i> Graduate Provider</span>
+            <span><i class="fa-solid fa-shield"></i> Basic Security Check</span>
+          </div>
+          <h3>Website Security &amp; Vulnerability Check</h3>
+          <p>Basic security check, configuration review and clear report for small sites and projects.</p>
+          <div class="course-footer">
+            <strong>60.00 TND</strong>
+            <button type="button" class="text-btn"
+                    onclick="openCheckoutModal('Website Security & Vulnerability Check', 60, 'service')">
+              Order Service <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=800" alt="UI and graphic design service" loading="lazy">
+          <span class="course-badge">Design</span>
+        </div>
+        <div class="course-info">
+          <div class="course-meta">
+            <span><i class="fa-solid fa-user-graduate"></i> Student Provider</span>
+            <span><i class="fa-solid fa-pen-nib"></i> UI &amp; Social Kit</span>
+          </div>
+          <h3>Landing Page UI &amp; Social Media Pack</h3>
+          <p>Clean interface mockups and ready-to-post visuals for brands, pages and startups.</p>
+          <div class="course-footer">
+            <strong>45.00 TND</strong>
+            <button type="button" class="text-btn"
+                    onclick="openCheckoutModal('Landing Page UI & Social Media Pack', 45, 'service')">
+              Order Service <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800" alt="Translation and writing service" loading="lazy">
+          <span class="course-badge">Languages &amp; Content</span>
+        </div>
+        <div class="course-info">
+          <div class="course-meta">
+            <span><i class="fa-solid fa-user-graduate"></i> Student Provider</span>
+            <span><i class="fa-solid fa-language"></i> AR · FR · EN</span>
+          </div>
+          <h3>Translation, Proofreading &amp; CV Polish</h3>
+          <p>Accurate translation, editing and professional CV/resume formatting in Arabic, French and English.</p>
+          <div class="course-footer">
+            <strong>35.00 TND</strong>
+            <button type="button" class="text-btn"
+                    onclick="openCheckoutModal('Translation, Proofreading & CV Polish', 35, 'service')">
+              Order Service <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="courses-action">
+      <button type="button" class="primary-btn" onclick="openAuthModal('signup', 'student')">
+        <i class="fa-solid fa-plus"></i>
+        <span data-i18n="offer_your_service">Join as Student &amp; Offer Services</span>
+      </button>
     </div>
 
   </div>
@@ -352,7 +465,7 @@
     <div class="section-heading">
       <span class="section-label" data-i18n="paths_label">YOUR LEARNING JOURNEY</span>
       <h2 data-i18n="paths_title">Structured Learning Paths</h2>
-      <p data-i18n="paths_description">Follow organized learning journeys, from beginner foundations to advanced skills.</p>
+      <p data-i18n="paths_description">Follow organized learning journeys, from beginner foundations to real service delivery.</p>
     </div>
 
     <div class="features-grid">
@@ -366,7 +479,7 @@
 
       <article class="feature-card">
         <i class="fa-solid fa-robot"></i>
-        <h3>AI & Data Science</h3>
+        <h3>AI &amp; Data Science</h3>
         <p>Python, data analysis, machine learning and AI foundations.</p>
         <a href="#resources">Explore Path <i class="fa-solid fa-arrow-right"></i></a>
       </article>
@@ -492,7 +605,7 @@
 
     <div class="section-heading">
       <span class="section-label" data-i18n="resources_label">LEARN FROM TRUSTED SOURCES</span>
-      <h2 data-i18n="resources_title">Educational Resources & Platforms</h2>
+      <h2 data-i18n="resources_title">Educational Resources &amp; Platforms</h2>
       <p data-i18n="resources_description">Explore external learning websites, official documentation and free educational material.</p>
     </div>
 
@@ -572,8 +685,8 @@
   <div class="container">
 
     <div class="section-heading">
-      <span class="section-label" data-i18n="blog_label">KNOWLEDGE & INSIGHTS</span>
-      <h2 data-i18n="blog_title">Articles & Learning Guides</h2>
+      <span class="section-label" data-i18n="blog_label">KNOWLEDGE &amp; INSIGHTS</span>
+      <h2 data-i18n="blog_title">Articles &amp; Learning Guides</h2>
       <p data-i18n="blog_description">Explore educational articles, practical advice and insights to support your development.</p>
     </div>
 
@@ -636,7 +749,7 @@
 
     <div class="section-heading">
       <span class="section-label" data-i18n="tutorials_label">PRACTICAL LEARNING</span>
-      <h2 data-i18n="tutorials_title">Tutorials & Step-by-Step Guides</h2>
+      <h2 data-i18n="tutorials_title">Tutorials &amp; Step-by-Step Guides</h2>
       <p data-i18n="tutorials_description">Learn by doing with practical tutorials and guided exercises.</p>
     </div>
 
@@ -683,16 +796,16 @@
 
       <article class="feature-card">
         <i class="fa-solid fa-file-lines"></i>
-        <h3>CV & Cover Letter</h3>
+        <h3>CV &amp; Cover Letter</h3>
         <p>Learn how to prepare a clear and professional CV and cover letter.</p>
-        <a href="#instructors" onclick="openInstructorApplication()">Explore Guide ↗</a>
+        <a href="#services">Explore Services ↗</a>
       </article>
 
       <article class="feature-card">
         <i class="fa-solid fa-briefcase"></i>
         <h3>Freelancing</h3>
         <p>Understand how to build a portfolio, find clients and manage projects.</p>
-        <a href="#tools">Explore Guide ↗</a>
+        <a href="#services">Explore Services ↗</a>
       </article>
 
       <article class="feature-card">
@@ -760,7 +873,7 @@
 </section>
 
 
-<!-- ================= INSTRUCTORS ================= -->
+<!-- ================= INSTRUCTORS & CREDENTIALS ================= -->
 
 <section class="instructor-section section" id="instructors">
   <div class="container instructor-grid">
@@ -771,30 +884,32 @@
 
       <h2 data-i18n="instructor_title">
         Share Your Knowledge.
-        <span>Inspire The Future.</span>
+        <span>Show Your Credentials.</span>
       </h2>
 
       <p data-i18n="instructor_description">
-        Join UNIVERO Academy as an instructor. Share your expertise,
-        create professional courses and reach learners around the world.
+        Formateurs sign up directly and present their academic degrees, diplomas and expertise
+        so learners can see who teaches them and judge credibility openly.
       </p>
 
       <ul class="instructor-benefits">
-        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_1">Create and manage your courses</span></li>
-        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_2">Build your professional profile</span></li>
-        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_3">Submit qualifications for verification</span></li>
-        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_4">Earn from your expertise</span></li>
+        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_1">Direct Sign Up &amp; Login without manual approval delay</span></li>
+        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_2">Display academic degree, diploma &amp; credentials to students</span></li>
+        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_3">Create and manage courses with transparent commission</span></li>
+        <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="benefit_4">Receive payouts via Flouci, D17, PayPal or Bank Transfer</span></li>
       </ul>
 
-      <button type="button" class="primary-btn" onclick="openInstructorApplication()">
-        <span data-i18n="join_instructor">Become an Instructor</span>
-        <i class="fa-solid fa-arrow-right"></i>
-      </button>
+      <div class="hero-buttons">
+        <button type="button" class="primary-btn" onclick="openAuthModal('signup', 'instructor')">
+          <span data-i18n="join_instructor">Formateur Sign Up</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
 
-      <button type="button" class="secondary-btn" onclick="openInstructorLogin()">
-        <i class="fa-solid fa-right-to-bracket"></i>
-        <span data-i18n="instructor_login">Instructor Login</span>
-      </button>
+        <button type="button" class="secondary-btn" onclick="openAuthModal('login', 'instructor')">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span data-i18n="instructor_login">Formateur Login</span>
+        </button>
+      </div>
 
     </div>
 
@@ -803,112 +918,50 @@
            alt="Professional instructor teaching" loading="lazy">
 
       <div class="instructor-note">
-        <i class="fa-solid fa-award"></i>
-        <span data-i18n="verified_teachers">Verified Instructors</span>
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span data-i18n="verified_teachers">Academic Credentials Visible to Students</span>
       </div>
     </div>
 
   </div>
-</section>
 
-
-<!-- ================= INSTRUCTOR APPLICATION ================= -->
-
-<section class="section" id="instructorApplication" hidden>
-  <div class="container">
-
-    <div class="section-heading">
-      <span class="section-label">JOIN OUR TEACHING COMMUNITY</span>
-      <h2>Instructor Application</h2>
-      <p>Tell us about yourself and your professional experience.</p>
+  <!-- PUBLIC INSTRUCTOR CREDENTIALS DIRECTORY -->
+  <div class="container" style="margin-top: 55px;">
+    <div class="section-heading" style="margin-bottom: 32px;">
+      <span class="section-label" data-i18n="credentials_label">TRANSPARENCY FOR LEARNERS</span>
+      <h3 data-i18n="credentials_title">Instructors &amp; Academic Credentials</h3>
+      <p data-i18n="credentials_desc">Check each instructor's specialization and academic degree/diploma directly before enrolling.</p>
     </div>
 
-    <form id="instructorApplicationForm" class="instructor-form">
+    <div class="features-grid" id="publicInstructorsGrid">
+      <article class="feature-card">
+        <i class="fa-solid fa-user-shield"></i>
+        <h3>Youssef Mansouri</h3>
+        <p><strong>Cybersecurity Instructor</strong> · Master in Information Security</p>
+        <p>Credential: M.Sc. Cybersecurity &amp; Network Defense · Practical SOC &amp; Web Security labs.</p>
+      </article>
 
-      <div class="form-grid">
+      <article class="feature-card">
+        <i class="fa-solid fa-brain"></i>
+        <h3>Salma Trabelsi</h3>
+        <p><strong>AI &amp; Python Instructor</strong> · Engineering Degree in Data &amp; AI</p>
+        <p>Credential: Ingénieur en Informatique (AI Track) · Applied Python &amp; ML workflows.</p>
+      </article>
 
-        <div class="form-group">
-          <label for="appFullName">Full Name *</label>
-          <input type="text" id="appFullName" name="full_name" required>
-        </div>
+      <article class="feature-card">
+        <i class="fa-solid fa-pen-ruler"></i>
+        <h3>Karim Ben Salem</h3>
+        <p><strong>UI/UX &amp; Design Instructor</strong> · Bachelor in Digital Design</p>
+        <p>Credential: Licence en Design Numérique · Interface systems &amp; client portfolio guidance.</p>
+      </article>
 
-        <div class="form-group">
-          <label for="appEmail">Email Address *</label>
-          <input type="email" id="appEmail" name="email" required>
-        </div>
-
-        <div class="form-group">
-          <label for="appCountry">Country *</label>
-          <input type="text" id="appCountry" name="country" required>
-        </div>
-
-        <div class="form-group">
-          <label for="appPhone">Phone Number</label>
-          <input type="tel" id="appPhone" name="phone">
-        </div>
-
-        <div class="form-group">
-          <label for="appSpecialization">Specialization *</label>
-          <select id="appSpecialization" name="specialization" required>
-            <option value="">Select specialization</option>
-            <option>Artificial Intelligence</option>
-            <option>Programming & Technology</option>
-            <option>Cybersecurity</option>
-            <option>Languages</option>
-            <option>Graphic Design</option>
-            <option>Business & Entrepreneurship</option>
-            <option>Personal Development</option>
-            <option>Other</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="appExperience">Years of Experience</label>
-          <select id="appExperience" name="experience">
-            <option value="">Select experience</option>
-            <option>Less than 1 year</option>
-            <option>1–3 years</option>
-            <option>3–5 years</option>
-            <option>5–10 years</option>
-            <option>More than 10 years</option>
-          </select>
-        </div>
-
-        <div class="form-group full-width">
-          <label for="appBio">Professional Biography *</label>
-          <textarea id="appBio" name="bio" rows="5" required></textarea>
-        </div>
-
-        <div class="form-group full-width">
-          <label for="appQualifications">Qualifications and Certifications</label>
-          <textarea id="appQualifications" name="qualifications" rows="3"></textarea>
-        </div>
-
-        <div class="form-group full-width">
-          <label for="appPortfolio">Portfolio / LinkedIn / Website</label>
-          <input type="url" id="appPortfolio" name="portfolio" placeholder="https://">
-        </div>
-
-      </div>
-
-      <p class="form-notice">
-        Your application will be reviewed by the UNIVERO Academy team.
-      </p>
-
-      <div class="form-actions">
-        <button type="submit" class="primary-btn">
-          Submit Application <i class="fa-solid fa-paper-plane"></i>
-        </button>
-
-        <button type="button" class="outline-btn" onclick="closeInstructorApplication()">
-          Cancel
-        </button>
-      </div>
-
-      <p id="applicationMessage" role="status" aria-live="polite"></p>
-
-    </form>
-
+      <article class="feature-card">
+        <i class="fa-solid fa-language"></i>
+        <h3>Nadia Gharbi</h3>
+        <p><strong>Languages &amp; Communication</strong> · Master in Applied Languages</p>
+        <p>Credential: Master Langues Appliquées · Business French, English &amp; academic writing.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -921,33 +974,33 @@
     <div class="section-heading">
       <span class="section-label" data-i18n="why_label">WHY UNIVERO</span>
       <h2 data-i18n="why_title">Learning That Moves You Forward</h2>
-      <p data-i18n="why_description">More than courses. A place to develop your potential.</p>
+      <p data-i18n="why_description">Courses, academic transparency, student services and clear platform commission.</p>
     </div>
 
     <div class="features-grid">
 
       <div class="feature-card">
-        <i class="fa-solid fa-user-check"></i>
-        <h3 data-i18n="feature_1_title">Verified Instructors</h3>
-        <p data-i18n="feature_1_desc">Learn from instructors whose qualifications and experience are reviewed.</p>
-      </div>
-
-      <div class="feature-card">
-        <i class="fa-solid fa-laptop"></i>
-        <h3 data-i18n="feature_2_title">Flexible Learning</h3>
-        <p data-i18n="feature_2_desc">Learn online and develop skills at your own pace.</p>
+        <i class="fa-solid fa-award"></i>
+        <h3 data-i18n="feature_1_title">Visible Academic Credentials</h3>
+        <p data-i18n="feature_1_desc">Instructors display their degrees and qualifications so learners judge credibility directly.</p>
       </div>
 
       <div class="feature-card">
         <i class="fa-solid fa-briefcase"></i>
-        <h3 data-i18n="feature_3_title">Career Development</h3>
-        <p data-i18n="feature_3_desc">Build practical skills that support your professional future.</p>
+        <h3 data-i18n="feature_2_title">Services &amp; Monthly Income</h3>
+        <p data-i18n="feature_2_desc">Students and graduates offer real services based on what they learn and earn income.</p>
       </div>
 
       <div class="feature-card">
-        <i class="fa-solid fa-earth-europe"></i>
-        <h3 data-i18n="feature_4_title">Global Community</h3>
-        <p data-i18n="feature_4_desc">Connect with instructors and learners from different countries.</p>
+        <i class="fa-solid fa-percent"></i>
+        <h3 data-i18n="feature_3_title">Fair Platform Commission</h3>
+        <p data-i18n="feature_3_desc">Transparent marketplace commission model like global platforms while keeping creators rewarded.</p>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <h3 data-i18n="feature_4_title">Flouci &amp; D17 Ready</h3>
+        <p data-i18n="feature_4_desc">Supports Flouci and D17 alongside PayPal and bank transfers for smooth transactions.</p>
       </div>
 
     </div>
@@ -960,9 +1013,16 @@
 <section class="cta-section">
   <div class="container cta-content">
     <span data-i18n="cta_label">YOUR JOURNEY STARTS TODAY</span>
-    <h2 data-i18n="cta_title">Invest in Yourself. Build Your Future.</h2>
-    <p data-i18n="cta_description">Take the next step towards your professional goals.</p>
-    <a href="#instructors" class="cta-btn" data-i18n="cta_button" onclick="openInstructorApplication()">Join UNIVERO Academy</a>
+    <h2 data-i18n="cta_title">Learn a Skill. Offer a Service. Build Your Future.</h2>
+    <p data-i18n="cta_description">Create your account as a Student or Formateur in seconds.</p>
+    <div class="hero-buttons" style="justify-content: center;">
+      <button type="button" class="cta-btn" data-i18n="cta_button" onclick="openAuthModal('signup', 'student')">
+        Sign Up as Student
+      </button>
+      <button type="button" class="secondary-btn" onclick="openAuthModal('signup', 'instructor')">
+        Sign Up as Formateur
+      </button>
+    </div>
   </div>
 </section>
 
@@ -970,7 +1030,7 @@
 
 
 <!-- ================================================== -->
-<!-- INSTRUCTOR DASHBOARD -->
+<!-- INSTRUCTOR / FORMATEUR DASHBOARD -->
 <!-- ================================================== -->
 
 <section id="instructorDashboard" class="instructor-dashboard" hidden>
@@ -983,14 +1043,14 @@
 
       <div class="dashboard-brand">
         <span class="logo-icon">U</span>
-        <span>UNIVERO <small>INSTRUCTOR</small></span>
+        <span>UNIVERO <small>FORMATEUR</small></span>
       </div>
 
       <div class="dashboard-user">
-        <div class="user-avatar" id="instructorAvatar">I</div>
+        <div class="user-avatar" id="instructorAvatar">F</div>
         <div>
-          <strong id="instructorDisplayName">Instructor</strong>
-          <small>Instructor Account</small>
+          <strong id="instructorDisplayName">Formateur</strong>
+          <small id="instructorCredentialBadge">Academic Credential Shown</small>
         </div>
       </div>
 
@@ -1023,14 +1083,14 @@
 
         <button type="button" class="dashboard-nav-item" data-panel="assignments">
           <i class="fa-solid fa-clipboard-check"></i>
-          Assignments & Quizzes
+          Assignments &amp; Quizzes
         </button>
 
         <span class="dashboard-nav-label">FINANCIAL</span>
 
         <button type="button" class="dashboard-nav-item" data-panel="earnings">
           <i class="fa-solid fa-wallet"></i>
-          Payments & Earnings
+          Payments &amp; Earnings
         </button>
 
         <button type="button" class="dashboard-nav-item" data-panel="withdrawals">
@@ -1041,8 +1101,8 @@
         <span class="dashboard-nav-label">ACCOUNT</span>
 
         <button type="button" class="dashboard-nav-item" data-panel="profile">
-          <i class="fa-solid fa-user"></i>
-          My Profile
+          <i class="fa-solid fa-graduation-cap"></i>
+          Profile &amp; Diploma
         </button>
 
         <button type="button" class="dashboard-nav-item" data-panel="settings">
@@ -1052,7 +1112,7 @@
 
       </nav>
 
-      <button type="button" class="dashboard-logout" onclick="logoutInstructor()">
+      <button type="button" class="dashboard-logout" onclick="logoutUser()">
         <i class="fa-solid fa-right-from-bracket"></i>
         Log Out
       </button>
@@ -1069,15 +1129,12 @@
           <button type="button" class="dashboard-mobile-menu" id="dashboardMenuToggle" aria-label="Toggle dashboard menu">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <span class="dashboard-breadcrumb">UNIVERO / Instructor Space</span>
+          <span class="dashboard-breadcrumb">UNIVERO / Formateur Space</span>
         </div>
 
         <div class="dashboard-top-actions">
-          <button type="button" class="dashboard-icon-btn" aria-label="Notifications">
-            <i class="fa-regular fa-bell"></i>
-          </button>
           <span class="dashboard-status">
-            <i class="fa-solid fa-circle"></i> Instructor
+            <i class="fa-solid fa-circle"></i> Formateur
           </span>
         </div>
       </div>
@@ -1089,9 +1146,9 @@
 
         <div class="dashboard-heading">
           <div>
-            <span class="section-label">INSTRUCTOR WORKSPACE</span>
-            <h1>Welcome back, <span id="welcomeInstructorName">Instructor</span>!</h1>
-            <p>Manage your teaching activities and track your performance.</p>
+            <span class="section-label">FORMATEUR WORKSPACE</span>
+            <h1>Welcome back, <span id="welcomeInstructorName">Formateur</span>!</h1>
+            <p>Manage your formations, track net earnings after UNIVERO commission, and display your academic credentials.</p>
           </div>
 
           <button type="button" class="primary-btn" onclick="showDashboardPanel('createCourse')">
@@ -1116,17 +1173,17 @@
           </article>
 
           <article class="dashboard-stat-card">
-            <div class="stat-icon purple"><i class="fa-solid fa-eye"></i></div>
-            <span>Course Views</span>
-            <strong id="statViews">0</strong>
-            <small>Overall views</small>
+            <div class="stat-icon purple"><i class="fa-solid fa-percent"></i></div>
+            <span>Commission Rate</span>
+            <strong id="statCommissionRate">15%</strong>
+            <small>UNIVERO platform fee</small>
           </article>
 
           <article class="dashboard-stat-card">
             <div class="stat-icon orange"><i class="fa-solid fa-wallet"></i></div>
-            <span>Total Earnings</span>
+            <span>Net Earnings</span>
             <strong id="statEarnings">0.00 TND</strong>
-            <small>Confirmed earnings</small>
+            <small>After platform commission</small>
           </article>
 
         </div>
@@ -1164,11 +1221,11 @@
               <button type="button" onclick="showDashboardPanel('lessons')">
                 <i class="fa-solid fa-video"></i> Add Lesson
               </button>
-              <button type="button" onclick="showDashboardPanel('assignments')">
-                <i class="fa-solid fa-file-pen"></i> Create Quiz
+              <button type="button" onclick="showDashboardPanel('profile')">
+                <i class="fa-solid fa-graduation-cap"></i> Academic Diploma
               </button>
               <button type="button" onclick="showDashboardPanel('earnings')">
-                <i class="fa-solid fa-wallet"></i> View Earnings
+                <i class="fa-solid fa-wallet"></i> Earnings &amp; Payouts
               </button>
             </div>
           </div>
@@ -1186,7 +1243,7 @@
           <div>
             <span class="section-label">COURSE MANAGEMENT</span>
             <h1>My Courses</h1>
-            <p>Manage your courses and publication status.</p>
+            <p>Manage your courses, pricing, and net earnings after commission.</p>
           </div>
 
           <button type="button" class="primary-btn" onclick="showDashboardPanel('createCourse')">
@@ -1206,7 +1263,7 @@
                 <tr>
                   <th>Course</th>
                   <th>Category</th>
-                  <th>Level</th>
+                  <th>Price / Net</th>
                   <th>Status</th>
                   <th>Actions</th>
                 </tr>
@@ -1231,7 +1288,7 @@
           <div>
             <span class="section-label">COURSE CREATION</span>
             <h1>Create a New Course</h1>
-            <p>Share your knowledge with learners around the world.</p>
+            <p>Set your course price and see UNIVERO commission and your net earnings clearly.</p>
           </div>
         </div>
 
@@ -1241,14 +1298,14 @@
 
             <div class="form-group full-width">
               <label for="courseTitle">Course Title *</label>
-              <input type="text" id="courseTitle" required placeholder="Example: Complete Python Course">
+              <input type="text" id="courseTitle" required placeholder="Example: Cybersecurity Practical Bootcamp">
             </div>
 
             <div class="form-group">
               <label for="courseCategory">Category *</label>
               <select id="courseCategory" required>
                 <option value="">Select Category</option>
-                <option>AI & Technology</option>
+                <option>AI &amp; Technology</option>
                 <option>Programming</option>
                 <option>Cybersecurity</option>
                 <option>Languages</option>
@@ -1282,13 +1339,16 @@
             </div>
 
             <div class="form-group">
-              <label for="coursePrice">Price (TND)</label>
-              <input type="number" id="coursePrice" min="0" step="0.01" value="0">
+              <label for="coursePrice">Course Price (TND)</label>
+              <input type="number" id="coursePrice" min="0" step="0.01" value="100">
+              <small class="form-notice" id="courseCommissionPreview">
+                UNIVERO Fee (15%): 15.00 TND · Your Net Earnings: 85.00 TND
+              </small>
             </div>
 
             <div class="form-group full-width">
               <label for="courseDescription">Course Description *</label>
-              <textarea id="courseDescription" rows="5" required placeholder="Describe what students will learn..."></textarea>
+              <textarea id="courseDescription" rows="5" required placeholder="Describe what students will learn and what practical skills they will gain..."></textarea>
             </div>
 
             <div class="form-group full-width">
@@ -1330,7 +1390,7 @@
           <div>
             <span class="section-label">LEARNING CONTENT</span>
             <h1>Lessons Management</h1>
-            <p>Create and organize your course lessons.</p>
+            <p>Create and organize your course sessions and materials.</p>
           </div>
         </div>
 
@@ -1405,7 +1465,7 @@
         <div class="dashboard-card">
           <div class="dashboard-card-header">
             <h3>Student List</h3>
-            <span>Student data will appear after platform integration</span>
+            <span>Enrolled learners in your courses</span>
           </div>
 
           <div class="table-responsive">
@@ -1440,8 +1500,8 @@
         <div class="dashboard-heading">
           <div>
             <span class="section-label">ASSESSMENT CENTER</span>
-            <h1>Assignments & Quizzes</h1>
-            <p>Create activities to evaluate student progress.</p>
+            <h1>Assignments &amp; Quizzes</h1>
+            <p>Create practical exercises and evaluations for students.</p>
           </div>
         </div>
 
@@ -1505,8 +1565,8 @@
         <div class="dashboard-heading">
           <div>
             <span class="section-label">FINANCIAL CENTER</span>
-            <h1>Payments & Earnings</h1>
-            <p>Track your course revenue and instructor payments.</p>
+            <h1>Payments &amp; Earnings</h1>
+            <p>Track course revenue, UNIVERO platform commission, and payouts via Flouci or D17.</p>
           </div>
         </div>
 
@@ -1514,23 +1574,23 @@
 
           <article class="dashboard-stat-card">
             <div class="stat-icon green"><i class="fa-solid fa-coins"></i></div>
-            <span>Total Earnings</span>
+            <span>Net Earnings</span>
             <strong id="totalEarnings">0.00 TND</strong>
-            <small>Confirmed earnings</small>
+            <small>Your share after commission</small>
           </article>
 
           <article class="dashboard-stat-card">
             <div class="stat-icon blue"><i class="fa-solid fa-wallet"></i></div>
             <span>Available Balance</span>
             <strong id="availableBalance">0.00 TND</strong>
-            <small>Available for withdrawal</small>
+            <small>Ready for withdrawal</small>
           </article>
 
           <article class="dashboard-stat-card">
-            <div class="stat-icon orange"><i class="fa-solid fa-hourglass-half"></i></div>
-            <span>Pending Payments</span>
-            <strong id="pendingPayments">0.00 TND</strong>
-            <small>Awaiting confirmation</small>
+            <div class="stat-icon orange"><i class="fa-solid fa-building-columns"></i></div>
+            <span>Platform Commission</span>
+            <strong id="platformCommissionEarned">0.00 TND</strong>
+            <small>UNIVERO revenue share</small>
           </article>
 
         </div>
@@ -1548,7 +1608,7 @@
                   <tr>
                     <th>Date</th>
                     <th>Description</th>
-                    <th>Amount</th>
+                    <th>Net Amount</th>
                     <th>Status</th>
                   </tr>
                 </thead>
@@ -1564,12 +1624,12 @@
           </div>
 
           <div class="dashboard-card">
-            <h3>Payment Information</h3>
-            <p>Manage your preferred withdrawal method.</p>
+            <h3>Supported Payout Methods</h3>
+            <p>Receive earnings through Flouci, D17, PayPal, or Bank Transfer.</p>
 
             <div class="payment-method-list">
-              <div><i class="fa-solid fa-mobile-screen"></i> D17</div>
-              <div><i class="fa-solid fa-mobile-screen-button"></i> Flouci</div>
+              <div><i class="fa-solid fa-mobile-screen"></i> Flouci</div>
+              <div><i class="fa-solid fa-mobile-screen-button"></i> D17</div>
               <div><i class="fa-brands fa-paypal"></i> PayPal</div>
               <div><i class="fa-solid fa-building-columns"></i> Bank Transfer</div>
             </div>
@@ -1597,23 +1657,23 @@
                 <label for="withdrawalMethod">Payment Method *</label>
                 <select id="withdrawalMethod" required>
                   <option value="">Choose a method</option>
-                  <option>D17</option>
                   <option>Flouci</option>
+                  <option>D17</option>
                   <option>PayPal</option>
                   <option>Bank Transfer</option>
                 </select>
               </div>
 
               <div class="form-group full-width">
-                <label for="withdrawalAccount">Account / Wallet Details *</label>
+                <label for="withdrawalAccount">Flouci / D17 Phone or Account Details *</label>
                 <input type="text" id="withdrawalAccount" required
-                       placeholder="Enter your payment account details">
+                       placeholder="Enter your Flouci / D17 number or account details">
               </div>
 
             </div>
 
             <p class="form-notice">
-              Withdrawal requests require administrative review and payment verification.
+              Withdrawal requests are processed according to your configured payment method.
             </p>
 
             <button type="submit" class="primary-btn">
@@ -1637,7 +1697,7 @@
           <div>
             <span class="section-label">PAYOUT MANAGEMENT</span>
             <h1>Withdrawal Requests</h1>
-            <p>Track the status of your payout requests.</p>
+            <p>Track the status of your Flouci, D17, or bank withdrawal requests.</p>
           </div>
         </div>
 
@@ -1666,15 +1726,15 @@
       </div>
 
 
-      <!-- PROFILE -->
+      <!-- PROFILE & ACADEMIC CREDENTIALS -->
 
       <div class="dashboard-panel" id="panel-profile">
 
         <div class="dashboard-heading">
           <div>
-            <span class="section-label">PROFESSIONAL IDENTITY</span>
-            <h1>My Instructor Profile</h1>
-            <p>Present your expertise and professional experience.</p>
+            <span class="section-label">ACADEMIC &amp; PROFESSIONAL CREDENTIALS</span>
+            <h1>My Profile &amp; Academic Degree</h1>
+            <p>Your academic credential is displayed to students so they know who teaches them.</p>
           </div>
         </div>
 
@@ -1689,12 +1749,12 @@
 
             <div class="form-group">
               <label for="profileTitle">Professional Title</label>
-              <input type="text" id="profileTitle" placeholder="Example: Web Developer">
+              <input type="text" id="profileTitle" placeholder="Example: Cybersecurity Instructor & Engineer">
             </div>
 
             <div class="form-group">
-              <label for="profileEmail">Email</label>
-              <input type="email" id="profileEmail">
+              <label for="profileAcademicDegree">Academic Degree / Diploma (Shown to Students) *</label>
+              <input type="text" id="profileAcademicDegree" placeholder="Example: Master in Cybersecurity / Engineering Diploma">
             </div>
 
             <div class="form-group">
@@ -1713,19 +1773,19 @@
             </div>
 
             <div class="form-group full-width">
-              <label for="profilePortfolio">Portfolio URL</label>
-              <input type="url" id="profilePortfolio">
+              <label for="profilePortfolio">Portfolio / LinkedIn / Credential Link</label>
+              <input type="url" id="profilePortfolio" placeholder="https://">
             </div>
 
             <div class="form-group full-width">
-              <label for="profileCertificates">Certificates / Qualifications</label>
+              <label for="profileCertificates">Upload Diploma / Academic Certificate (PDF, JPG, PNG)</label>
               <input type="file" id="profileCertificates" multiple accept=".pdf,.jpg,.jpeg,.png">
             </div>
 
           </div>
 
           <button type="submit" class="primary-btn">
-            <i class="fa-solid fa-floppy-disk"></i> Save Profile
+            <i class="fa-solid fa-floppy-disk"></i> Save Profile &amp; Credentials
           </button>
 
           <p id="profileMessage" role="status"></p>
@@ -1743,12 +1803,12 @@
           <div>
             <span class="section-label">ACCOUNT MANAGEMENT</span>
             <h1>Account Settings</h1>
-            <p>Manage your account preferences and payment details.</p>
+            <p>Manage your Flouci / D17 payout settings and account details.</p>
           </div>
         </div>
 
         <div class="dashboard-card">
-          <h3>Payment Methods</h3>
+          <h3>Payment Methods (Flouci / D17)</h3>
 
           <form id="paymentSettingsForm" class="dashboard-form">
 
@@ -1756,15 +1816,15 @@
               <label for="settingsPaymentMethod">Preferred Payment Method</label>
               <select id="settingsPaymentMethod">
                 <option value="">Select method</option>
-                <option>D17</option>
                 <option>Flouci</option>
+                <option>D17</option>
                 <option>PayPal</option>
                 <option>Bank Transfer</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="settingsPaymentAccount">Account / Wallet Details</label>
+              <label for="settingsPaymentAccount">Flouci / D17 Number or Account Details</label>
               <input type="text" id="settingsPaymentAccount">
             </div>
 
@@ -1777,14 +1837,13 @@
         <div class="dashboard-card">
           <h3>Account Information</h3>
           <p id="accountInformation">
-            Your account information will appear here after authentication is configured.
+            Signed in as Formateur.
           </p>
         </div>
 
         <div class="dashboard-card">
-          <h3>Security</h3>
-          <p>Account security and password management will be connected to Supabase Authentication.</p>
-          <button type="button" class="outline-btn" onclick="logoutInstructor()">
+          <h3>Session</h3>
+          <button type="button" class="outline-btn" onclick="logoutUser()">
             Log Out
           </button>
         </div>
@@ -1798,13 +1857,270 @@
 </section>
 
 
-<!-- ================= INSTRUCTOR LOGIN MODAL ================= -->
+<!-- ================================================== -->
+<!-- STUDENT / SERVICE PROVIDER DASHBOARD -->
+<!-- ================================================== -->
 
-<div class="modal-overlay" id="instructorLoginModal" hidden>
+<section id="studentDashboard" class="instructor-dashboard" hidden>
+
+  <div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+
+      <div class="dashboard-brand">
+        <span class="logo-icon">U</span>
+        <span>UNIVERO <small>STUDENT</small></span>
+      </div>
+
+      <div class="dashboard-user">
+        <div class="user-avatar" id="studentAvatar">S</div>
+        <div>
+          <strong id="studentDisplayName">Student</strong>
+          <small>Learner &amp; Service Provider</small>
+        </div>
+      </div>
+
+      <nav class="dashboard-nav" aria-label="Student navigation">
+
+        <button type="button" class="dashboard-nav-item active" data-student-panel="stOverview">
+          <i class="fa-solid fa-chart-pie"></i>
+          My Space
+        </button>
+
+        <button type="button" class="dashboard-nav-item" data-student-panel="stServices">
+          <i class="fa-solid fa-briefcase"></i>
+          My Services
+        </button>
+
+        <button type="button" class="dashboard-nav-item" data-student-panel="stOrders">
+          <i class="fa-solid fa-receipt"></i>
+          My Enrollments &amp; Orders
+        </button>
+
+        <button type="button" class="dashboard-nav-item" data-student-panel="stProfile">
+          <i class="fa-solid fa-user"></i>
+          My Profile &amp; Skills
+        </button>
+
+      </nav>
+
+      <button type="button" class="dashboard-logout" onclick="logoutUser()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Log Out
+      </button>
+
+    </aside>
+
+    <div class="dashboard-main">
+
+      <div class="dashboard-topbar">
+        <div>
+          <button type="button" class="dashboard-mobile-menu" id="studentMenuToggle" aria-label="Toggle student menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <span class="dashboard-breadcrumb">UNIVERO / Student &amp; Services Space</span>
+        </div>
+
+        <div class="dashboard-top-actions">
+          <a href="#home" class="text-btn" onclick="returnToPublicSite()">Browse Website</a>
+          <span class="dashboard-status">
+            <i class="fa-solid fa-circle"></i> Student
+          </span>
+        </div>
+      </div>
+
+      <!-- STUDENT OVERVIEW -->
+      <div class="dashboard-panel active" id="panel-stOverview">
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">STUDENT &amp; GRADUATE WORKSPACE</span>
+            <h1>Welcome, <span id="welcomeStudentName">Student</span>!</h1>
+            <p>Learn skills, offer services to clients, and build monthly income before or alongside full-time employment.</p>
+          </div>
+
+          <button type="button" class="primary-btn" onclick="showStudentPanel('stServices')">
+            <i class="fa-solid fa-plus"></i> Add a Service
+          </button>
+        </div>
+
+        <div class="dashboard-stats">
+          <article class="dashboard-stat-card">
+            <div class="stat-icon blue"><i class="fa-solid fa-briefcase"></i></div>
+            <span>My Services</span>
+            <strong id="stStatServices">0</strong>
+            <small>Active service offers</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-icon green"><i class="fa-solid fa-coins"></i></div>
+            <span>Service Earnings</span>
+            <strong id="stStatEarnings">0.00 TND</strong>
+            <small>Net after commission</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-percent"></i></div>
+            <span>Commission Rate</span>
+            <strong id="stCommissionRate">15%</strong>
+            <small>UNIVERO platform fee</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-icon orange"><i class="fa-solid fa-graduation-cap"></i></div>
+            <span>Orders &amp; Courses</span>
+            <strong id="stStatOrders">0</strong>
+            <small>Recorded transactions</small>
+          </article>
+        </div>
+      </div>
+
+      <!-- STUDENT SERVICES -->
+      <div class="dashboard-panel" id="panel-stServices">
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">MONETIZE YOUR SKILLS</span>
+            <h1>Publish a Service Offer</h1>
+            <p>Offer a service based on what you learned and see your net income after UNIVERO commission.</p>
+          </div>
+        </div>
+
+        <form id="createServiceForm" class="dashboard-card dashboard-form">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="serviceTitle">Service Title *</label>
+              <input type="text" id="serviceTitle" required placeholder="Example: Python Script & Automation or CV & Portfolio Setup">
+            </div>
+
+            <div class="form-group">
+              <label for="serviceCategory">Category *</label>
+              <select id="serviceCategory" required>
+                <option value="">Select Category</option>
+                <option>Cybersecurity</option>
+                <option>AI &amp; Technology</option>
+                <option>Programming</option>
+                <option>Design</option>
+                <option>Languages &amp; Content</option>
+                <option>Business &amp; Freelancing</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="servicePrice">Service Price (TND) *</label>
+              <input type="number" id="servicePrice" min="1" step="0.01" value="50" required>
+              <small class="form-notice" id="serviceCommissionPreview">
+                UNIVERO Fee (15%): 7.50 TND · Your Net Earnings: 42.50 TND
+              </small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="serviceDescription">Service Description &amp; Deliverables *</label>
+              <textarea id="serviceDescription" rows="4" required placeholder="What will you deliver to the client and in how many days?"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">
+            <i class="fa-solid fa-plus"></i> Publish Service
+          </button>
+          <p id="serviceMessage" role="status"></p>
+        </form>
+
+        <div class="dashboard-card">
+          <h3>My Published Services</h3>
+          <div id="myServicesList" class="dashboard-empty">
+            <i class="fa-solid fa-briefcase"></i>
+            <p>No services published yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT ORDERS -->
+      <div class="dashboard-panel" id="panel-stOrders">
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">ACTIVITY LOG</span>
+            <h1>My Enrollments &amp; Orders</h1>
+            <p>Track courses and services ordered with Flouci or D17.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="table-responsive">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Type</th>
+                  <th>Payment Method</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="studentOrdersTable">
+                <tr>
+                  <td colspan="5" class="table-empty">No orders or enrollments yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT PROFILE -->
+      <div class="dashboard-panel" id="panel-stProfile">
+        <div class="dashboard-heading">
+          <div>
+            <span class="section-label">STUDENT PROFILE</span>
+            <h1>My Profile &amp; Skills</h1>
+            <p>Highlight your field of study, graduation status, and skills for clients.</p>
+          </div>
+        </div>
+
+        <form id="studentProfileForm" class="dashboard-card dashboard-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="stProfileName">Full Name</label>
+              <input type="text" id="stProfileName">
+            </div>
+
+            <div class="form-group">
+              <label for="stProfileMajor">Field of Study / Status</label>
+              <input type="text" id="stProfileMajor" placeholder="Example: CS Student / Recent Graduate">
+            </div>
+
+            <div class="form-group full-width">
+              <label for="stProfileSkills">Skills You Can Offer</label>
+              <input type="text" id="stProfileSkills" placeholder="Example: UI Design, Python, Translation, Basic Security Audit">
+            </div>
+
+            <div class="form-group full-width">
+              <label for="stProfilePayment">Flouci / D17 Number for Payouts</label>
+              <input type="text" id="stProfilePayment" placeholder="Enter Flouci or D17 number">
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">
+            <i class="fa-solid fa-floppy-disk"></i> Save Student Profile
+          </button>
+          <p id="studentProfileMessage" role="status"></p>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================================================== -->
+<!-- AUTH MODAL (LOGIN & SIGN UP FOR STUDENT & FORMATEUR) -->
+<!-- ================================================== -->
+
+<div class="modal-overlay" id="authModal" hidden>
 
   <div class="modal-box">
 
-    <button class="modal-close" type="button" onclick="closeInstructorLogin()" aria-label="Close">
+    <button class="modal-close" type="button" onclick="closeAuthModal()" aria-label="Close">
       <i class="fa-solid fa-xmark"></i>
     </button>
 
@@ -1812,18 +2128,23 @@
       <span class="logo-icon">U</span>
     </div>
 
-    <h2>Instructor Login</h2>
-    <p>Access your UNIVERO teaching workspace.</p>
+    <div class="hero-buttons" style="justify-content: center; margin-bottom: 18px; gap: 8px;">
+      <button type="button" class="outline-btn" id="tabLoginBtn" onclick="switchAuthMode('login')">Log In</button>
+      <button type="button" class="primary-btn" id="tabSignupBtn" onclick="switchAuthMode('signup')">Sign Up</button>
+    </div>
 
-    <form id="instructorLoginForm">
+    <!-- LOGIN FORM -->
+    <form id="loginForm">
+      <h2>Welcome Back</h2>
+      <p>Sign in to your Student or Formateur account.</p>
 
       <div class="form-group">
-        <label for="loginEmail">Email Address</label>
+        <label for="loginEmail">Email Address *</label>
         <input type="email" id="loginEmail" required autocomplete="email">
       </div>
 
       <div class="form-group">
-        <label for="loginPassword">Password</label>
+        <label for="loginPassword">Password *</label>
         <input type="password" id="loginPassword" required autocomplete="current-password">
       </div>
 
@@ -1832,15 +2153,109 @@
       </button>
 
       <p id="loginMessage" role="status"></p>
-
     </form>
 
-    <p class="modal-footer-text">
-      Not an instructor yet?
-      <button type="button" class="text-btn" onclick="closeInstructorLogin();openInstructorApplication()">
-        Apply Here
+    <!-- SIGN UP FORM -->
+    <form id="signupForm" hidden>
+      <h2>Create Your Account</h2>
+      <p>Choose whether you are joining as a Student or a Formateur.</p>
+
+      <div class="form-group">
+        <label for="signupRole">Account Type *</label>
+        <select id="signupRole" onchange="toggleInstructorSignupFields()">
+          <option value="student">Student / Service Provider</option>
+          <option value="instructor">Formateur / Instructor</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="signupFullName">Full Name *</label>
+        <input type="text" id="signupFullName" required>
+      </div>
+
+      <div class="form-group">
+        <label for="signupEmail">Email Address *</label>
+        <input type="email" id="signupEmail" required autocomplete="email">
+      </div>
+
+      <div class="form-group">
+        <label for="signupPassword">Password *</label>
+        <input type="password" id="signupPassword" required minlength="6" autocomplete="new-password">
+      </div>
+
+      <div id="instructorExtraFields" hidden>
+        <div class="form-group">
+          <label for="signupSpecialization">Teaching Specialization *</label>
+          <input type="text" id="signupSpecialization" placeholder="Example: Cybersecurity, AI, Programming, Languages">
+        </div>
+
+        <div class="form-group">
+          <label for="signupAcademicDegree">Academic Degree / Diploma (Shown to Students) *</label>
+          <input type="text" id="signupAcademicDegree" placeholder="Example: Master in Cybersecurity / Engineering Diploma">
+        </div>
+      </div>
+
+      <button type="submit" class="primary-btn">
+        <i class="fa-solid fa-user-plus"></i> Create Account
       </button>
-    </p>
+
+      <p id="signupMessage" role="status"></p>
+    </form>
+
+  </div>
+
+</div>
+
+
+<!-- ================================================== -->
+<!-- CHECKOUT MODAL (FLOUCI / D17 + PLATFORM COMMISSION) -->
+<!-- ================================================== -->
+
+<div class="modal-overlay" id="checkoutModal" hidden>
+
+  <div class="modal-box">
+
+    <button class="modal-close" type="button" onclick="closeCheckoutModal()" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-logo">
+      <span class="logo-icon">U</span>
+    </div>
+
+    <h2 id="checkoutItemTitle">Enroll / Order</h2>
+    <p id="checkoutItemType">Course / Service Checkout</p>
+
+    <form id="checkoutForm">
+
+      <div class="form-group">
+        <label for="checkoutPaymentMethod">Payment Method *</label>
+        <select id="checkoutPaymentMethod" required>
+          <option value="Flouci">Flouci</option>
+          <option value="D17">D17</option>
+          <option value="PayPal">PayPal</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="checkoutPhoneOrWallet">Flouci / D17 Phone or Reference *</label>
+        <input type="text" id="checkoutPhoneOrWallet" required placeholder="Example: +216 XX XXX XXX">
+      </div>
+
+      <div class="recent-course-item" style="display: block; margin-bottom: 14px;">
+        <div><strong>Total Price:</strong> <span id="checkoutTotalPrice">0.00 TND</span></div>
+        <div><strong>UNIVERO Commission (15%):</strong> <span id="checkoutCommissionAmount">0.00 TND</span></div>
+        <div><strong>Creator / Provider Net Share:</strong> <span id="checkoutNetAmount">0.00 TND</span></div>
+      </div>
+
+      <button type="submit" class="primary-btn">
+        <i class="fa-solid fa-lock"></i> Confirm Payment
+      </button>
+
+      <p id="checkoutMessage" role="status"></p>
+
+    </form>
 
   </div>
 
@@ -1860,7 +2275,7 @@
       </a>
 
       <p data-i18n="footer_description">
-        Empowering people through education, professional skills and lifelong learning.
+        Connecting learning, academic credentials, student services, and Flouci/D17 payments in one platform.
       </p>
 
       <div class="social-links">
@@ -1873,14 +2288,14 @@
     <div class="footer-column">
       <h4 data-i18n="footer_platform">Platform</h4>
       <a href="#courses" data-i18n="nav_courses">Courses</a>
-      <a href="#categories" data-i18n="nav_categories">Categories</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
       <a href="#instructors" data-i18n="nav_instructors">Instructors</a>
     </div>
 
     <div class="footer-column">
-      <h4 data-i18n="footer_support">Support</h4>
-      <a href="#about">Help Center</a>
-      <a href="#instructors">Contact Us</a>
+      <h4 data-i18n="footer_support">Payments &amp; Support</h4>
+      <a href="#about">Flouci &amp; D17</a>
+      <a href="#instructors">Credentials</a>
       <a href="#about">Privacy Policy</a>
     </div>
 
@@ -1888,7 +2303,7 @@
       <h4>UNIVERO</h4>
       <a href="#about" data-i18n="nav_about">About Us</a>
       <a href="#about">Terms of Service</a>
-      <a href="#instructors" onclick="openInstructorApplication()">Become an Instructor</a>
+      <a href="#signup" onclick="openAuthModal('signup', 'instructor', event)">Formateur Sign Up</a>
     </div>
 
   </div>
