@@ -10,9 +10,8 @@
    1. SUPABASE CONFIGURATION
 ========================================================= */
 
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-
+const SUPABASE_URL = "https://bwidcbsydufpqxsezhxf.supabase.co";
+const SUPABASE_ANON_KEY = "ضع_مفتاح_ANON_KEY_هنا";
 const SUPABASE_CONFIGURED =
   SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("YOUR_") &&
