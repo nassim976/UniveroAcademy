@@ -1,7 +1,7 @@
 /* =========================================================
-   UNIVERO ACADEMY — PREMIUM CSS V3
+   UNIVERO ACADEMY — COMPLETE CSS V4
    Responsive | EN | FR | AR | RTL
-   Public Website + Instructor Application + Dashboard + Modal
+   Public Website + Services + Credentials + Auth + Checkout + Dashboards
 ========================================================= */
 
 /* 01. ROOT VARIABLES */
@@ -160,6 +160,14 @@ ul {
   letter-spacing: -.7px;
 }
 
+.section-heading h3 {
+  color: var(--primary);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
 .section-heading p {
   color: var(--text);
   font-size: 15px;
@@ -225,7 +233,7 @@ ul {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 27px;
+  gap: 24px;
 }
 
 .nav-menu a {
@@ -565,7 +573,7 @@ ul {
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -620,8 +628,9 @@ ul {
   font-weight: 750;
 }
 
-/* 07. COURSES & BLOG */
+/* 07. COURSES, SERVICES & BLOG */
 .courses,
+#services,
 #blog,
 #career {
   background: var(--light);
@@ -638,6 +647,8 @@ ul {
   background: white;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
 }
 
 .course-card:hover {
@@ -674,6 +685,9 @@ ul {
 
 .course-info {
   padding: 23px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .course-meta {
@@ -706,6 +720,7 @@ ul {
 }
 
 .course-footer {
+  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -715,23 +730,24 @@ ul {
 
 .course-footer strong {
   color: var(--secondary);
-  font-size: 12px;
+  font-size: 13px;
 }
 
-.course-footer a {
-  width: 35px;
-  height: 35px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--secondary-light);
+.course-footer a,
+.course-footer .text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--secondary);
+  font-size: 12px;
+  font-weight: 750;
   transition: var(--transition);
 }
 
-.course-footer a:hover {
-  background: var(--secondary);
-  color: white;
+.course-footer a:hover,
+.course-footer .text-btn:hover {
+  color: var(--secondary-hover);
+  text-decoration: none;
 }
 
 .courses-action {
@@ -896,21 +912,6 @@ ul {
 }
 
 /* 12. BLOG */
-#blog .course-card {
-  display: flex;
-  flex-direction: column;
-}
-
-#blog .course-info {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-#blog .course-footer {
-  margin-top: auto;
-}
-
 #blog .course-meta {
   color: var(--secondary);
   font-weight: 800;
@@ -941,7 +942,7 @@ ul {
   color: #1AA37F;
 }
 
-/* 16. INSTRUCTORS & APPLICATION FORM */
+/* 16. INSTRUCTORS & CREDENTIALS */
 .instructor-section {
   background: var(--light);
   overflow: hidden;
@@ -992,11 +993,7 @@ ul {
 .instructor-benefits i {
   color: var(--accent);
   font-size: 17px;
-}
-
-.instructor-content .primary-btn,
-.instructor-content .secondary-btn {
-  margin-top: 6px;
+  flex-shrink: 0;
 }
 
 .instructor-visual {
@@ -1029,21 +1026,6 @@ ul {
 .instructor-note i {
   color: var(--accent);
   font-size: 22px;
-}
-
-#instructorApplication {
-  background: var(--light);
-  border-top: 1px solid var(--border);
-}
-
-.instructor-form {
-  max-width: 860px;
-  margin: 0 auto;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 36px;
-  box-shadow: var(--shadow-md);
 }
 
 .form-grid {
@@ -1090,7 +1072,7 @@ ul {
 }
 
 .form-notice {
-  margin-top: 18px;
+  margin-top: 6px;
   color: var(--muted);
   font-size: 12px;
 }
@@ -1191,9 +1173,10 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 51px;
+  min-height: 53px;
   padding: 0 27px;
-  border-radius: 9px;
+  border: none;
+  border-radius: 10px;
   background: var(--accent);
   color: var(--primary-dark);
   font-size: 13px;
@@ -1301,7 +1284,7 @@ ul {
   font-weight: 700;
 }
 
-/* 20. LOGIN MODAL */
+/* 20. AUTH & CHECKOUT MODALS */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1311,11 +1294,14 @@ ul {
   padding: 20px;
   background: rgba(9, 19, 38, .65);
   backdrop-filter: blur(6px);
+  overflow-y: auto;
 }
 
 .modal-box {
   position: relative;
-  width: min(100%, 430px);
+  width: min(100%, 450px);
+  max-height: 90dvh;
+  overflow-y: auto;
   background: var(--white);
   border-radius: var(--radius-lg);
   padding: 32px 28px;
@@ -1354,15 +1340,16 @@ ul {
   margin-bottom: 6px;
 }
 
-.modal-box > p {
+.modal-box > p,
+.modal-box form > p {
   text-align: center;
   color: var(--text);
   font-size: 13px;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .modal-box .form-group {
-  margin-bottom: 15px;
+  margin-bottom: 14px;
 }
 
 .modal-box .primary-btn {
@@ -1370,14 +1357,7 @@ ul {
   margin-top: 6px;
 }
 
-.modal-footer-text {
-  margin-top: 18px;
-  margin-bottom: 0 !important;
-  font-size: 12px !important;
-  color: var(--muted) !important;
-}
-
-/* 21. INSTRUCTOR DASHBOARD */
+/* 21. INSTRUCTOR & STUDENT DASHBOARDS */
 .instructor-dashboard {
   min-height: 100dvh;
   background: var(--light);
@@ -1555,17 +1535,6 @@ ul {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.dashboard-icon-btn {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--white);
-  color: var(--dark);
-  display: grid;
-  place-items: center;
 }
 
 .dashboard-status {
@@ -1757,6 +1726,7 @@ ul {
   border-radius: var(--radius-sm);
   margin-bottom: 10px;
   text-align: left;
+  font-size: 12px;
 }
 
 .recent-course-item strong {
@@ -1810,9 +1780,18 @@ ul {
   text-transform: capitalize;
 }
 
-.status-badge.draft {
+.status-badge.draft,
+.status-badge.pending {
   background: var(--warning-light);
   color: var(--warning);
+}
+
+.status-badge.published,
+.status-badge.confirmed,
+.status-badge.paid,
+.status-badge.active {
+  background: var(--success-light);
+  color: var(--success);
 }
 
 .payment-method-list {
@@ -2142,7 +2121,6 @@ body[dir="rtl"] .modal-close {
     grid-template-columns: 1fr;
   }
 
-  .instructor-form,
   .dashboard-card,
   .modal-box {
     padding: 20px;
