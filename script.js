@@ -1,7 +1,7 @@
 /* =========================================================
-   UNIVERO ACADEMY — COMPLETE JAVASCRIPT V4
-   Public Website + Student & Formateur Auth + Services +
-   Academic Credentials + Flouci/D17 + Platform Commission
+   UNIVERO ACADEMY — COMPLETE JAVASCRIPT V5
+   Connected to Supabase: profiles, courses, lessons,
+   assignments, services, payments (Flouci/D17 + Commission)
 ========================================================= */
 
 "use strict";
@@ -28,7 +28,7 @@ const db = SUPABASE_CONFIGURED && window.supabase
 
 
 /* =========================================================
-   2. GLOBAL STATE & DEMO/FALLBACK DATA
+   2. GLOBAL STATE & DEFAULT INSTRUCTORS
 ========================================================= */
 
 const DEFAULT_INSTRUCTORS = [
@@ -396,7 +396,7 @@ const translations = {
 
 
 /* =========================================================
-   4. COMMISSION & LOCAL STORAGE HELPERS
+   4. COMMISSION & LOCAL CACHE HELPERS
 ========================================================= */
 
 function calculateSplit(grossAmount) {
@@ -408,7 +408,7 @@ function calculateSplit(grossAmount) {
 
 function loadLocalStore() {
   try {
-    return JSON.parse(localStorage.getItem("univero_store_v4") || "{}");
+    return JSON.parse(localStorage.getItem("univero_store_v5") || "{}");
   } catch (_) {
     return {};
   }
@@ -417,7 +417,7 @@ function loadLocalStore() {
 function saveLocalStore(patch) {
   try {
     const current = loadLocalStore();
-    localStorage.setItem("univero_store_v4", JSON.stringify({ ...current, ...patch }));
+    localStorage.setItem("univero_store_v5", JSON.stringify({ ...current, ...patch }));
   } catch (_) {}
 }
 
@@ -475,7 +475,7 @@ function initializeLanguage() {
 
 
 /* =========================================================
-   6. PUBLIC NAVIGATION & EFFECTS
+   6. PUBLIC NAVIGATION, EFFECTS & SUPABASE PUBLIC DATA
 ========================================================= */
 
 function initializePublicNavigation() {
@@ -527,10 +527,42 @@ function returnToPublicSite(event) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+async function loadPublicSupabaseData() {
+  if (!db) return;
 
-/* =========================================================
-   7. PUBLIC CREDENTIALS & SERVICES RENDERING
-========================================================= */
+  try {
+    const { data: instructorsData, error: instError } = await db
+      .from("profiles")
+      .select("id, full_name, specialization, expertise, academic_degree, bio")
+      .eq("role", "instructor")
+      .order("created_at", { ascending: false });
+
+    if (!instError && Array.isArray(instructorsData) && instructorsData.length) {
+      const dbMapped = instructorsData.map((row) => ({
+        id: row.id,
+        full_name: row.full_name || "Formateur",
+        specialization: row.specialization || row.expertise || "Instructor",
+        academic_degree: row.academic_degree || "Academic Diploma Provided",
+        bio: row.bio || "Formateur on UNIVERO Academy.",
+        icon: "fa-graduation-cap"
+      }));
+      state.instructorsDirectory = [...dbMapped, ...DEFAULT_INSTRUCTORS];
+    }
+  } catch (_) {}
+
+  try {
+    const { data: servicesData, error: srvError } = await db
+      .from("services")
+      .select("*")
+      .eq("status", "active")
+      .order("created_at", { ascending: false });
+
+    if (!srvError && Array.isArray(servicesData)) {
+      state.services = servicesData;
+      saveLocalStore({ services: state.services });
+    }
+  } catch (_) {}
+}
 
 function renderPublicInstructorsDirectory() {
   const grid = byId("publicInstructorsGrid");
@@ -549,7 +581,13 @@ function renderPublicInstructorsDirectory() {
 
 function renderPublicServices() {
   const grid = byId("publicServicesGrid");
-  if (!grid || !state.services.length) return;
+  if (!grid) return;
+
+  const baseCards = [...grid.querySelectorAll("article")].slice(0, 3).map((el) => el.outerHTML).join("");
+  if (!state.services.length) {
+    grid.innerHTML = baseCards;
+    return;
+  }
 
   const extraCards = state.services.map((srv) => `
     <article class="course-card">
@@ -567,7 +605,10 @@ function renderPublicServices() {
         <div class="course-footer">
           <strong>${formatMoney(srv.price)}</strong>
           <button type="button" class="text-btn"
-                  onclick="openCheckoutModal(${JSON.stringify(srv.title)}, ${Number(srv.price)}, 'service')">
+                  data-checkout-title="${escapeHTML(srv.title)}"
+                  data-checkout-price="${Number(srv.price)}"
+                  data-checkout-kind="service"
+                  data-checkout-recipient="${escapeHTML(srv.provider_id || "")}">
             Order Service <i class="fa-solid fa-arrow-right"></i>
           </button>
         </div>
@@ -575,14 +616,12 @@ function renderPublicServices() {
     </article>
   `).join("");
 
-  // Keep initial 3 featured services and append newly published student services
-  const baseCards = [...grid.querySelectorAll("article")].slice(0, 3).map((el) => el.outerHTML).join("");
   grid.innerHTML = baseCards + extraCards;
 }
 
 
 /* =========================================================
-   8. AUTH MODAL (SIGN UP & LOGIN FOR STUDENT & FORMATEUR)
+   7. AUTH MODAL (SIGN UP & LOGIN FOR STUDENT & FORMATEUR)
 ========================================================= */
 
 function openAuthModal(mode = "login", presetRole = null, event = null) {
@@ -685,28 +724,27 @@ async function handleSignup(event) {
 
       if (error) throw error;
 
-      // Best-effort profile upsert if profiles table exists
       if (data.user) {
         await db.from("profiles").upsert({
           id: data.user.id,
           full_name: fullName,
           role,
+          specialization,
           expertise: specialization,
           academic_degree: academicDegree
-        }).select();
+        });
       }
 
       const profileObj = {
         id: data.user?.id || "local-" + Date.now(),
         full_name: fullName,
         role,
+        specialization,
         expertise: specialization,
         academic_degree: academicDegree
       };
 
-      if (role === "instructor") {
-        addInstructorToDirectory(profileObj);
-      }
+      if (role === "instructor") addInstructorToDirectory(profileObj);
 
       if (data.session?.user) {
         await activateWorkspace(data.session.user, profileObj);
@@ -716,18 +754,18 @@ async function handleSignup(event) {
 
       showMessage(
         message,
-        "Account created! Check your email if confirmation is enabled, or log in directly.",
+        "Account created! You can now log in or check your inbox if email confirmation is enabled.",
         "success"
       );
       return;
     }
 
-    // Local fallback when Supabase is not active
     const localUser = { id: "local-user", email };
     const localProfile = {
       id: localUser.id,
       full_name: fullName,
       role,
+      specialization,
       expertise: specialization,
       academic_degree: academicDegree
     };
@@ -750,7 +788,7 @@ function addInstructorToDirectory(profile) {
     state.instructorsDirectory.unshift({
       id: profile.id || "inst-" + Date.now(),
       full_name: profile.full_name,
-      specialization: profile.expertise || "Instructor",
+      specialization: profile.specialization || profile.expertise || "Instructor",
       academic_degree: profile.academic_degree,
       bio: profile.bio || "Registered Formateur on UNIVERO Academy.",
       icon: "fa-graduation-cap"
@@ -797,13 +835,12 @@ async function handleLogin(event) {
       id: data.user.id,
       full_name: data.user.user_metadata?.full_name || email.split("@")[0],
       role: data.user.user_metadata?.role === "instructor" ? "instructor" : "student",
+      specialization: data.user.user_metadata?.specialization || "",
       expertise: data.user.user_metadata?.specialization || "",
       academic_degree: data.user.user_metadata?.academic_degree || ""
     };
 
-    if (resolvedProfile.role === "instructor") {
-      addInstructorToDirectory(resolvedProfile);
-    }
+    if (resolvedProfile.role === "instructor") addInstructorToDirectory(resolvedProfile);
 
     await activateWorkspace(data.user, resolvedProfile);
     closeAuthModal();
@@ -822,8 +859,9 @@ async function activateWorkspace(user, profile) {
   state.role = profile.role === "instructor" ? "instructor" : "student";
 
   const store = loadLocalStore();
-  state.services = store.services || [];
+  state.services = store.services || state.services || [];
   state.orders = store.orders || [];
+  state.payments = store.payments || [];
 
   if (byId("publicWebsite")) byId("publicWebsite").hidden = true;
 
@@ -845,7 +883,7 @@ async function activateWorkspace(user, profile) {
     setValue("profileAcademicDegree", profile.academic_degree || "");
     setValue("profileCountry", profile.country || "");
     setValue("profileBio", profile.bio || "");
-    setValue("profileExpertise", profile.expertise || "");
+    setValue("profileExpertise", profile.expertise || profile.specialization || "");
     setValue("profilePortfolio", profile.portfolio || "");
     setValue("settingsPaymentMethod", profile.preferred_payment_method || "Flouci");
     setValue("settingsPaymentAccount", profile.payment_account || "");
@@ -870,6 +908,7 @@ async function activateWorkspace(user, profile) {
     setValue("stProfileSkills", profile.skills || "");
     setValue("stProfilePayment", profile.payment_account || "");
 
+    await loadStudentDataSafe();
     renderStudentWorkspace();
     showStudentPanel("stOverview");
   }
@@ -911,6 +950,7 @@ async function initializeAuth() {
       id: u.id,
       full_name: u.user_metadata?.full_name || u.email,
       role: u.user_metadata?.role === "instructor" ? "instructor" : "student",
+      specialization: u.user_metadata?.specialization || "",
       expertise: u.user_metadata?.specialization || "",
       academic_degree: u.user_metadata?.academic_degree || ""
     });
@@ -919,7 +959,7 @@ async function initializeAuth() {
 
 
 /* =========================================================
-   9. DASHBOARD NAVIGATION (INSTRUCTOR & STUDENT)
+   8. DASHBOARD NAVIGATION (INSTRUCTOR & STUDENT)
 ========================================================= */
 
 function showDashboardPanel(panelName) {
@@ -966,7 +1006,7 @@ function initializeDashboardNavigation() {
 
 
 /* =========================================================
-   10. INSTRUCTOR DATA & COMMISSION CALCULATIONS
+   9. INSTRUCTOR DATA & COMMISSION CALCULATIONS
 ========================================================= */
 
 async function loadInstructorDataSafe() {
@@ -979,24 +1019,50 @@ async function loadInstructorDataSafe() {
 
   if (!db || !state.user) return;
 
-  const queries = [
-    ["courses", (d) => { state.courses = d; }],
-    ["lessons", (d) => { state.lessons = d; }],
-    ["assignments", (d) => { state.assignments = d; }],
-    ["withdrawals", (d) => { state.withdrawals = d; }],
-    ["payments", (d) => { state.payments = d; }]
-  ];
+  try {
+    const { data, error } = await db
+      .from("courses")
+      .select("*")
+      .eq("instructor_id", state.user.id)
+      .order("created_at", { ascending: false });
+    if (!error && Array.isArray(data)) state.courses = data;
+  } catch (_) {}
 
-  for (const [table, apply] of queries) {
-    try {
-      const { data, error } = await db
-        .from(table)
-        .select("*")
-        .eq("instructor_id", state.user.id)
-        .order("created_at", { ascending: false });
-      if (!error && Array.isArray(data)) apply(data);
-    } catch (_) {}
-  }
+  try {
+    const { data, error } = await db
+      .from("lessons")
+      .select("*")
+      .eq("instructor_id", state.user.id)
+      .order("created_at", { ascending: false });
+    if (!error && Array.isArray(data)) state.lessons = data;
+  } catch (_) {}
+
+  try {
+    const { data, error } = await db
+      .from("assignments")
+      .select("*")
+      .eq("instructor_id", state.user.id)
+      .order("created_at", { ascending: false });
+    if (!error && Array.isArray(data)) state.assignments = data;
+  } catch (_) {}
+
+  try {
+    const { data, error } = await db
+      .from("withdrawals")
+      .select("*")
+      .eq("user_id", state.user.id)
+      .order("created_at", { ascending: false });
+    if (!error && Array.isArray(data)) state.withdrawals = data;
+  } catch (_) {}
+
+  try {
+    const { data, error } = await db
+      .from("payments")
+      .select("*")
+      .or(`instructor_id.eq.${state.user.id},recipient_id.eq.${state.user.id},buyer_id.eq.${state.user.id}`)
+      .order("created_at", { ascending: false });
+    if (!error && Array.isArray(data)) state.payments = data;
+  } catch (_) {}
 }
 
 function updateCourseCommissionPreview() {
@@ -1091,8 +1157,13 @@ async function createCourse(event) {
   }
 }
 
-function deleteCourse(id) {
+async function deleteCourse(id) {
   if (!confirm("Are you sure you want to delete this course?")) return;
+  if (db && state.user && !String(id).startsWith("course-")) {
+    try {
+      await db.from("courses").delete().eq("id", id).eq("instructor_id", state.user.id);
+    } catch (_) {}
+  }
   state.courses = state.courses.filter((c) => String(c.id) !== String(id));
   saveLocalStore({ courses: state.courses });
   renderCourses();
@@ -1158,7 +1229,7 @@ function updateCourseSelects() {
   });
 }
 
-function createLesson(event) {
+async function createLesson(event) {
   event.preventDefault();
   const message = byId("lessonMessage");
   const courseId = byId("lessonCourse").value;
@@ -1171,13 +1242,23 @@ function createLesson(event) {
     return;
   }
 
-  state.lessons.unshift({
+  const lessonObj = {
     id: "les-" + Date.now(),
+    instructor_id: state.user?.id || "local",
     course_id: courseId,
     title,
     type,
     content
-  });
+  };
+
+  if (db && state.user && !String(courseId).startsWith("course-")) {
+    try {
+      const { data } = await db.from("lessons").insert(lessonObj).select().single();
+      if (data) lessonObj.id = data.id;
+    } catch (_) {}
+  }
+
+  state.lessons.unshift(lessonObj);
   saveLocalStore({ lessons: state.lessons });
   renderLessons();
   event.currentTarget.reset();
@@ -1202,19 +1283,36 @@ function renderLessons() {
   }).join("");
 }
 
-function createAssignment(event) {
+async function createAssignment(event) {
   event.preventDefault();
   const message = byId("assignmentMessage");
   const courseId = byId("assignmentCourse").value;
   const title = byId("assignmentTitle").value.trim();
   const type = byId("assignmentType").value;
+  const description = byId("assignmentDescription").value.trim();
 
   if (!courseId || !title) {
     showMessage(message, "Choose a course and enter a title.", "error");
     return;
   }
 
-  state.assignments.unshift({ id: "asg-" + Date.now(), course_id: courseId, title, type });
+  const asgObj = {
+    id: "asg-" + Date.now(),
+    instructor_id: state.user?.id || "local",
+    course_id: courseId,
+    title,
+    type,
+    description
+  };
+
+  if (db && state.user && !String(courseId).startsWith("course-")) {
+    try {
+      const { data } = await db.from("assignments").insert(asgObj).select().single();
+      if (data) asgObj.id = data.id;
+    } catch (_) {}
+  }
+
+  state.assignments.unshift(asgObj);
   saveLocalStore({ assignments: state.assignments });
   renderAssignments();
   event.currentTarget.reset();
@@ -1260,7 +1358,7 @@ function renderEarningsAndWithdrawals() {
           return `
             <tr>
               <td>${formatDate(p.created_at)}</td>
-              <td>${escapeHTML(p.description || "Formation payment")} (${escapeHTML(p.method || "Flouci/D17")})</td>
+              <td>${escapeHTML(p.description || p.item_title || "Formation payment")} (${escapeHTML(p.method || "Flouci/D17")})</td>
               <td>${formatMoney(split.net)} <small>(Fee: ${formatMoney(split.commission)})</small></td>
               <td><span class="status-badge ${escapeHTML(p.status)}">${escapeHTML(p.status)}</span></td>
             </tr>
@@ -1284,7 +1382,7 @@ function renderEarningsAndWithdrawals() {
   }
 }
 
-function createWithdrawal(event) {
+async function createWithdrawal(event) {
   event.preventDefault();
   const message = byId("withdrawalMessage");
   const amount = Number(byId("withdrawalAmount").value);
@@ -1308,14 +1406,25 @@ function createWithdrawal(event) {
     return;
   }
 
-  state.withdrawals.unshift({
+  const wdObj = {
     id: "wd-" + Date.now(),
+    user_id: state.user?.id || "local",
+    instructor_id: state.user?.id || "local",
     amount,
     method,
     account_details: account,
     status: "pending",
     created_at: new Date().toISOString()
-  });
+  };
+
+  if (db && state.user) {
+    try {
+      const { data } = await db.from("withdrawals").insert(wdObj).select().single();
+      if (data) wdObj.id = data.id;
+    } catch (_) {}
+  }
+
+  state.withdrawals.unshift(wdObj);
   saveLocalStore({ withdrawals: state.withdrawals });
   renderEarningsAndWithdrawals();
   event.currentTarget.reset();
@@ -1333,6 +1442,7 @@ async function saveInstructorProfile(event) {
     country: byId("profileCountry").value.trim(),
     bio: byId("profileBio").value.trim(),
     expertise: byId("profileExpertise").value.trim(),
+    specialization: byId("profileExpertise").value.trim(),
     portfolio: byId("profilePortfolio").value.trim()
   };
 
@@ -1341,9 +1451,7 @@ async function saveInstructorProfile(event) {
   setText("welcomeInstructorName", payload.full_name || "Formateur");
   setText("instructorCredentialBadge", payload.academic_degree || "Add Academic Degree");
 
-  if (payload.academic_degree) {
-    addInstructorToDirectory(state.profile);
-  }
+  if (payload.academic_degree) addInstructorToDirectory(state.profile);
 
   if (db && state.user) {
     try {
@@ -1381,10 +1489,46 @@ function renderAllInstructor() {
 
 
 /* =========================================================
-   11. STUDENT SERVICES & ORDERS
+   10. STUDENT SERVICES & ORDERS (SUPABASE + LOCAL)
 ========================================================= */
 
-function createService(event) {
+async function loadStudentDataSafe() {
+  const store = loadLocalStore();
+  state.services = store.services || state.services || [];
+  state.orders = store.orders || [];
+
+  if (!db || !state.user) return;
+
+  try {
+    const { data, error } = await db
+      .from("services")
+      .select("*")
+      .eq("provider_id", state.user.id)
+      .order("created_at", { ascending: false });
+    if (!error && Array.isArray(data)) state.services = data;
+  } catch (_) {}
+
+  try {
+    const { data, error } = await db
+      .from("payments")
+      .select("*")
+      .or(`buyer_id.eq.${state.user.id},recipient_id.eq.${state.user.id}`)
+      .order("created_at", { ascending: false });
+    if (!error && Array.isArray(data)) {
+      state.orders = data.map((p) => ({
+        id: p.id,
+        title: p.item_title || p.description || "Item",
+        type: p.item_type || "course",
+        amount: p.gross_amount ?? p.amount ?? 0,
+        method: p.method || "Flouci",
+        status: p.status || "confirmed",
+        created_at: p.created_at
+      }));
+    }
+  } catch (_) {}
+}
+
+async function createService(event) {
   event.preventDefault();
   const message = byId("serviceMessage");
   const title = byId("serviceTitle").value.trim();
@@ -1400,14 +1544,36 @@ function createService(event) {
   const { commission, net } = calculateSplit(price);
   const newService = {
     id: "srv-" + Date.now(),
+    provider_id: state.user?.id || "local",
     provider_name: state.profile?.full_name || "Student Provider",
     title,
     category,
     price,
     platform_commission: commission,
     net_earnings: net,
-    description
+    description,
+    status: "active",
+    created_at: new Date().toISOString()
   };
+
+  if (db && state.user) {
+    try {
+      const { data, error } = await db
+        .from("services")
+        .insert({
+          provider_id: state.user.id,
+          provider_name: newService.provider_name,
+          title,
+          category,
+          price,
+          description,
+          status: "active"
+        })
+        .select()
+        .single();
+      if (!error && data) newService.id = data.id;
+    } catch (_) {}
+  }
 
   state.services.unshift(newService);
   saveLocalStore({ services: state.services });
@@ -1422,7 +1588,7 @@ function createService(event) {
   );
 }
 
-function saveStudentProfile(event) {
+async function saveStudentProfile(event) {
   event.preventDefault();
   const message = byId("studentProfileMessage");
   const updated = {
@@ -1435,6 +1601,18 @@ function saveStudentProfile(event) {
   state.profile = updated;
   setText("studentDisplayName", updated.full_name);
   setText("welcomeStudentName", updated.full_name);
+
+  if (db && state.user) {
+    try {
+      await db.from("profiles").update({
+        full_name: updated.full_name,
+        major: updated.major,
+        skills: updated.skills,
+        payment_account: updated.payment_account
+      }).eq("id", state.user.id);
+    } catch (_) {}
+  }
+
   showMessage(message, "Student profile & skills saved.", "success");
 }
 
@@ -1477,15 +1655,22 @@ function renderStudentWorkspace() {
 
 
 /* =========================================================
-   12. CHECKOUT MODAL (FLOUCI / D17 + COMMISSION)
+   11. CHECKOUT MODAL (FLOUCI / D17 + COMMISSION -> SUPABASE)
 ========================================================= */
 
-function openCheckoutModal(title, amount, kind = "course") {
+function openCheckoutModal(title, amount, kind = "course", recipientId = null) {
   const modal = byId("checkoutModal");
   if (!modal) return;
 
   const { gross, commission, net } = calculateSplit(amount);
-  state.checkoutItem = { title, amount: gross, commission, net, kind };
+  state.checkoutItem = {
+    title,
+    amount: gross,
+    commission,
+    net,
+    kind,
+    recipientId: recipientId || null
+  };
 
   setText("checkoutItemTitle", title);
   setText(
@@ -1507,7 +1692,7 @@ function closeCheckoutModal() {
   document.body.classList.remove("modal-open");
 }
 
-function handleCheckoutSubmit(event) {
+async function handleCheckoutSubmit(event) {
   event.preventDefault();
   const message = byId("checkoutMessage");
   const method = byId("checkoutPaymentMethod").value;
@@ -1518,29 +1703,72 @@ function handleCheckoutSubmit(event) {
     return;
   }
 
+  const item = state.checkoutItem;
+  const createdAt = new Date().toISOString();
+
   const order = {
     id: "ord-" + Date.now(),
-    title: state.checkoutItem.title,
-    type: state.checkoutItem.kind,
-    amount: state.checkoutItem.amount,
-    commission: state.checkoutItem.commission,
-    net: state.checkoutItem.net,
+    title: item.title,
+    type: item.kind,
+    amount: item.amount,
+    commission: item.commission,
+    net: item.net,
     method,
     wallet_or_phone: walletOrPhone,
     status: "confirmed",
-    created_at: new Date().toISOString()
+    created_at: createdAt
   };
 
-  state.orders.unshift(order);
-  state.payments.unshift({
+  const paymentRecord = {
     id: "pay-" + Date.now(),
-    description: `${order.title} (${order.type})`,
-    gross_amount: order.amount,
-    amount: order.net,
+    buyer_id: state.user?.id || null,
+    recipient_id: item.recipientId || state.user?.id || null,
+    instructor_id: item.kind === "course" ? (item.recipientId || state.user?.id || null) : null,
+    item_type: item.kind,
+    item_title: item.title,
+    description: `${item.title} (${item.kind})`,
+    gross_amount: item.amount,
+    commission_rate: PLATFORM_COMMISSION_RATE,
+    commission_amount: item.commission,
+    net_amount: item.net,
+    amount: item.net,
     method,
+    wallet_or_phone: walletOrPhone,
     status: "confirmed",
-    created_at: order.created_at
-  });
+    created_at: createdAt
+  };
+
+  if (db && state.user) {
+    try {
+      const { data, error } = await db
+        .from("payments")
+        .insert({
+          buyer_id: state.user.id,
+          recipient_id: item.recipientId || state.user.id,
+          instructor_id: item.kind === "course" ? (item.recipientId || state.user.id) : null,
+          item_type: item.kind,
+          item_title: item.title,
+          description: paymentRecord.description,
+          gross_amount: item.amount,
+          commission_rate: PLATFORM_COMMISSION_RATE,
+          commission_amount: item.commission,
+          net_amount: item.net,
+          amount: item.net,
+          method,
+          wallet_or_phone: walletOrPhone,
+          status: "confirmed"
+        })
+        .select()
+        .single();
+      if (!error && data) {
+        order.id = data.id;
+        paymentRecord.id = data.id;
+      }
+    } catch (_) {}
+  }
+
+  state.orders.unshift(order);
+  state.payments.unshift(paymentRecord);
 
   saveLocalStore({ orders: state.orders, payments: state.payments });
   renderEarningsAndWithdrawals();
@@ -1556,7 +1784,7 @@ function handleCheckoutSubmit(event) {
 
 
 /* =========================================================
-   13. EVENT LISTENERS & UTILITIES
+   12. EVENT LISTENERS & UTILITIES
 ========================================================= */
 
 function initializeForms() {
@@ -1577,12 +1805,24 @@ function initializeForms() {
   byId("paymentSettingsForm")?.addEventListener("submit", savePaymentSettings);
   byId("studentProfileForm")?.addEventListener("submit", saveStudentProfile);
 
-  byId("instructorCoursesTable")?.addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-delete-course]");
-    if (btn) deleteCourse(btn.dataset.deleteCourse);
-  });
+  document.addEventListener("click", (event) => {
+    const checkoutBtn = event.target.closest("[data-checkout-title]");
+    if (checkoutBtn) {
+      openCheckoutModal(
+        checkoutBtn.dataset.checkoutTitle,
+        Number(checkoutBtn.dataset.checkoutPrice || 0),
+        checkoutBtn.dataset.checkoutKind || "course",
+        checkoutBtn.dataset.checkoutRecipient || null
+      );
+      return;
+    }
 
-  byId("recentCoursesList")?.addEventListener("click", (event) => {
+    const delCourseBtn = event.target.closest("[data-delete-course]");
+    if (delCourseBtn) {
+      deleteCourse(delCourseBtn.dataset.deleteCourse);
+      return;
+    }
+
     if (event.target.closest('[data-action="create-first-course"]')) {
       showDashboardPanel("createCourse");
     }
@@ -1659,7 +1899,7 @@ function friendlyError(error) {
 
 
 /* =========================================================
-   14. STARTUP & GLOBALS
+   13. STARTUP & GLOBALS
 ========================================================= */
 
 async function initializeUnivero() {
@@ -1685,6 +1925,9 @@ async function initializeUnivero() {
   renderPublicServices();
 
   try {
+    await loadPublicSupabaseData();
+    renderPublicInstructorsDirectory();
+    renderPublicServices();
     await initializeAuth();
   } catch (err) {
     console.error("UNIVERO init error:", err);
